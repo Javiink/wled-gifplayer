@@ -13,7 +13,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
   template: `
     @if (deviceState$ | async; as state) {
       <div
-        class="flex flex-col justify-center gap-3 w-full max-w-md"
+        class="flex flex-col justify-center gap-3 w-full"
         [class.opacity-50]="!controlsEnabled(state)"
         [class.pointer-events-none]="!controlsEnabled(state)">
         <div class="flex items-center gap-3">

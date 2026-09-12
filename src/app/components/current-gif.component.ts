@@ -12,7 +12,7 @@ import { Observable } from 'rxjs';
       <div class="text-center aspect-square">
         <div class="size-full mx-auto flex justify-center items-center">
           @if (currentGif | async) {
-            <img [src]="gifService.getGifUrl((currentGif | async)!)" alt="Current GIF" class="size-full shadow-2xl shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm gif">
+            <img [src]="gifService.getGifUrl((currentGif | async)!)" alt="Current GIF" class="size-full shadow-lg shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm gif">
           } @else {
             <div class="flex flex-col flex-nowrap size-full p-3 shadow-2xl shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm">
               <p class="block text-8xl font-mono mt-auto">?</p>
