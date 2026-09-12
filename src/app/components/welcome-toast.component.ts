@@ -35,7 +35,7 @@ import { Component, output } from '@angular/core';
           <p>
             For this to work you need a 16x16 pixel LED matrix working with
             <a href="https://kno.wled.ge/" target="_blank" rel="noopener noreferrer" class="underline text-cyan-400">WLED</a>
-            version 0.16+.
+            version 16.0+.
           </p>
           <p>GIF animations are updated daily.</p>
           <p>This project is not affiliated to nor endorsed by the WLED team.</p>

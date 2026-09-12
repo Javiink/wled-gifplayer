@@ -16,44 +16,6 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
         class="flex flex-col justify-center gap-3 w-full"
         [class.opacity-50]="!controlsEnabled(state)"
         [class.pointer-events-none]="!controlsEnabled(state)">
-        <div class="flex items-center gap-3">
-          <button
-            type="button"
-            appTooltip="Power"
-            aria-label="Power"
-            class="size-12 inline-flex items-center justify-center rounded
-                   cursor-pointer transition-colors
-                   disabled:opacity-50 disabled:cursor-not-allowed
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            [ngClass]="state.on
-              ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
-              : 'bg-cyan-900/80 hover:bg-cyan-800 ring-1 ring-cyan-700/80 text-cyan-200'"
-            [attr.aria-pressed]="state.on"
-            [disabled]="!controlsEnabled(state)"
-            (click)="onPowerChange(!state.on)">
-            <i class="fas fa-power-off text-xl" aria-hidden="true"></i>
-          </button>
-          <button
-            type="button"
-            [appTooltip]="state.frz ? 'Play' : 'Pause'"
-            [attr.aria-label]="state.frz ? 'Play' : 'Pause'"
-            class="size-12 inline-flex items-center justify-center rounded
-                   cursor-pointer transition-colors
-                   disabled:opacity-50 disabled:cursor-not-allowed
-                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            [ngClass]="!state.frz
-              ? 'bg-cyan-800 hover:bg-cyan-700 ring-1 ring-cyan-600/70 text-cyan-100'
-              : 'bg-cyan-900/80 hover:bg-cyan-800 ring-1 ring-cyan-700/80 text-cyan-200'"
-            [attr.aria-pressed]="!state.frz"
-            [disabled]="!controlsEnabled(state)"
-            (click)="onFreezeChange(!state.frz)">
-            <i
-              class="fas text-xl"
-              [class.fa-play]="state.frz"
-              [class.fa-pause]="!state.frz"
-              aria-hidden="true"></i>
-          </button>
-        </div>
 
         <div class="flex items-center gap-3 px-0.5">
           <i class="w-5 fas fa-circle-half-stroke shrink-0 text-cyan-300/90" aria-hidden="true"></i>
@@ -109,6 +71,44 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             [disabled]="!controlsEnabled(state)"
             (click)="resetSpeed()">
             <i class="fas fa-rotate-left" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="flex mt-6 items-center gap-3">
+          <button
+            type="button"
+            appTooltip="Power"
+            aria-label="Power"
+            class="size-12 inline-flex items-center justify-center rounded
+                   cursor-pointer transition-colors
+                   disabled:opacity-50 disabled:cursor-not-allowed
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            [ngClass]="state.on
+              ? 'bg-cyan-500 hover:bg-cyan-400 text-slate-950'
+              : 'bg-cyan-900/80 hover:bg-cyan-800 ring-1 ring-cyan-700/80 text-cyan-200'"
+            [attr.aria-pressed]="state.on"
+            [disabled]="!controlsEnabled(state)"
+            (click)="onPowerChange(!state.on)">
+            <i class="fas fa-power-off text-xl" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            [appTooltip]="state.frz ? 'Play' : 'Pause'"
+            [attr.aria-label]="state.frz ? 'Play' : 'Pause'"
+            class="size-12 inline-flex items-center justify-center rounded
+                   cursor-pointer transition-colors
+                   disabled:opacity-50 disabled:cursor-not-allowed
+                   focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            [ngClass]="!state.frz
+              ? 'bg-cyan-800 hover:bg-cyan-700 ring-1 ring-cyan-600/70 text-cyan-100'
+              : 'bg-cyan-900/80 hover:bg-cyan-800 ring-1 ring-cyan-700/80 text-cyan-200'"
+            [attr.aria-pressed]="!state.frz"
+            [disabled]="!controlsEnabled(state)"
+            (click)="onFreezeChange(!state.frz)">
+            <i
+              class="fas text-xl"
+              [class.fa-play]="state.frz"
+              [class.fa-pause]="!state.frz"
+              aria-hidden="true"></i>
           </button>
         </div>
       </div>
