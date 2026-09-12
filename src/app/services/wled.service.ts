@@ -222,7 +222,7 @@ export class WledService {
         if (!result.ok) {
           this.modal.open(HtmlModalContentComponent, {
             html: result.reason === 'space'
-              ? `<p class="mx-3">Not enough free space on the device for <strong>${filename}</strong>. Free space by removing some favorites or playlist GIFs, or delete unused files from the device.</p>`
+              ? `<p class="mx-3">Not enough free space on the device for <strong>${filename}</strong>.</p>`
               : `<p class="mx-3">Failed to upload <strong>${filename}</strong> to the device.</p>`
           });
           return of(false);
@@ -315,7 +315,7 @@ export class WledService {
       switchMap(({ playable, skipped, toUpload }) => {
         if (playable.length === 0) {
           this.modal.open(HtmlModalContentComponent, {
-            html: '<p class="mx-3">Not enough free space on the device to play this playlist. Protected favorites and playlist GIFs may be filling storage.</p>'
+            html: '<p class="mx-3">Not enough free space on the device to play this playlist.</p>'
           });
           return of(false);
         }
@@ -439,7 +439,9 @@ export class WledService {
   }
 
   /**
-   * Free enough space for bytesNeeded by deleting unprotected GIFs.
+   * Free enough space for bytesNeeded by deleting GIFs.
+   * Prefers unprotected files; if that is not enough, evicts favorites/playlist GIFs
+   * from the device (they stay in local favorites/playlists). protectExtra is never deleted.
    * Uses cached file sizes; confirms with one /json/info call after deletes.
    * Lists the device only if the cache has no eviction candidates and space is still short.
    */
@@ -456,18 +458,7 @@ export class WledService {
       return of({ ok: true, freeBytes });
     }
 
-    const protectedNames = this.getProtectedFilenames(protectExtra);
-    const candidates = deviceFiles
-      .filter(f => this.isGifFilename(f.name) && !protectedNames.has(f.name))
-      .sort((a, b) => b.size - a.size);
-
-    let projectedFree = freeBytes;
-    const toDelete: string[] = [];
-    for (const file of candidates) {
-      if (projectedFree >= needed) break;
-      toDelete.push(file.name);
-      projectedFree += file.size;
-    }
+    const toDelete = this.pickFilesToFreeSpace(deviceFiles, protectExtra, needed - freeBytes);
 
     if (toDelete.length === 0) {
       if (allowListFallback) {
@@ -491,6 +482,51 @@ export class WledService {
         freeBytes: fs.freeBytes
       }))
     );
+  }
+
+  /**
+   * Unprotected GIFs first (largest first), then favorites/playlist GIFs.
+   * Never deletes names in protectExtra (the file being uploaded and the one currently playing).
+   */
+  private pickFilesToFreeSpace(
+    deviceFiles: DeviceFile[],
+    protectExtra: string[],
+    bytesShort: number
+  ): string[] {
+    const first = this.pickGifDeletions(
+      deviceFiles,
+      this.getProtectedFilenames(protectExtra),
+      bytesShort
+    );
+    if (first.freed >= bytesShort) {
+      return first.names;
+    }
+
+    const second = this.pickGifDeletions(
+      deviceFiles,
+      new Set([...protectExtra, ...first.names]),
+      bytesShort - first.freed
+    );
+    return first.names.concat(second.names);
+  }
+
+  private pickGifDeletions(
+    deviceFiles: DeviceFile[],
+    skip: Set<string>,
+    bytesShort: number
+  ): { names: string[]; freed: number } {
+    const candidates = deviceFiles
+      .filter(f => this.isGifFilename(f.name) && !skip.has(f.name))
+      .sort((a, b) => b.size - a.size);
+
+    const names: string[] = [];
+    let freed = 0;
+    for (const file of candidates) {
+      if (freed >= bytesShort) break;
+      names.push(file.name);
+      freed += file.size;
+    }
+    return { names, freed };
   }
 
   /**
