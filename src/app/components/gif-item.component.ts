@@ -21,11 +21,12 @@ import { ModalService } from '../services/modal.service';
 import { CreatePlaylistModalComponent } from './create-playlist-modal.component';
 import { HtmlModalContentComponent } from './html-modal-content-component';
 import { AsyncPipe, NgClass } from '@angular/common';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
   selector: 'app-gif-item',
   standalone: true,
-  imports: [NgClass, AsyncPipe],
+  imports: [NgClass, AsyncPipe, TooltipDirective],
   template: `
     <div
       tabindex="0"
@@ -60,19 +61,18 @@ import { AsyncPipe, NgClass } from '@angular/common';
           <button
             (click)="onPlay(); $event.stopPropagation()"
             [disabled]="mode === 'playlist' && !(playlist?.gifs?.length)"
-            [title]="mode === 'playlist' && !(playlist?.gifs?.length) ? 'Playlist is empty' : 'Play'"
             class="opacity-40 hover:opacity-100 group-[.revealed]:opacity-100 text-white text-shadow-lg text-shadow-black cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
             <i class="fas fa-play fa-2x sm:text-5xl!"></i>
           </button>
           @if (showFavorite) {
-            <button (click)="toggleFavorite(gif); $event.stopPropagation()" title="Favorite" class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+            <button (click)="toggleFavorite(gif); $event.stopPropagation()" appTooltip="Favorite" class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
               <i [ngClass]="{'fas text-red-600': isFavorite(gif)}" [class.far]="!isFavorite(gif)" class="fa-heart"></i>
             </button>
           }
           @if (showEdit && mode === 'playlist' && playlist) {
             <button
               (click)="openEditPlaylist($event)"
-              title="Edit playlist"
+              appTooltip="Edit playlist"
               class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-pencil"></i>
             </button>
@@ -80,14 +80,14 @@ import { AsyncPipe, NgClass } from '@angular/common';
           @if (showRemove) {
             <button
               (click)="onRemove($event)"
-              title="Remove from playlist"
+              appTooltip="Remove from playlist"
               class="absolute right-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-red-400 text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-trash"></i>
             </button>
           }
           @if (showPlaylistPicker) {
             <div class="absolute right-1 top-0" #playlistPickerRef>
-              <button (click)="togglePlaylistMenu($event)" title="Add to playlist" class="opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+              <button (click)="togglePlaylistMenu($event)" appTooltip="Add to playlist" class="opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
                 <i class="fas fa-list-ul"></i>
               </button>
               @if (playlistMenuOpen) {
@@ -103,7 +103,7 @@ import { AsyncPipe, NgClass } from '@angular/common';
                         class="w-full px-3 py-1.5 text-left hover:bg-cyan-900 cursor-pointer truncate disabled:opacity-40 disabled:cursor-not-allowed"
                         [class.text-cyan-400]="isGifInPlaylist(pl.id)"
                         [disabled]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id)"
-                        [title]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? 'Playlist is full' : ''">
+                        [appTooltip]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? 'Playlist is full' : ''">
                         {{ pl.name }}
                         @if (isGifInPlaylist(pl.id)) {
                           <i class="fas fa-check ml-1 text-xs"></i>

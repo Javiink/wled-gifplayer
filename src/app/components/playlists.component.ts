@@ -4,11 +4,12 @@ import { PlaylistService } from '../services/playlist.service';
 import { GifItemComponent } from './gif-item.component';
 import { GifFile } from '../models/gif.model';
 import { Playlist } from '../models/playlist.model';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
   selector: 'app-playlists',
   standalone: true,
-  imports: [AsyncPipe, GifItemComponent],
+  imports: [AsyncPipe, GifItemComponent, TooltipDirective],
   template: `
     @if (playlistService.playlists$ | async; as playlists) {
       @if (playlists.length > 0) {
@@ -25,7 +26,7 @@ import { Playlist } from '../models/playlist.model';
                   [showPlaylistPicker]="false"
                   [showEdit]="true">
                 </app-gif-item>
-                <p class="text-center text-sm mt-1 truncate z-[1]" [title]="pl.name">{{ pl.name }}</p>
+                <p class="text-center text-sm mt-1 truncate z-[1]" [appTooltip]="pl.name">{{ pl.name }}</p>
               </div>
             }
           </div>
