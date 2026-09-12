@@ -1,7 +1,9 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { BehaviorSubject, forkJoin, from, Observable, of, timer } from 'rxjs';
-import { catchError, concatMap, delay, map, switchMap, tap, toArray } from 'rxjs/operators';
+import { catchError, concatMap, delay, finalize, map, shareReplay, switchMap, tap, toArray } from 'rxjs/operators';
+import { DeviceFileExists, interpretExistsResponse } from './device-file-exists';
+import { DeviceFileInventory } from './device-file-inventory';
 import { GifService } from './gif.service';
 import { ModalService } from './modal.service';
 import { FavoritesService } from './favorites.service';
@@ -14,6 +16,22 @@ import {
   PRESET_SLOT_START
 } from '../models/playlist.model';
 import { GifFile } from '../models/gif.model';
+
+export interface DevicePlaybackState {
+  on: boolean;
+  bri: number;
+  sx: number;
+  frz: boolean;
+  reachable: boolean;
+}
+
+const DEFAULT_PLAYBACK_STATE: DevicePlaybackState = {
+  on: false,
+  bri: 128,
+  sx: 128,
+  frz: false,
+  reachable: false
+};
 
 interface FilesystemInfo {
   usedKb: number;
@@ -38,7 +56,7 @@ type WledPresetsFile = Record<string, WledPresetEntry>;
 const UPLOAD_SETTLE_MS = 300;
 const UPLOAD_MAX_RETRIES = 2;
 /** Extra free space to leave after ensuring room for uploads. */
-const FS_HEADROOM_BYTES = 8 * 1024;
+const FS_HEADROOM_BYTES = 12 * 1024
 /** Effect shown on the matrix while playlist GIFs are uploading. */
 const UPLOAD_PLACEHOLDER_FX = 183;
 const PRESETS_PATH = '/presets.json';
@@ -56,6 +74,12 @@ export class WledService {
   private storedIpKey = 'wled_ip';
   private currentGifSubject = new BehaviorSubject<string | null>(null);
   currentGif$ = this.currentGifSubject.asObservable();
+  private deviceStateSubject = new BehaviorSubject<DevicePlaybackState>({ ...DEFAULT_PLAYBACK_STATE });
+  deviceState$ = this.deviceStateSubject.asObservable();
+  private readonly inventory = new DeviceFileInventory();
+  /** IP whose FS inventory was already refreshed for this connection. */
+  private inventorySyncedIp: string | null = null;
+  private listingInFlight = new Map<string, Observable<DeviceFile[]>>();
 
   constructor(
     private http: HttpClient,
@@ -67,6 +91,7 @@ export class WledService {
 
   setWledIp(ip: string) {
     localStorage.setItem(this.storedIpKey, ip);
+    this.inventorySyncedIp = null;
   }
 
   getWledIp(): string | null {
@@ -77,24 +102,106 @@ export class WledService {
     return this.currentGifSubject.getValue() ?? '';
   }
 
+  /** @deprecated Prefer refreshDeviceState — kept as alias for existing call sites. */
   updateCurrentGif(): void {
+    this.refreshDeviceState();
+  }
+
+  refreshDeviceState(): void {
     const ip = this.getWledIp();
-    if (!ip) return;
+    if (!ip) {
+      this.markUnreachable();
+      return;
+    }
     this.http.get<any>(`http://${ip}/json/state`).pipe(
-      map(state => {
-        if (Array.isArray(state?.seg) && state.seg[0]?.n && state.seg[0].fx == 53) {
-          return state.seg[0].n;
-        }
-        return null;
-      }),
       catchError((error: HttpErrorResponse) => {
         if (error.status === 0 && error.statusText == "Unknown Error") {
           console.error(error);
           this.showMixedContentWarning();
         }
+        this.markUnreachable();
         return of(null);
       })
-    ).subscribe(gif => this.currentGifSubject.next(gif));
+    ).subscribe(state => {
+      if (!state) {
+        return;
+      }
+      this.applyStateResponse(state);
+      this.syncInventoryOnConnect(ip);
+    });
+  }
+
+  setPower(on: boolean): Observable<boolean> {
+    return this.postPlaybackState({ on });
+  }
+
+  setBrightness(bri: number): Observable<boolean> {
+    // WLED accepts bri 0 as off, but state responses never return 0 (last on-bri).
+    // Keep brightness in 1–255 so the slider does not jump after refresh.
+    return this.postPlaybackState({ bri: this.clampBrightness(bri) });
+  }
+
+  setSpeed(sx: number): Observable<boolean> {
+    return this.postPlaybackState({ seg: { id: 0, sx: this.clampByte(sx) } });
+  }
+
+  setFreeze(frz: boolean): Observable<boolean> {
+    return this.postPlaybackState({ seg: { id: 0, frz } });
+  }
+
+  private postPlaybackState(payload: Record<string, unknown>): Observable<boolean> {
+    const ip = this.getWledIp();
+    if (!ip) {
+      return of(false);
+    }
+    return this.http.post<void>(`http://${ip}/json/state`, payload).pipe(
+      map(() => true),
+      tap(ok => {
+        if (ok) {
+          this.refreshDeviceState();
+        }
+      }),
+      catchError(() => of(false))
+    );
+  }
+
+  private applyStateResponse(state: any): void {
+    const seg = Array.isArray(state?.seg) ? state.seg[0] : null;
+    const gif =
+      seg?.n && seg.fx == 53 ? String(seg.n) : null;
+    this.currentGifSubject.next(gif);
+
+    const prev = this.deviceStateSubject.getValue();
+    this.deviceStateSubject.next({
+      on: typeof state?.on === 'boolean' ? state.on : prev.on,
+      bri: typeof state?.bri === 'number' ? this.clampBrightness(state.bri) : prev.bri,
+      sx: typeof seg?.sx === 'number' ? this.clampByte(seg.sx) : prev.sx,
+      frz: typeof seg?.frz === 'boolean' ? seg.frz : prev.frz,
+      reachable: true
+    });
+  }
+
+  private markUnreachable(): void {
+    const prev = this.deviceStateSubject.getValue();
+    this.deviceStateSubject.next({ ...prev, reachable: false });
+    this.inventorySyncedIp = null;
+  }
+
+  /** Refresh cached names+sizes once per successful connection, in the background. */
+  private syncInventoryOnConnect(ip: string): void {
+    if (this.inventorySyncedIp === ip) {
+      return;
+    }
+    this.inventorySyncedIp = ip;
+    this.listDeviceFiles(ip).subscribe();
+  }
+
+  private clampByte(value: number): number {
+    return Math.max(0, Math.min(255, Math.round(value)));
+  }
+
+  private clampBrightness(value: number): number {
+    return Math.max(1, Math.min(255, Math.round(value)));
   }
 
   playGif(filename: string): Observable<boolean> {
@@ -109,13 +216,13 @@ export class WledService {
       return of(false);
     }
 
-    return this.cleanupGifPresets(ip).pipe(
-      switchMap(() => this.ensureGifOnDevice(ip, filename)),
+    const protectCurrent = currentFile ? [currentFile] : [];
+    return this.ensureGifOnDevice(ip, filename, protectCurrent).pipe(
       switchMap(result => {
         if (!result.ok) {
           this.modal.open(HtmlModalContentComponent, {
             html: result.reason === 'space'
-              ? `<p class="mx-3">Not enough free space on the device for <strong>${filename}</strong>. Free space by removing some favorites or playlist GIFs, or delete unused files from the device.</p>`
+              ? `<p class="mx-3">Not enough free space on the device for <strong>${filename}</strong>.</p>`
               : `<p class="mx-3">Failed to upload <strong>${filename}</strong> to the device.</p>`
           });
           return of(false);
@@ -162,16 +269,10 @@ export class WledService {
     const protectExtra = orderedGifs.map(g => g.file);
 
     return this.setUploadPlaceholderEffect(ip).pipe(
-      switchMap(() =>
-        forkJoin({
-          files: this.listDeviceFiles(ip),
-          fs: this.getFilesystemInfo(ip)
-        })
-      ),
-      switchMap(({ files, fs }) => {
-        const onDevice = new Set(files.map(f => f.name));
-        const alreadyOnDevice = orderedGifs.filter(g => onDevice.has(g.file));
-        const missing = orderedGifs.filter(g => !onDevice.has(g.file));
+      switchMap(() => this.ensureInventorySeeded(ip)),
+      switchMap(() => {
+        const alreadyOnDevice = orderedGifs.filter(g => this.inventory.has(ip, g.file));
+        const missing = orderedGifs.filter(g => !this.inventory.has(ip, g.file));
 
         if (missing.length === 0) {
           return of({
@@ -184,19 +285,29 @@ export class WledService {
         return this.getGifSizes(missing).pipe(
           switchMap(sized => {
             const totalNeeded = sized.reduce((sum, s) => sum + s.size, 0);
-            return this.ensureSpaceFor(ip, totalNeeded, protectExtra, files, fs.freeBytes).pipe(
-              map(space => {
-                const { fitting, skipped } = this.pickGifsThatFit(sized, space.freeBytes);
-                const playableSet = new Set([
-                  ...alreadyOnDevice.map(g => g.file),
-                  ...fitting.map(g => g.file)
-                ]);
-                return {
-                  playable: orderedGifs.filter(g => playableSet.has(g.file)),
-                  skipped: orderedGifs.filter(g => !playableSet.has(g.file)),
-                  toUpload: fitting
-                };
-              })
+            return this.getFilesystemInfo(ip).pipe(
+              switchMap(fs =>
+                this.ensureSpaceFor(
+                  ip,
+                  totalNeeded,
+                  protectExtra,
+                  this.inventory.files(ip),
+                  fs.freeBytes
+                ).pipe(
+                  map(space => {
+                    const { fitting } = this.pickGifsThatFit(sized, space.freeBytes);
+                    const playableSet = new Set([
+                      ...alreadyOnDevice.map(g => g.file),
+                      ...fitting.map(g => g.file)
+                    ]);
+                    return {
+                      playable: orderedGifs.filter(g => playableSet.has(g.file)),
+                      skipped: orderedGifs.filter(g => !playableSet.has(g.file)),
+                      toUpload: fitting
+                    };
+                  })
+                )
+              )
             );
           })
         );
@@ -204,7 +315,7 @@ export class WledService {
       switchMap(({ playable, skipped, toUpload }) => {
         if (playable.length === 0) {
           this.modal.open(HtmlModalContentComponent, {
-            html: '<p class="mx-3">Not enough free space on the device to play this playlist. Protected favorites and playlist GIFs may be filling storage.</p>'
+            html: '<p class="mx-3">Not enough free space on the device to play this playlist.</p>'
           });
           return of(false);
         }
@@ -282,8 +393,11 @@ export class WledService {
           }
         }).pipe(
           map(() => true),
-          tap(() => {
-            this.currentGifSubject.next(gifs[0].file);
+          tap(ok => {
+            if (ok) {
+              this.currentGifSubject.next(gifs[0].file);
+              this.refreshDeviceState();
+            }
           }),
           catchError(() => of(false))
         );
@@ -305,7 +419,10 @@ export class WledService {
 
     return forkJoin(
       files.map(f => this.deleteOldGif(ip, f).pipe(catchError(() => of(null))))
-    ).pipe(map(() => undefined));
+    ).pipe(
+      tap(() => this.inventory.remove(ip, files)),
+      map(() => undefined)
+    );
   }
 
   private getProtectedFilenames(extra: string[] = []): Set<string> {
@@ -322,36 +439,40 @@ export class WledService {
   }
 
   /**
-   * Free enough space for bytesNeeded by deleting unprotected GIFs.
-   * Uses listed file sizes to estimate freed bytes; confirms with one /json/info call after deletes.
+   * Free enough space for bytesNeeded by deleting GIFs.
+   * Prefers unprotected files; if that is not enough, evicts favorites/playlist GIFs
+   * from the device (they stay in local favorites/playlists). protectExtra is never deleted.
+   * Uses cached file sizes; confirms with one /json/info call after deletes.
+   * Lists the device only if the cache has no eviction candidates and space is still short.
    */
   private ensureSpaceFor(
     ip: string,
     bytesNeeded: number,
     protectExtra: string[],
     deviceFiles: DeviceFile[],
-    freeBytes: number
+    freeBytes: number,
+    allowListFallback = true
   ): Observable<{ ok: boolean; freeBytes: number }> {
     const needed = bytesNeeded + FS_HEADROOM_BYTES;
     if (freeBytes >= needed) {
       return of({ ok: true, freeBytes });
     }
 
-    const protectedNames = this.getProtectedFilenames(protectExtra);
-    const candidates = deviceFiles
-      .filter(f => this.isGifFilename(f.name) && !protectedNames.has(f.name))
-      .sort((a, b) => b.size - a.size);
-
-    let projectedFree = freeBytes;
-    const toDelete: string[] = [];
-    for (const file of candidates) {
-      if (projectedFree >= needed) break;
-      toDelete.push(file.name);
-      projectedFree += file.size;
-    }
+    const toDelete = this.pickFilesToFreeSpace(deviceFiles, protectExtra, needed - freeBytes);
 
     if (toDelete.length === 0) {
-      return of({ ok: freeBytes >= needed, freeBytes });
+      if (allowListFallback) {
+        return this.listDeviceFiles(ip).pipe(
+          switchMap(files =>
+            this.getFilesystemInfo(ip).pipe(
+              switchMap(fs =>
+                this.ensureSpaceFor(ip, bytesNeeded, protectExtra, files, fs.freeBytes, false)
+              )
+            )
+          )
+        );
+      }
+      return of({ ok: false, freeBytes });
     }
 
     return this.deleteDeviceFiles(ip, toDelete).pipe(
@@ -364,37 +485,104 @@ export class WledService {
   }
 
   /**
+   * Unprotected GIFs first (largest first), then favorites/playlist GIFs.
+   * Never deletes names in protectExtra (the file being uploaded and the one currently playing).
+   */
+  private pickFilesToFreeSpace(
+    deviceFiles: DeviceFile[],
+    protectExtra: string[],
+    bytesShort: number
+  ): string[] {
+    const first = this.pickGifDeletions(
+      deviceFiles,
+      this.getProtectedFilenames(protectExtra),
+      bytesShort
+    );
+    if (first.freed >= bytesShort) {
+      return first.names;
+    }
+
+    const second = this.pickGifDeletions(
+      deviceFiles,
+      new Set([...protectExtra, ...first.names]),
+      bytesShort - first.freed
+    );
+    return first.names.concat(second.names);
+  }
+
+  private pickGifDeletions(
+    deviceFiles: DeviceFile[],
+    skip: Set<string>,
+    bytesShort: number
+  ): { names: string[]; freed: number } {
+    const candidates = deviceFiles
+      .filter(f => this.isGifFilename(f.name) && !skip.has(f.name))
+      .sort((a, b) => b.size - a.size);
+
+    const names: string[] = [];
+    let freed = 0;
+    for (const file of candidates) {
+      if (freed >= bytesShort) break;
+      names.push(file.name);
+      freed += file.size;
+    }
+    return { names, freed };
+  }
+
+  /**
    * Ensure a GIF is present on the device: skip upload if cached, otherwise free space and upload.
+   * Eviction uses cached sizes. Lists the FS only to seed an empty cache (or as space fallback).
    */
   private ensureGifOnDevice(
     ip: string,
-    filename: string
+    filename: string,
+    protectExtra: string[] = []
   ): Observable<{ ok: boolean; reason?: 'space' | 'upload' }> {
-    return forkJoin({
-      files: this.listDeviceFiles(ip),
-      fs: this.getFilesystemInfo(ip)
-    }).pipe(
-      switchMap(({ files, fs }) => {
-        if (files.some(f => f.name === filename)) {
+    if (this.inventory.has(ip, filename)) {
+      return of({ ok: true as const });
+    }
+
+    return this.deviceFileExists(ip, filename).pipe(
+      switchMap(exists => {
+        if (exists === 'yes') {
+          this.inventory.add(ip, filename, 0);
           return of({ ok: true as const });
         }
 
-        return this.getGifSize(filename).pipe(
-          switchMap(size => {
-            if (size <= 0) {
-              return of({ ok: false as const, reason: 'upload' as const });
+        return this.ensureInventorySeeded(ip).pipe(
+          switchMap(() => {
+            if (this.inventory.has(ip, filename)) {
+              return of({ ok: true as const });
             }
 
-            return this.ensureSpaceFor(ip, size, [filename], files, fs.freeBytes).pipe(
-              switchMap(space => {
-                if (!space.ok) {
-                  return of({ ok: false as const, reason: 'space' as const });
+            return this.getGifSize(filename).pipe(
+              switchMap(size => {
+                if (size <= 0) {
+                  return of({ ok: false as const, reason: 'upload' as const });
                 }
-                return this.uploadGifFile(ip, filename).pipe(
-                  map(result =>
-                    result.ok
-                      ? { ok: true as const }
-                      : { ok: false as const, reason: 'upload' as const }
+
+                return this.getFilesystemInfo(ip).pipe(
+                  switchMap(fs =>
+                    this.ensureSpaceFor(
+                      ip,
+                      size,
+                      [filename, ...protectExtra],
+                      this.inventory.files(ip),
+                      fs.freeBytes
+                    ).pipe(
+                      switchMap(space => {
+                        if (!space.ok) {
+                          return of({ ok: false as const, reason: 'space' as const });
+                        }
+                        return this.uploadGifFile(ip, filename).pipe(
+                          map(result =>
+                            result.ok
+                              ? { ok: true as const }
+                              : { ok: false as const, reason: 'upload' as const }
+                          )
+                        );
+                      })
+                    )
                   )
                 );
               })
@@ -460,11 +648,9 @@ export class WledService {
     return { fitting, skipped };
   }
 
-  /** Upload all GIFs sequentially; verify batch once at the end and retry missing files. */
+  /** Upload all GIFs sequentially. Trusts the device UPLOADED response (no FS listing). */
   private uploadAllGifs(ip: string, gifs: GifFile[]): Observable<GifFile[]> {
-    return this.uploadGifBatch(ip, gifs).pipe(
-      switchMap(() => this.verifyAndRetryUploads(ip, gifs, 0))
-    );
+    return this.uploadGifBatch(ip, gifs);
   }
 
   private uploadGifBatch(ip: string, gifs: GifFile[]): Observable<GifFile[]> {
@@ -485,36 +671,6 @@ export class WledService {
       ),
       toArray(),
       map(results => results.filter((g): g is GifFile => g !== null))
-    );
-  }
-
-  private verifyAndRetryUploads(
-    ip: string,
-    gifs: GifFile[],
-    verifyAttempt: number
-  ): Observable<GifFile[]> {
-    return timer(UPLOAD_SETTLE_MS).pipe(
-      switchMap(() => this.listDeviceFiles(ip)),
-      switchMap(files => {
-        const verified = gifs.filter(g => this.isGifFileOnDevice(files, g.file));
-        const missing = gifs.filter(g => !this.isGifFileOnDevice(files, g.file));
-
-        if (missing.length === 0) {
-          return of(verified);
-        }
-
-        if (verifyAttempt >= UPLOAD_MAX_RETRIES) {
-          console.warn(
-            'Playlist upload verification failed:',
-            missing.map(g => g.file)
-          );
-          return of(verified);
-        }
-
-        return this.uploadGifBatch(ip, missing).pipe(
-          switchMap(() => this.verifyAndRetryUploads(ip, gifs, verifyAttempt + 1))
-        );
-      })
     );
   }
 
@@ -674,29 +830,6 @@ export class WledService {
     );
   }
 
-  /** Remove all gifpl-* presets from the device without creating new ones. */
-  private cleanupGifPresets(ip: string): Observable<void> {
-    return this.fetchPresetsJson(ip).pipe(
-      switchMap(presets => {
-        const cleaned = this.removeGifplPresets(presets);
-        const hadGifpl = Object.keys(presets).some(key => {
-          const name = typeof presets[key]?.n === 'string' ? presets[key].n! : '';
-          return name.startsWith(PRESET_PREFIX);
-        });
-
-        if (!hadGifpl) {
-          return of(undefined);
-        }
-
-        return this.uploadPresetsJson(ip, cleaned).pipe(
-          map(() => undefined),
-          catchError(() => of(undefined))
-        );
-      }),
-      catchError(() => of(undefined))
-    );
-  }
-
   private uploadGifFile(ip: string, filename: string, attempt = 0): Observable<{ ok: boolean }> {
     return from(
       this.gifService.fetchGifBlob(filename).then(blob => {
@@ -705,15 +838,14 @@ export class WledService {
         return fetch(`http://${ip}/upload`, {
           method: 'POST',
           body: formData
-        });
+        }).then(async response => ({
+          response,
+          text: await response.text(),
+          size: blob.size
+        }));
       })
     ).pipe(
-      switchMap(response =>
-        from(response.text()).pipe(
-          map(text => ({ response, text }))
-        )
-      ),
-      switchMap(({ response, text }) => {
+      switchMap(({ response, text, size }) => {
         const uploaded = response.ok && /UPLOADED/i.test(text);
         if (!uploaded) {
           if (attempt < UPLOAD_MAX_RETRIES) {
@@ -724,6 +856,7 @@ export class WledService {
           console.warn(`Upload failed for ${filename}:`, response.status, text);
           return of({ ok: false });
         }
+        this.inventory.add(ip, filename, size);
         return of({ ok: true });
       }),
       catchError(err => {
@@ -738,29 +871,65 @@ export class WledService {
     );
   }
 
-  private isGifFileOnDevice(files: DeviceFile[], filename: string): boolean {
-    return files.some(f => f.name === filename || f.name.endsWith('/' + filename));
+  /** Cheap existence check: new WLED editor 404 vs 400 Invalid function. Never downloads the file. */
+  private deviceFileExists(ip: string, filename: string): Observable<DeviceFileExists> {
+    const path = filename.startsWith('/') ? filename : `/${filename}`;
+    return this.http.get(`http://${ip}/edit`, {
+      params: { func: 'exists', path },
+      responseType: 'text',
+      observe: 'response'
+    }).pipe(
+      map(res => interpretExistsResponse(res.status, res.body)),
+      catchError((err: HttpErrorResponse) =>
+        of(interpretExistsResponse(err.status, typeof err.error === 'string' ? err.error : ''))
+      )
+    );
+  }
+
+  /** One listing to populate cached names+sizes. No-op once the inventory has been seeded. */
+  private ensureInventorySeeded(ip: string): Observable<void> {
+    if (this.inventory.isSeeded(ip)) {
+      return of(undefined);
+    }
+    return this.listDeviceFiles(ip).pipe(map(() => undefined));
   }
 
   private listDeviceFiles(ip: string): Observable<DeviceFile[]> {
-    return this.http.get<unknown>(`http://${ip}/edit`, {
+    const inFlight = this.listingInFlight.get(ip);
+    if (inFlight) {
+      return inFlight;
+    }
+
+    const request$ = this.http.get<unknown>(`http://${ip}/edit`, {
       params: { list: '/' },
       responseType: 'json' as 'json'
     }).pipe(
       map(data => this.parseFileList(data)),
+      tap(files => this.inventory.replace(ip, files)),
       catchError(() =>
         this.http.get(`http://${ip}/edit?list=/`, { responseType: 'text' }).pipe(
           map(text => {
             try {
               return this.parseFileList(JSON.parse(text));
             } catch {
-              return [];
+              return null;
             }
           }),
+          tap(files => {
+            if (files) {
+              this.inventory.replace(ip, files);
+            }
+          }),
+          map(files => files ?? []),
           catchError(() => of([]))
         )
-      )
+      ),
+      finalize(() => this.listingInFlight.delete(ip)),
+      shareReplay({ bufferSize: 1, refCount: false })
     );
+
+    this.listingInFlight.set(ip, request$);
+    return request$;
   }
 
   private parseFileList(data: unknown): DeviceFile[] {
