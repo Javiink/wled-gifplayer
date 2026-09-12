@@ -8,6 +8,7 @@ import { FavoritesComponent } from './components/favorites.component';
 import { PlaylistsComponent } from './components/playlists.component';
 import { SettingsComponent } from './components/settings.component';
 import { CurrentGifComponent } from './components/current-gif.component';
+import { PlaybackControlsComponent } from './components/playback-controls.component';
 import { WelcomeToastComponent } from './components/welcome-toast.component';
 import { AppNavBarComponent } from './components/app-nav-bar.component';
 import { ModalService } from './services/modal.service';
@@ -23,6 +24,7 @@ import { WelcomeService } from './services/welcome.service';
     FavoritesComponent,
     PlaylistsComponent,
     CurrentGifComponent,
+    PlaybackControlsComponent,
     WelcomeToastComponent,
     AppNavBarComponent
   ],

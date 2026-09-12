@@ -15,6 +15,22 @@ import {
 } from '../models/playlist.model';
 import { GifFile } from '../models/gif.model';
 
+export interface DevicePlaybackState {
+  on: boolean;
+  bri: number;
+  sx: number;
+  frz: boolean;
+  reachable: boolean;
+}
+
+const DEFAULT_PLAYBACK_STATE: DevicePlaybackState = {
+  on: false,
+  bri: 128,
+  sx: 128,
+  frz: false,
+  reachable: false
+};
+
 interface FilesystemInfo {
   usedKb: number;
   totalKb: number;
@@ -56,6 +72,8 @@ export class WledService {
   private storedIpKey = 'wled_ip';
   private currentGifSubject = new BehaviorSubject<string | null>(null);
   currentGif$ = this.currentGifSubject.asObservable();
+  private deviceStateSubject = new BehaviorSubject<DevicePlaybackState>({ ...DEFAULT_PLAYBACK_STATE });
+  deviceState$ = this.deviceStateSubject.asObservable();
 
   constructor(
     private http: HttpClient,
@@ -77,24 +95,89 @@ export class WledService {
     return this.currentGifSubject.getValue() ?? '';
   }
 
+  /** @deprecated Prefer refreshDeviceState — kept as alias for existing call sites. */
   updateCurrentGif(): void {
+    this.refreshDeviceState();
+  }
+
+  refreshDeviceState(): void {
     const ip = this.getWledIp();
-    if (!ip) return;
+    if (!ip) {
+      this.markUnreachable();
+      return;
+    }
     this.http.get<any>(`http://${ip}/json/state`).pipe(
-      map(state => {
-        if (Array.isArray(state?.seg) && state.seg[0]?.n && state.seg[0].fx == 53) {
-          return state.seg[0].n;
-        }
-        return null;
-      }),
       catchError((error: HttpErrorResponse) => {
         if (error.status === 0 && error.statusText == "Unknown Error") {
           console.error(error);
           this.showMixedContentWarning();
         }
+        this.markUnreachable();
         return of(null);
       })
-    ).subscribe(gif => this.currentGifSubject.next(gif));
+    ).subscribe(state => {
+      if (!state) {
+        return;
+      }
+      this.applyStateResponse(state);
+    });
+  }
+
+  setPower(on: boolean): Observable<boolean> {
+    return this.postPlaybackState({ on });
+  }
+
+  setBrightness(bri: number): Observable<boolean> {
+    return this.postPlaybackState({ bri: this.clampByte(bri) });
+  }
+
+  setSpeed(sx: number): Observable<boolean> {
+    return this.postPlaybackState({ seg: { id: 0, sx: this.clampByte(sx) } });
+  }
+
+  setFreeze(frz: boolean): Observable<boolean> {
+    return this.postPlaybackState({ seg: { id: 0, frz } });
+  }
+
+  private postPlaybackState(payload: Record<string, unknown>): Observable<boolean> {
+    const ip = this.getWledIp();
+    if (!ip) {
+      return of(false);
+    }
+    return this.http.post<void>(`http://${ip}/json/state`, payload).pipe(
+      map(() => true),
+      tap(ok => {
+        if (ok) {
+          this.refreshDeviceState();
+        }
+      }),
+      catchError(() => of(false))
+    );
+  }
+
+  private applyStateResponse(state: any): void {
+    const seg = Array.isArray(state?.seg) ? state.seg[0] : null;
+    const gif =
+      seg?.n && seg.fx == 53 ? String(seg.n) : null;
+    this.currentGifSubject.next(gif);
+
+    const prev = this.deviceStateSubject.getValue();
+    this.deviceStateSubject.next({
+      on: typeof state?.on === 'boolean' ? state.on : prev.on,
+      bri: typeof state?.bri === 'number' ? this.clampByte(state.bri) : prev.bri,
+      sx: typeof seg?.sx === 'number' ? this.clampByte(seg.sx) : prev.sx,
+      frz: typeof seg?.frz === 'boolean' ? seg.frz : prev.frz,
+      reachable: true
+    });
+  }
+
+  private markUnreachable(): void {
+    const prev = this.deviceStateSubject.getValue();
+    this.deviceStateSubject.next({ ...prev, reachable: false });
+  }
+
+  private clampByte(value: number): number {
+    return Math.max(0, Math.min(255, Math.round(value)));
   }
 
   playGif(filename: string): Observable<boolean> {
@@ -282,8 +365,11 @@ export class WledService {
           }
         }).pipe(
           map(() => true),
-          tap(() => {
-            this.currentGifSubject.next(gifs[0].file);
+          tap(ok => {
+            if (ok) {
+              this.currentGifSubject.next(gifs[0].file);
+              this.refreshDeviceState();
+            }
           }),
           catchError(() => of(false))
         );

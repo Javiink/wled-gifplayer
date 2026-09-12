@@ -177,7 +177,7 @@ export class SettingsComponent implements OnDestroy {
     if (!ip || ip === this.manualOptionValue) return;
 
     this.wledService.setWledIp(ip.trim());
-    this.wledService.updateCurrentGif();
+    this.wledService.refreshDeviceState();
     this.stopScan();
     if (this.close) this.close();
   }
