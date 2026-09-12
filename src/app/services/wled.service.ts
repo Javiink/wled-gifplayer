@@ -128,7 +128,9 @@ export class WledService {
   }
 
   setBrightness(bri: number): Observable<boolean> {
-    return this.postPlaybackState({ bri: this.clampByte(bri) });
+    // WLED accepts bri 0 as off, but state responses never return 0 (last on-bri).
+    // Keep brightness in 1–255 so the slider does not jump after refresh.
+    return this.postPlaybackState({ bri: this.clampBrightness(bri) });
   }
 
   setSpeed(sx: number): Observable<boolean> {
@@ -164,7 +166,7 @@ export class WledService {
     const prev = this.deviceStateSubject.getValue();
     this.deviceStateSubject.next({
       on: typeof state?.on === 'boolean' ? state.on : prev.on,
-      bri: typeof state?.bri === 'number' ? this.clampByte(state.bri) : prev.bri,
+      bri: typeof state?.bri === 'number' ? this.clampBrightness(state.bri) : prev.bri,
       sx: typeof seg?.sx === 'number' ? this.clampByte(seg.sx) : prev.sx,
       frz: typeof seg?.frz === 'boolean' ? seg.frz : prev.frz,
       reachable: true
@@ -178,6 +180,10 @@ export class WledService {
 
   private clampByte(value: number): number {
     return Math.max(0, Math.min(255, Math.round(value)));
+  }
+
+  private clampBrightness(value: number): number {
+    return Math.max(1, Math.min(255, Math.round(value)));
   }
 
   playGif(filename: string): Observable<boolean> {
