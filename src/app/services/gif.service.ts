@@ -3,11 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { GifFile } from '../models/gif.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class GifService {
-  private gifServer = 'https://tools.javi.ink/matriink'
-  private defaultEndpoint = this.gifServer + '/gif-collection.php';
+  private gifServer = environment.gifServer;
+  private defaultEndpoint = this.gifServer + environment.gifCollectionEndpoint;
   public gifsCache: GifFile[] = [];
 
   constructor(private http: HttpClient) { }
