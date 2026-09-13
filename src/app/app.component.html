@@ -11,33 +11,39 @@
   (anchorClick)="onNavAnchorClick()"
 />
 
-<section
-  id="top"
-  class="w-full bg-slate-950 border-b border-cyan-900/60"
-  aria-label="Now playing"
->
-  <div class="container mx-auto px-3 py-5 sm:px-4 sm:py-6">
-    <div class="flex flex-wrap sm:flex-nowrap items-center sm:justify-start gap-6 sm:gap-8 w-full">
-      <div class="grow min-w-48 max-w-full sm:max-w-60 flex justify-center">
-        <app-current-gif class="w-full max-w-md"></app-current-gif>
-      </div>
-      <div class="grow w-full max-w-full md:max-w-2/5">
-        <app-playback-controls></app-playback-controls>
+<div [inert]="deviceBusy">
+  <section
+    id="top"
+    class="w-full bg-slate-950 border-b border-cyan-900/60"
+    aria-label="Now playing"
+  >
+    <div class="container mx-auto px-3 py-5 sm:px-4 sm:py-6">
+      <div class="flex flex-wrap sm:flex-nowrap items-center sm:justify-start gap-6 sm:gap-8 w-full">
+        <div class="grow min-w-48 max-w-full sm:max-w-60 flex justify-center">
+          <app-current-gif class="w-full max-w-md"></app-current-gif>
+        </div>
+        <div class="grow w-full max-w-full md:max-w-2/5">
+          <app-playback-controls></app-playback-controls>
+        </div>
       </div>
     </div>
+  </section>
+
+  <div class="container mx-auto px-3 py-4 sm:p-4">
+    <section id="favorites" class="scroll-mt-20 sm:scroll-mt-16">
+      <app-favorites></app-favorites>
+    </section>
+
+    <section id="playlists" class="scroll-mt-20 sm:scroll-mt-16">
+      <app-playlists></app-playlists>
+    </section>
+
+    <section id="all-animations" class="scroll-mt-20 sm:scroll-mt-16">
+      <app-gif-grid-infinite></app-gif-grid-infinite>
+    </section>
   </div>
-</section>
-
-<div class="container mx-auto px-3 py-4 sm:p-4">
-  <section id="favorites" class="scroll-mt-20 sm:scroll-mt-16">
-    <app-favorites></app-favorites>
-  </section>
-
-  <section id="playlists" class="scroll-mt-20 sm:scroll-mt-16">
-    <app-playlists></app-playlists>
-  </section>
-
-  <section id="all-animations" class="scroll-mt-20 sm:scroll-mt-16">
-    <app-gif-grid-infinite></app-gif-grid-infinite>
-  </section>
 </div>
+
+@if (deviceBusy) {
+  <app-device-busy-overlay />
+}

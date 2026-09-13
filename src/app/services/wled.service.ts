@@ -6,6 +6,7 @@ import { DeviceFileExists, interpretExistsResponse } from './device-file-exists'
 import { DeviceFileInventory } from './device-file-inventory';
 import { GifService } from './gif.service';
 import { ModalService } from './modal.service';
+import { BusyService } from './busy.service';
 import { FavoritesService } from './favorites.service';
 import { PlaylistService } from './playlist.service';
 import { HtmlModalContentComponent } from '../components/html-modal-content-component';
@@ -85,6 +86,7 @@ export class WledService {
     private http: HttpClient,
     private gifService: GifService,
     private modal: ModalService,
+    private busy: BusyService,
     private favoritesService: FavoritesService,
     private playlistService: PlaylistService
   ) { }
@@ -216,38 +218,44 @@ export class WledService {
       return of(false);
     }
 
+    if (this.busy.isBusy) {
+      return of(false);
+    }
+
     const protectCurrent = currentFile ? [currentFile] : [];
-    return this.ensureGifOnDevice(ip, filename, protectCurrent).pipe(
-      switchMap(result => {
-        if (!result.ok) {
-          this.modal.open(HtmlModalContentComponent, {
-            html: result.reason === 'space'
-              ? `<p class="mx-3">Not enough free space on the device for <strong>${filename}</strong>.</p>`
-              : `<p class="mx-3">Failed to upload <strong>${filename}</strong> to the device.</p>`
-          });
-          return of(false);
-        }
-        const payload = {
-          on: true,
-          seg: {
-            id: 0,
-            fx: 53,
-            frz: false,
-            sx: 128,
-            n: filename,
-            ix: 0
+    return this.busy.run(
+      this.ensureGifOnDevice(ip, filename, protectCurrent).pipe(
+        switchMap(result => {
+          if (!result.ok) {
+            this.modal.open(HtmlModalContentComponent, {
+              html: result.reason === 'space'
+                ? `<p class="mx-3">Not enough free space on the device for the GIF.</p>`
+                : `<p class="mx-3">Failed to upload the GIF to the device.</p>`
+            });
+            return of(false);
           }
-        };
-        return this.http.post<void>(`http://${ip}/json/state`, payload).pipe(
-          map(() => true),
-          catchError(() => of(false))
-        );
-      }),
-      tap(success => {
-        if (success) {
-          this.updateCurrentGif();
-        }
-      })
+          const payload = {
+            on: true,
+            seg: {
+              id: 0,
+              fx: 53,
+              frz: false,
+              sx: 128,
+              n: filename,
+              ix: 0
+            }
+          };
+          return this.http.post<void>(`http://${ip}/json/state`, payload).pipe(
+            map(() => true),
+            catchError(() => of(false))
+          );
+        }),
+        tap(success => {
+          if (success) {
+            this.updateCurrentGif();
+          }
+        })
+      )
     );
   }
 
@@ -262,13 +270,17 @@ export class WledService {
       return of(false);
     }
 
+    if (this.busy.isBusy) {
+      return of(false);
+    }
+
     const orderedGifs = playlist.randomize
       ? this.shuffle([...playlist.gifs])
       : [...playlist.gifs];
 
     const protectExtra = orderedGifs.map(g => g.file);
 
-    return this.setUploadPlaceholderEffect(ip).pipe(
+    return this.busy.run(this.setUploadPlaceholderEffect(ip).pipe(
       switchMap(() => this.ensureInventorySeeded(ip)),
       switchMap(() => {
         const alreadyOnDevice = orderedGifs.filter(g => this.inventory.has(ip, g.file));
@@ -368,7 +380,7 @@ export class WledService {
         }
         return of(false);
       })
-    );
+    ));
   }
 
   private startPlaylistPlayback(
