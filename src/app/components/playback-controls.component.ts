@@ -3,7 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
-import { DevicePlaybackState, WledService } from '../services/wled.service';
+import { WledService } from '../services/wled.service';
+import { DevicePlaybackState } from '../models/wled.model';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
