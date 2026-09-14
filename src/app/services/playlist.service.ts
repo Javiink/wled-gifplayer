@@ -50,6 +50,28 @@ export class PlaylistService {
     return playlist;
   }
 
+  /** Atomic create with GIF list (import share). Dedupes by file, caps at MAX_PLAYLIST_GIFS. */
+  createWithGifs(params: CreatePlaylistParams, gifs: GifFile[]): Playlist {
+    const seen = new Set<string>();
+    const unique: GifFile[] = [];
+    for (const gif of gifs) {
+      if (!gif?.file || seen.has(gif.file)) continue;
+      seen.add(gif.file);
+      unique.push(gif);
+      if (unique.length >= MAX_PLAYLIST_GIFS) break;
+    }
+
+    const playlist: Playlist = {
+      id: crypto.randomUUID(),
+      name: params.name.trim() || 'Imported playlist',
+      randomize: params.randomize,
+      durationSeconds: params.durationSeconds,
+      gifs: unique
+    };
+    this.savePlaylists([...this.getPlaylists(), playlist]);
+    return playlist;
+  }
+
   update(
     id: string,
     patch: Partial<Pick<Playlist, 'name' | 'randomize' | 'durationSeconds'>>

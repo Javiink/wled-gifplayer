@@ -1,0 +1,5 @@
+export const environment = {
+  production: true,
+  gifServer: 'https://your-gif-server.example',
+  gifCollectionEndpoint: '/gif-collection',
+};

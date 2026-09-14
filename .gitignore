@@ -42,3 +42,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Local environment files (use *.example as templates)
+/src/environments/*
+!/src/environments/*.example

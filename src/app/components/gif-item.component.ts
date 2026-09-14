@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   ElementRef,
   EventEmitter,
@@ -11,6 +12,7 @@ import {
   SimpleChanges,
   ViewChild
 } from '@angular/core';
+import { Router } from '@angular/router';
 import { GifFile } from '../models/gif.model';
 import { MAX_PLAYLIST_GIFS, Playlist } from '../models/playlist.model';
 import { GifService } from '../services/gif.service';
@@ -18,6 +20,8 @@ import { WledService } from '../services/wled.service';
 import { FavoritesService } from '../services/favorites.service';
 import { PlaylistService } from '../services/playlist.service';
 import { ModalService } from '../services/modal.service';
+import { ViewportPresenceService } from '../services/viewport-presence.service';
+import { ShareDeepLinkService } from '../services/share-deep-link.service';
 import { CreatePlaylistModalComponent } from './create-playlist-modal.component';
 import { HtmlModalContentComponent } from './html-modal-content-component';
 import { AsyncPipe, NgClass } from '@angular/common';
@@ -34,30 +38,26 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
       [class.revealed]="mobileControlsVisible || playlistMenuOpen"
       [class.z-[200]]="playlistMenuOpen"
       (mouseleave)="onTileMouseLeave()">
-      <div class="absolute inset-0 overflow-hidden rounded-xs cursor-pointer" (click)="onImageAreaClick($event)">
-        @if (mode === 'playlist' && !(playlist?.gifs?.length)) {
-          <div class="size-full flex items-center justify-center bg-cyan-950 text-cyan-600">
-            <i class="fas fa-list fa-2x"></i>
-          </div>
-        } @else if (mode === 'playlist' && previewUrls.length > 1) {
-          @for (url of previewUrls; track url; let i = $index) {
-            <img
-              [src]="url"
-              class="absolute inset-0 size-full gif transition-opacity duration-300"
-              [class.opacity-0]="i !== previewIndex"
-              [class.opacity-100]="i === previewIndex"
-              [class.pointer-events-none]="i !== previewIndex">
+      <div
+        class="absolute inset-0 overflow-hidden rounded-xs"
+        [class.cursor-pointer]="canExpand"
+        (click)="onImageAreaClick($event)">
+        @if (isNearViewport) {
+          @if (mode === 'playlist' && !(playlist?.gifs?.length)) {
+            <div class="size-full flex items-center justify-center bg-cyan-950 text-cyan-600">
+              <i class="fas fa-list fa-2x"></i>
+            </div>
+          } @else if (previewUrl) {
+            <img [src]="previewUrl" class="size-full gif" alt="">
           }
-        } @else {
-          <img [src]="previewUrl" class="size-full gif">
         }
-        <div class="size-full absolute top-0 left-0 bg-black opacity-0 max-sm:group-[.revealed]:opacity-20 sm:group-hover:opacity-20 pointer-events-none"></div>
+        <div class="size-full absolute top-0 left-0 bg-black opacity-0 max-sm:opacity-20 sm:group-hover:opacity-20 pointer-events-none"></div>
       </div>
 
       <div
-        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:group-[.revealed]:opacity-90 sm:group-hover:opacity-90"
+        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:opacity-90 sm:group-hover:opacity-90"
         [class.!opacity-90]="playlistMenuOpen">
-        <div class="relative flex size-full items-center justify-center pointer-events-none max-sm:group-[.revealed]:pointer-events-auto sm:group-hover:pointer-events-auto">
+        <div class="relative flex size-full items-center justify-center pointer-events-none max-sm:pointer-events-auto sm:group-hover:pointer-events-auto">
           <button
             (click)="onPlay(); $event.stopPropagation()"
             [disabled]="mode === 'playlist' && !(playlist?.gifs?.length)"
@@ -119,6 +119,15 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
               }
             </div>
           }
+          @if (canExpand) {
+            <button
+              type="button"
+              (click)="openExpanded($event)"
+              appTooltip="More..."
+              class="absolute right-1 bottom-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+              <i class="fas fa-ellipsis"></i>
+            </button>
+          }
         </div>
       </div>
     </div>
@@ -129,7 +138,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
     }
   `
 })
-export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
+export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   @Input({ required: true }) gif!: GifFile;
   @Input() mode: 'gif' | 'playlist' = 'gif';
   @Input() playlist?: Playlist;
@@ -137,19 +146,25 @@ export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
   @Input() showPlaylistPicker = true;
   @Input() showEdit = false;
   @Input() showRemove = false;
+  /** When false (e.g. inside expanded modal), free-space / expand icon do not navigate. */
+  @Input() expandOnImageClick = true;
   @Output() remove = new EventEmitter<GifFile>();
 
   @ViewChild('playlistPickerRef') playlistPickerRef?: ElementRef<HTMLElement>;
   @ViewChild('playlistMenuRef') playlistMenuRef?: ElementRef<HTMLElement>;
 
+  /** True when tile is in/near the viewport; controls whether the preview img is mounted. */
+  isNearViewport = false;
   previewUrl = '';
-  previewUrls: string[] = [];
-  previewIndex = 0;
   playlistMenuOpen = false;
   playlistMenuShiftRight = false;
   mobileControlsVisible = false;
+
+  private previewUrls: string[] = [];
+  private previewIndex = 0;
   private previewInterval?: ReturnType<typeof setInterval>;
   private lastPreviewKey = '';
+  private observing = false;
 
   constructor(
     public gifService: GifService,
@@ -157,20 +172,45 @@ export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
     public favoritesService: FavoritesService,
     public playlistService: PlaylistService,
     private modal: ModalService,
-    private elementRef: ElementRef<HTMLElement>
+    private router: Router,
+    private shareDeepLink: ShareDeepLinkService,
+    private elementRef: ElementRef<HTMLElement>,
+    private viewportPresence: ViewportPresenceService
   ) {}
+
+  get canExpand(): boolean {
+    return this.expandOnImageClick && this.mode !== 'playlist';
+  }
 
   ngOnInit(): void {
     this.setupPreview();
+    // Expanded modal mounts off the grid observer path briefly; always show preview there.
+    if (!this.expandOnImageClick) {
+      this.isNearViewport = true;
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.viewportPresence.observe(this.elementRef.nativeElement, near => {
+      if (this.isNearViewport === near) return;
+      this.isNearViewport = near;
+      this.syncPreviewPlayback();
+    });
+    this.observing = true;
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['playlist'] || changes['gif'] || changes['mode']) {
       this.setupPreview();
+      this.syncPreviewPlayback();
     }
   }
 
   ngOnDestroy(): void {
+    if (this.observing) {
+      this.viewportPresence.unobserve(this.elementRef.nativeElement);
+      this.observing = false;
+    }
     this.clearPreviewInterval();
   }
 
@@ -192,13 +232,6 @@ export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
 
       this.previewUrls = files.map(f => this.gifService.getGifUrl(f));
       this.previewUrl = this.previewUrls[0];
-      this.gifService.preloadGifs(files).catch(() => {});
-
-      if (files.length > 1) {
-        this.previewInterval = setInterval(() => {
-          this.previewIndex = (this.previewIndex + 1) % this.previewUrls.length;
-        }, 1500);
-      }
       return;
     }
 
@@ -207,7 +240,29 @@ export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
     this.lastPreviewKey = key;
     this.clearPreviewInterval();
     this.previewUrls = [];
+    this.previewIndex = 0;
     this.previewUrl = this.gifService.getGifUrl(this.gif.file);
+  }
+
+  /** Start/stop playlist rotation and keep a single active preview URL. */
+  private syncPreviewPlayback(): void {
+    this.clearPreviewInterval();
+
+    if (!this.isNearViewport) {
+      return;
+    }
+
+    if (this.mode === 'playlist' && this.previewUrls.length > 1) {
+      this.previewUrl = this.previewUrls[this.previewIndex];
+      this.previewInterval = setInterval(() => {
+        this.previewIndex = (this.previewIndex + 1) % this.previewUrls.length;
+        this.previewUrl = this.previewUrls[this.previewIndex];
+        // Warm the next frame so rotation feels snappy without stacking imgs.
+        const next = this.previewUrls[(this.previewIndex + 1) % this.previewUrls.length];
+        const warm = new Image();
+        warm.src = next;
+      }, 1500);
+    }
   }
 
   private clearPreviewInterval(): void {
@@ -323,21 +378,17 @@ export class GifItemComponent implements OnInit, OnChanges, OnDestroy {
     });
   }
 
-  onImageAreaClick(event: Event): void {
-    if (!this.isMobileViewport()) {
-      this.onPlay();
+  onImageAreaClick(_event: Event): void {
+    if (!this.canExpand) {
       return;
     }
-    if (!this.mobileControlsVisible) {
-      event.stopPropagation();
-      this.mobileControlsVisible = true;
-      return;
-    }
-    this.onPlay();
+    this.openExpanded();
   }
 
-  private isMobileViewport(): boolean {
-    return window.matchMedia('(max-width: 639px)').matches;
+  openExpanded(event?: Event): void {
+    event?.stopPropagation();
+    if (!this.canExpand) return;
+    void this.router.navigate(['/gif', this.shareDeepLink.gifRouteId(this.gif.file)]);
   }
 
   onPlay(): void {

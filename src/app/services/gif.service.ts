@@ -3,11 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import { GifFile } from '../models/gif.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class GifService {
-  private gifServer = 'https://tools.javi.ink/matriink'
-  private defaultEndpoint = this.gifServer + '/gif-collection.php';
+  private gifServer = environment.gifServer;
+  private defaultEndpoint = this.gifServer + environment.gifCollectionEndpoint;
   public gifsCache: GifFile[] = [];
 
   constructor(private http: HttpClient) { }
@@ -70,5 +71,25 @@ export class GifService {
       if (!res.ok) throw new Error(`Failed to fetch ${filename}`);
       return res.blob();
     });
+  }
+
+  /** Best-effort byte size via HEAD Content-Length, then full fetch. */
+  async getGifByteSize(filename: string): Promise<number> {
+    const url = this.getGifUrl(filename);
+    try {
+      const head = await fetch(url, { method: 'HEAD' });
+      const len = head.headers.get('content-length');
+      if (head.ok && len) {
+        const n = Number(len);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+    } catch {
+      // fall through
+    }
+    try {
+      return (await this.fetchGifBlob(filename)).size;
+    } catch {
+      return 0;
+    }
   }
 }
