@@ -17,25 +17,30 @@ export class ModalService {
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically()
     });
 
-    const subject = new Subject<R|undefined>();
+    const subject = new Subject<R | undefined>();
     const portal = new ComponentPortal(ModalComponent);
     const containerRef: ComponentRef<ModalComponent> = overlayRef.attach(portal);
 
-    containerRef.instance.innerComponent = component;
-    containerRef.instance.innerData = data;
-    containerRef.instance.closeFn = (result?: R) => {
-      subject.next(result!);
+    let settled = false;
+    const subs: Subscription[] = [];
+    const settle = (result?: R) => {
+      if (settled) return;
+      settled = true;
+      subject.next(result);
       subject.complete();
-      overlayRef.dispose();
-      backdropSub.unsubscribe();
+      for (const sub of subs) sub.unsubscribe();
+      if (overlayRef.hasAttached()) {
+        overlayRef.dispose();
+      }
     };
 
-    const backdropSub: Subscription = overlayRef.backdropClick().subscribe(() => {
-      subject.next(undefined);
-      subject.complete();
-      overlayRef.dispose();
-      backdropSub.unsubscribe();
-    });
+    containerRef.instance.innerComponent = component;
+    containerRef.instance.innerData = data;
+    containerRef.instance.closeFn = (result?: R) => settle(result);
+
+    subs.push(overlayRef.backdropClick().subscribe(() => settle(undefined)));
+    // disposeOnNavigation / external dispose must resolve the open() promise
+    subs.push(overlayRef.detachments().subscribe(() => settle(undefined)));
 
     return firstValueFrom(subject);
   }

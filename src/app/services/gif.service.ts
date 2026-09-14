@@ -72,4 +72,24 @@ export class GifService {
       return res.blob();
     });
   }
+
+  /** Best-effort byte size via HEAD Content-Length, then full fetch. */
+  async getGifByteSize(filename: string): Promise<number> {
+    const url = this.getGifUrl(filename);
+    try {
+      const head = await fetch(url, { method: 'HEAD' });
+      const len = head.headers.get('content-length');
+      if (head.ok && len) {
+        const n = Number(len);
+        if (Number.isFinite(n) && n > 0) return n;
+      }
+    } catch {
+      // fall through
+    }
+    try {
+      return (await this.fetchGifBlob(filename)).size;
+    } catch {
+      return 0;
+    }
+  }
 }
