@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import {
-  AVAILABLE_LANGS,
+  AVAILABLE_LANGS_SORTED,
   DEFAULT_LANG,
   isLangId,
   isRtlLang,
@@ -15,7 +15,7 @@ const STORAGE_KEY = 'languagePreference';
 @Injectable({ providedIn: 'root' })
 export class LanguagePreferenceService {
   private readonly t = inject(TranslocoService);
-  readonly availableLangs = AVAILABLE_LANGS;
+  readonly availableLangs = AVAILABLE_LANGS_SORTED;
 
   /** Apply stored preference (or Auto) at startup and whenever preference changes. */
   init(): Promise<unknown> {

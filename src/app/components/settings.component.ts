@@ -10,7 +10,7 @@ import { Subject, Subscription } from 'rxjs';
 import { TranslocoService } from '@jsverse/transloco';
 import { TPipe } from '../i18n/t.pipe';
 import { LanguagePreferenceService } from '../i18n/language-preference.service';
-import { LanguagePreference } from '../i18n/available-langs';
+import { LanguagePreference, langSelectLabel } from '../i18n/available-langs';
 
 type SettingsMode = 'manual' | 'dropdown';
 
@@ -108,7 +108,7 @@ type SettingsMode = 'manual' | 'dropdown';
         >
           <option value="auto">{{ 'settings.language.auto' | t }}</option>
           @for (lang of availableLangs; track lang.id) {
-            <option [value]="lang.id">{{ lang.label }}</option>
+            <option [value]="lang.id">{{ langLabel(lang) }}</option>
           }
         </select>
       </div>
@@ -125,6 +125,7 @@ export class SettingsComponent implements OnDestroy {
   close!: (result?: unknown) => void;
   languagePreference: LanguagePreference = 'auto';
   readonly availableLangs;
+  readonly langLabel = langSelectLabel;
 
   readonly manualOptionValue = MANUAL_OPTION_VALUE;
 
