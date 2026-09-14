@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Gorde",
+    "close": "Itxi",
+    "settings": "Ezarpenak",
+    "help": "Laguntza",
+    "share": "Partekatu",
+    "copied": "Kopiatuta!",
+    "copyFailed": "Ezin izan da kopiatu"
+  },
+  "nav": {
+    "aria": "Nabigazio nagusia",
+    "favorites": "Gogokoak",
+    "playlists": "Erreprodukzio-zerrendak",
+    "allAnimations": "Animazio guztiak"
+  },
+  "home": {
+    "nowPlaying": "Orain erreproduzitzen"
+  },
+  "currentGif": {
+    "alt": "Uneko GIF-a",
+    "empty": "Une honetan ez dago ezer erreproduzitzen"
+  },
+  "busy": {
+    "aria": "Gailuarekin lanean",
+    "label": "Lanean…"
+  },
+  "settings": {
+    "title": "Ezarpenak",
+    "deviceIp": "WLED oinarri duen 2D matrize-gailuaren IP-a:",
+    "ipPlaceholder": "adib. 192.168.X.X",
+    "scan": "Bilatu",
+    "selectDevice": "Hautatu gailu bat…",
+    "enterIpManually": "Sartu IP-a eskuz…",
+    "scanning": "2D matrize-gailuak bilatzen sare lokalean…",
+    "scanningHint": "Prozesua azkartu dezakezu ezagutzen duzun WLED gailu baten IP-a eskuz jarrita.",
+    "noDevices": "Ez da 2D matrize-gailurik aurkitu. Sartu IP bat eskuz edo saiatu berriro bilatzen.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Hizkuntza",
+      "auto": "Automatikoa (gailuaren hizkuntza)"
+    }
+  },
+  "playback": {
+    "brightness": "Distira",
+    "brightnessAria": "Distira {{percent}}%",
+    "speed": "Abiadura",
+    "speedHelpTitle": "Erreprodukzio-abiadura",
+    "speedHelpBody": "0 = motelena, 255 = azkarrena. Balio lehenetsia 128 da.",
+    "resetSpeed": "Berrezarri abiadura",
+    "power": "Piztu/itzali",
+    "play": "Erreproduzitu",
+    "pause": "Pausatu"
+  },
+  "playlist": {
+    "name": "Izena",
+    "namePlaceholder": "Nire erreprodukzio-zerrenda",
+    "shuffle": "Ausazko erreprodukzioa",
+    "duration": "GIF bakoitzaren iraupena",
+    "seconds": "{{count}} segundo",
+    "new": "Zerrenda berria",
+    "edit": "Editatu zerrenda",
+    "import": "Inportatu zerrenda",
+    "importAction": "Inportatu",
+    "delete": "Ezabatu zerrenda",
+    "gifsCount": "GIF-ak ({{count}})",
+    "emptyGifs": "Oraindik ez dago GIF-ik zerrenda honetan.",
+    "noPlaylistsYet": "Oraindik ez dago erreprodukzio-zerrendarik",
+    "createNew": "Sortu zerrenda berria",
+    "addTo": "Gehitu zerrendara",
+    "editTooltip": "Editatu erreprodukzio-zerrenda",
+    "removeFrom": "Kendu zerrendatik",
+    "full": "Zerrenda beteta dago",
+    "fullWarning": "Zerrenda honek jada gehienezko <strong>{{max}}</strong> GIF ditu.",
+    "importedName": "Inportatutako zerrenda"
+  },
+  "gif": {
+    "favorite": "Gogokoa",
+    "more": "Gehiago…",
+    "addToFavorites": "Gehitu gogokoetara",
+    "removeFromFavorites": "Kendu gogokoetatik",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Kaixo! 👋",
+    "p1": "Tresna honek GIF animazioak erreproduzitzen ditu zure WLED oinarriko LED 2D matrize-gailuan. Konfiguratu gailuaren IP helbidea <i class=\"fas fa-cog\"></i> ezarpenetan eta sakatu <i class=\"fas fa-play\"></i> botoia gustuko duzun animazioan!",
+    "p2Before": "Honek funtzionatzeko, 16×16 pixeleko LED matrize bat behar duzu",
+    "p2After": "16.0+ bertsioarekin.",
+    "p3": "GIF animazioak egunero eguneratzen dira.",
+    "p4": "Proiektu hau ez dago WLED taldearekin afiliatuta, ezta haien onespenik duenik ere.",
+    "github": "Eman begiratu bat proiektu honi GitHub-en.",
+    "gotIt": "Ulertuta"
+  },
+  "share": {
+    "gifNotFound": "GIF-a ez da aurkitu.",
+    "invalidPlaylistLink": "Zerrendaren esteka ez da baliozkoa."
+  },
+  "notifications": {
+    "missingDeviceIp": "Konfiguratu lehenik WLED gailuaren IP helbidea <i class=\"fas fa-cog\"></i> Ezarpenetan.",
+    "notEnoughSpaceForGif": "Ez dago nahikoa toki libre gailuan GIF-arentzat.",
+    "gifUploadFailed": "Ezin izan da GIF-a gailura igo.",
+    "playlistOutOfSpace": "Ez dago nahikoa toki libre gailuan zerrenda hau erreproduzitzeko.",
+    "playlistGifsSkipped": "GIF batzuk saltatu egin dira gailuko biltegiratze mugatua dela eta: <strong>{{names}}</strong>. {{playable}} erreproduzitzen {{total}}-tik.",
+    "playlistUploadsFailed": "Ezin izan da zerrenda honetako GIF bat ere gailura igo. Saiatu berriro.",
+    "playlistUploadsPartiallyFailed": "Igoera batzuk huts egin dute edo ezin izan dira egiaztatu gailuan: <strong>{{names}}</strong>. Eskuragarri dauden GIF-ekin jarraitzen.",
+    "notEnoughPresetSlots": "Ezin da zerrenda hau erreproduzitu: ez dago nahikoa preset toki libre WLED gailuan. Askatu preset batzuk (edo txikitu zerrendaren tamaina) eta saiatu berriro.",
+    "presetsUpdateFailed": "Ezin izan dira preset-ak eguneratu WLED gailuan. Saiatu berriro.",
+    "mixedContent": {
+      "title": "Hara! 😕",
+      "p1": "Eskaerak ezin izan du zure gailura iritsi. Egiaztatu IP helbidea zuzena dela eta gailua irisgarria dela. Errore hau jasotzen jarraitzen baduzu, ziurrenik edukia mistoaren segurtasun-politikak eragiten du.",
+      "whatNow": "❓ Eta orain zer?",
+      "p2": "Politika hori desgaitu dezakezu gune-ezarpenen ikonoan klik eginez (URL barraren ezkerrean) > Gunearen ezarpenak > Eduki ez-segurua > Baimendu, eta ondoren orria freskatuz.",
+      "whyTitle": "Zergatik blokeatzen da? Segurua al da edukia baimentzea?",
+      "p3": "Aplikazio hau HTTPS testuinguru seguru batetik kargatzen ari zaren bitartean (GitHub Pages) eta zure WLED gailura HTTP testuinguru ez-seguru batean iristen saiatzen denez (ez du SSL ziurtagiririk), nabigatzaileak blokeatu egiten ditu aplikazioak gailura egiten dituen eskaerak. Eginbide hau desgaitzean, aplikazioari zure gailura iristea baimentzen diozu. Testuinguru honetan segurua da, baina ez zenuke edonon egin behar zer eragin dezakeen jakin gabe."
+    }
+  }
+}

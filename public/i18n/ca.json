@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Desa",
+    "close": "Tanca",
+    "settings": "Configuració",
+    "help": "Ajuda",
+    "share": "Comparteix",
+    "copied": "Copiat!",
+    "copyFailed": "No s'ha pogut copiar"
+  },
+  "nav": {
+    "aria": "Navegació principal",
+    "favorites": "Preferits",
+    "playlists": "Llistes de reproducció",
+    "allAnimations": "Totes les animacions"
+  },
+  "home": {
+    "nowPlaying": "S'està reproduint"
+  },
+  "currentGif": {
+    "alt": "GIF actual",
+    "empty": "Ara mateix no s'està reproduint res"
+  },
+  "busy": {
+    "aria": "Treballant amb el dispositiu",
+    "label": "Treballant…"
+  },
+  "settings": {
+    "title": "Configuració",
+    "deviceIp": "IP del teu dispositiu de matriu 2D basat en WLED:",
+    "ipPlaceholder": "p. ex. 192.168.X.X",
+    "scan": "Cerca",
+    "selectDevice": "Selecciona un dispositiu…",
+    "enterIpManually": "Introdueix la IP manualment…",
+    "scanning": "S'estan cercant dispositius de matriu 2D a la xarxa local…",
+    "scanningHint": "Pots accelerar aquest procés indicant manualment la IP d'un dispositiu WLED que ja coneguis.",
+    "noDevices": "No s'ha trobat cap dispositiu de matriu 2D. Introdueix una IP manualment o torna a cercar.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Idioma",
+      "auto": "Automàtic (idioma del dispositiu)"
+    }
+  },
+  "playback": {
+    "brightness": "Brillantor",
+    "brightnessAria": "Brillantor {{percent}}%",
+    "speed": "Velocitat",
+    "speedHelpTitle": "Velocitat de reproducció",
+    "speedHelpBody": "0 = més lenta, 255 = més ràpida. El valor per defecte és 128.",
+    "resetSpeed": "Restableix la velocitat",
+    "power": "Encesa",
+    "play": "Reprodueix",
+    "pause": "Posa en pausa"
+  },
+  "playlist": {
+    "name": "Nom",
+    "namePlaceholder": "La meva llista de reproducció",
+    "shuffle": "Reproducció aleatòria",
+    "duration": "Durada per GIF",
+    "seconds": "{{count}} segons",
+    "new": "Llista nova",
+    "edit": "Edita la llista",
+    "import": "Importa una llista",
+    "importAction": "Importa",
+    "delete": "Suprimeix la llista",
+    "gifsCount": "GIFs ({{count}})",
+    "emptyGifs": "Encara no hi ha GIFs en aquesta llista.",
+    "noPlaylistsYet": "Encara no hi ha llistes de reproducció",
+    "createNew": "Crea una llista nova",
+    "addTo": "Afegeix a la llista",
+    "editTooltip": "Edita la llista de reproducció",
+    "removeFrom": "Treu de la llista",
+    "full": "La llista està plena",
+    "fullWarning": "Aquesta llista ja té el màxim de <strong>{{max}}</strong> GIFs.",
+    "importedName": "Llista importada"
+  },
+  "gif": {
+    "favorite": "Preferit",
+    "more": "Més…",
+    "addToFavorites": "Afegeix als preferits",
+    "removeFromFavorites": "Treu dels preferits",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Hola! 👋",
+    "p1": "Aquesta eina reprodueix animacions GIF al teu dispositiu de matriu LED 2D basat en WLED. Només cal que configuris la IP del dispositiu a la <i class=\"fas fa-cog\"></i> configuració i facis clic al botó <i class=\"fas fa-play\"></i> de l'animació que t'agradi!",
+    "p2Before": "Perquè funcioni necessites una matriu LED de 16×16 píxels amb",
+    "p2After": "versió 16.0 o superior.",
+    "p3": "Les animacions GIF s'actualitzen diàriament.",
+    "p4": "Aquest projecte no està afiliat ni avalat per l'equip de WLED.",
+    "github": "Dona un cop d'ull a aquest projecte a GitHub.",
+    "gotIt": "Entesos"
+  },
+  "share": {
+    "gifNotFound": "No s'ha trobat el GIF.",
+    "invalidPlaylistLink": "L'enllaç de la llista no és vàlid."
+  },
+  "notifications": {
+    "missingDeviceIp": "Configura primer la IP del dispositiu WLED a <i class=\"fas fa-cog\"></i> Configuració.",
+    "notEnoughSpaceForGif": "No hi ha prou espai lliure al dispositiu per al GIF.",
+    "gifUploadFailed": "No s'ha pogut pujar el GIF al dispositiu.",
+    "playlistOutOfSpace": "No hi ha prou espai lliure al dispositiu per reproduir aquesta llista.",
+    "playlistGifsSkipped": "S'han omès alguns GIFs per manca d'espai al dispositiu: <strong>{{names}}</strong>. S'estan reproduint {{playable}} de {{total}}.",
+    "playlistUploadsFailed": "No s'ha pogut pujar cap GIF d'aquesta llista al dispositiu. Torna-ho a provar.",
+    "playlistUploadsPartiallyFailed": "Algunes pujades han fallat o no s'han pogut verificar al dispositiu: <strong>{{names}}</strong>. Es continua amb els GIF disponibles.",
+    "notEnoughPresetSlots": "No es pot reproduir aquesta llista: no hi ha prou ranures de preset lliures al dispositiu WLED. Allibera alguns presets (o redueix la mida de la llista) i torna-ho a provar.",
+    "presetsUpdateFailed": "No s'han pogut actualitzar els presets al dispositiu WLED. Torna-ho a provar.",
+    "mixedContent": {
+      "title": "Ostres! 😕",
+      "p1": "La sol·licitud no ha pogut arribar al teu dispositiu. Comprova que l'adreça IP sigui correcta i que el dispositiu sigui accessible. Si continues rebent aquest error, és probable que el causi la política de seguretat de contingut mixt.",
+      "whatNow": "❓ I ara què?",
+      "p2": "Pots desactivar aquesta política fent clic a la icona de configuració del lloc (a l'esquerra de la barra d'URL) > Configuració del lloc > Contingut no segur > Permet, i després actualitzar la pàgina.",
+      "whyTitle": "Per què es bloqueja? És segur permetre el contingut?",
+      "p3": "Com que estàs carregant aquesta aplicació des d'un context segur HTTPS (GitHub Pages) i ella intenta arribar al teu dispositiu WLED en un context HTTP insegur (no té certificat SSL), el navegador bloqueja les peticions que l'aplicació fa al dispositiu. En desactivar aquesta funció permets que l'aplicació es comuniqui amb el teu dispositiu. En aquest context és segur, però no ho hauries de fer a tot arreu si no saps què podria afectar."
+    }
+  }
+}
