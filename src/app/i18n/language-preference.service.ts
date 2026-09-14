@@ -5,6 +5,7 @@ import {
   AVAILABLE_LANGS,
   DEFAULT_LANG,
   isLangId,
+  isRtlLang,
   LangId,
   LanguagePreference
 } from './available-langs';
@@ -64,5 +65,6 @@ export class LanguagePreferenceService {
     await firstValueFrom(this.t.load(lang));
     this.t.setActiveLang(lang);
     document.documentElement.lang = lang;
+    document.documentElement.dir = isRtlLang(lang) ? 'rtl' : 'ltr';
   }
 }

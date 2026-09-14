@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "保存",
+    "close": "閉じる",
+    "settings": "設定",
+    "help": "ヘルプ",
+    "share": "共有",
+    "copied": "コピーしました！",
+    "copyFailed": "コピーに失敗しました"
+  },
+  "nav": {
+    "aria": "メインナビゲーション",
+    "favorites": "お気に入り",
+    "playlists": "プレイリスト",
+    "allAnimations": "すべてのアニメーション"
+  },
+  "home": {
+    "nowPlaying": "再生中"
+  },
+  "currentGif": {
+    "alt": "現在の GIF",
+    "empty": "現在再生中のものはありません"
+  },
+  "busy": {
+    "aria": "デバイスと通信中",
+    "label": "処理中…"
+  },
+  "settings": {
+    "title": "設定",
+    "deviceIp": "WLED ベースの 2D マトリクスデバイスの IP：",
+    "ipPlaceholder": "例：192.168.X.X",
+    "scan": "スキャン",
+    "selectDevice": "デバイスを選択…",
+    "enterIpManually": "IP を手動で入力…",
+    "scanning": "ローカルネットワーク上の 2D マトリクスデバイスを検索しています…",
+    "scanningHint": "既知の WLED デバイスの IP を手動で設定すると、この処理を短縮できます。",
+    "noDevices": "2D マトリクスデバイスが見つかりませんでした。IP を手動で入力するか、もう一度スキャンしてください。",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "言語",
+      "auto": "自動（デバイスの言語）"
+    }
+  },
+  "playback": {
+    "brightness": "明るさ",
+    "brightnessAria": "明るさ {{percent}}%",
+    "speed": "速度",
+    "speedHelpTitle": "再生速度",
+    "speedHelpBody": "0 = 最も遅い、255 = 最も速い。デフォルトは 128 です。",
+    "resetSpeed": "速度をリセット",
+    "power": "電源",
+    "play": "再生",
+    "pause": "一時停止"
+  },
+  "playlist": {
+    "name": "名前",
+    "namePlaceholder": "マイプレイリスト",
+    "shuffle": "シャッフル再生",
+    "duration": "GIF ごとの再生時間",
+    "seconds": "{{count}} 秒",
+    "new": "新しいプレイリスト",
+    "edit": "プレイリストを編集",
+    "import": "プレイリストをインポート",
+    "importAction": "インポート",
+    "delete": "プレイリストを削除",
+    "gifsCount": "GIF（{{count}}）",
+    "emptyGifs": "このプレイリストにはまだ GIF がありません。",
+    "noPlaylistsYet": "まだプレイリストがありません",
+    "createNew": "新しいプレイリストを作成",
+    "addTo": "プレイリストに追加",
+    "editTooltip": "プレイリストを編集",
+    "removeFrom": "プレイリストから削除",
+    "full": "プレイリストがいっぱいです",
+    "fullWarning": "このプレイリストはすでに最大の <strong>{{max}}</strong> 個の GIF に達しています。",
+    "importedName": "インポートしたプレイリスト"
+  },
+  "gif": {
+    "favorite": "お気に入り",
+    "more": "その他…",
+    "addToFavorites": "お気に入りに追加",
+    "removeFromFavorites": "お気に入りから削除",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "こんにちは！👋",
+    "p1": "このツールは、WLED ベースの LED 2D マトリクスデバイスで GIF アニメーションを再生します。<i class=\"fas fa-cog\"></i> 設定でデバイスの IP アドレスを設定し、好きなアニメーションの <i class=\"fas fa-play\"></i> ボタンを押すだけです！",
+    "p2Before": "動作させるには、16×16 ピクセルの LED マトリクスが必要で、",
+    "p2After": "バージョン 16.0 以降が動作している必要があります。",
+    "p3": "GIF アニメーションは毎日更新されます。",
+    "p4": "このプロジェクトは WLED チームとは提携しておらず、公式の承認も受けていません。",
+    "github": "GitHub でこのプロジェクトを見る。",
+    "gotIt": "了解"
+  },
+  "share": {
+    "gifNotFound": "GIF が見つかりません。",
+    "invalidPlaylistLink": "プレイリストのリンクが無効です。"
+  },
+  "notifications": {
+    "missingDeviceIp": "先に <i class=\"fas fa-cog\"></i> 設定で WLED デバイスの IP アドレスを設定してください。",
+    "notEnoughSpaceForGif": "デバイスに GIF を保存する空き容量が足りません。",
+    "gifUploadFailed": "GIF をデバイスにアップロードできませんでした。",
+    "playlistOutOfSpace": "このプレイリストを再生するための空き容量がデバイスに足りません。",
+    "playlistGifsSkipped": "デバイスの空き容量不足のため、一部の GIF をスキップしました：<strong>{{names}}</strong>。{{total}} 件中 {{playable}} 件を再生しています。",
+    "playlistUploadsFailed": "このプレイリストの GIF をデバイスにアップロードできませんでした。もう一度お試しください。",
+    "playlistUploadsPartiallyFailed": "一部のアップロードに失敗したか、デバイス上で確認できませんでした：<strong>{{names}}</strong>。利用可能な GIF で続行します。",
+    "notEnoughPresetSlots": "このプレイリストを再生できません：WLED デバイスに空きプリセットスロットが足りません。プリセットを解放する（またはプレイリストを小さくする）してから、もう一度お試しください。",
+    "presetsUpdateFailed": "WLED デバイスのプリセットを更新できませんでした。もう一度お試しください。",
+    "mixedContent": {
+      "title": "おっと！😕",
+      "p1": "リクエストがデバイスに届きませんでした。IP アドレスが正しいこと、デバイスに到達できることを確認してください。このエラーが続く場合は、混合コンテンツのセキュリティポリシーが原因である可能性が高いです。",
+      "whatNow": "❓ どうすればいい？",
+      "p2": "URL バー左側のサイト設定アイコン > サイトの設定 > 安全でないコンテンツ > 許可、の順に選び、このポリシーを無効にしてからページを再読み込みしてみてください。",
+      "whyTitle": "なぜブロックされるの？コンテンツを許可しても安全？",
+      "p3": "このアプリは安全な HTTPS 環境（GitHub Pages）から読み込まれていますが、SSL 証明書のない安全でない HTTP 経由で WLED デバイスへアクセスしようとするため、ブラウザがリクエストをブロックします。この機能を無効にすると、アプリがデバイスと通信できるようになります。この用途では安全ですが、影響が分からない場合は他のサイトで同様の操作をしないでください。"
+    }
+  }
+}

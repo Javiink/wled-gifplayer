@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "저장",
+    "close": "닫기",
+    "settings": "설정",
+    "help": "도움말",
+    "share": "공유",
+    "copied": "복사됨!",
+    "copyFailed": "복사하지 못했습니다"
+  },
+  "nav": {
+    "aria": "주 탐색",
+    "favorites": "즐겨찾기",
+    "playlists": "재생목록",
+    "allAnimations": "모든 애니메이션"
+  },
+  "home": {
+    "nowPlaying": "지금 재생 중"
+  },
+  "currentGif": {
+    "alt": "현재 GIF",
+    "empty": "지금 재생 중인 항목이 없습니다"
+  },
+  "busy": {
+    "aria": "기기와 통신 중",
+    "label": "작업 중…"
+  },
+  "settings": {
+    "title": "설정",
+    "deviceIp": "WLED 기반 2D 매트릭스 기기 IP:",
+    "ipPlaceholder": "예: 192.168.X.X",
+    "scan": "검색",
+    "selectDevice": "기기 선택…",
+    "enterIpManually": "IP 직접 입력…",
+    "scanning": "로컬 네트워크에서 2D 매트릭스 기기를 검색하는 중…",
+    "scanningHint": "알고 있는 WLED 기기의 IP를 직접 입력하면 이 과정을 더 빠르게 진행할 수 있습니다.",
+    "noDevices": "2D 매트릭스 기기를 찾지 못했습니다. IP를 직접 입력하거나 다시 검색해 보세요.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "언어",
+      "auto": "자동 (기기 언어)"
+    }
+  },
+  "playback": {
+    "brightness": "밝기",
+    "brightnessAria": "밝기 {{percent}}%",
+    "speed": "속도",
+    "speedHelpTitle": "재생 속도",
+    "speedHelpBody": "0 = 가장 느림, 255 = 가장 빠름. 기본값은 128입니다.",
+    "resetSpeed": "속도 초기화",
+    "power": "전원",
+    "play": "재생",
+    "pause": "일시정지"
+  },
+  "playlist": {
+    "name": "이름",
+    "namePlaceholder": "내 재생목록",
+    "shuffle": "셔플 재생",
+    "duration": "GIF당 재생 시간",
+    "seconds": "{{count}}초",
+    "new": "새 재생목록",
+    "edit": "재생목록 편집",
+    "import": "재생목록 가져오기",
+    "importAction": "가져오기",
+    "delete": "재생목록 삭제",
+    "gifsCount": "GIF ({{count}})",
+    "emptyGifs": "이 재생목록에 아직 GIF가 없습니다.",
+    "noPlaylistsYet": "아직 재생목록이 없습니다",
+    "createNew": "새 재생목록 만들기",
+    "addTo": "재생목록에 추가",
+    "editTooltip": "재생목록 편집",
+    "removeFrom": "재생목록에서 제거",
+    "full": "재생목록이 가득 찼습니다",
+    "fullWarning": "이 재생목록은 이미 최대 <strong>{{max}}</strong>개의 GIF를 담고 있습니다.",
+    "importedName": "가져온 재생목록"
+  },
+  "gif": {
+    "favorite": "즐겨찾기",
+    "more": "더보기…",
+    "addToFavorites": "즐겨찾기에 추가",
+    "removeFromFavorites": "즐겨찾기에서 제거",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "안녕하세요! 👋",
+    "p1": "이 도구는 WLED 기반 LED 2D 매트릭스 기기에서 GIF 애니메이션을 재생합니다. <i class=\"fas fa-cog\"></i> 설정에서 기기 IP 주소를 구성한 뒤, 원하는 애니메이션의 <i class=\"fas fa-play\"></i> 버튼을 누르면 됩니다!",
+    "p2Before": "사용하려면 16×16 픽셀 LED 매트릭스가 필요하며,",
+    "p2After": "버전 16.0 이상이 동작해야 합니다.",
+    "p3": "GIF 애니메이션은 매일 업데이트됩니다.",
+    "p4": "이 프로젝트는 WLED 팀과 제휴되어 있지 않으며, 공식 승인을 받은 것도 아닙니다.",
+    "github": "GitHub에서 이 프로젝트를 확인해 보세요.",
+    "gotIt": "알겠습니다"
+  },
+  "share": {
+    "gifNotFound": "GIF를 찾을 수 없습니다.",
+    "invalidPlaylistLink": "재생목록 링크가 올바르지 않습니다."
+  },
+  "notifications": {
+    "missingDeviceIp": "먼저 <i class=\"fas fa-cog\"></i> 설정에서 WLED 기기의 IP 주소를 구성하세요.",
+    "notEnoughSpaceForGif": "기기에 GIF를 저장할 여유 공간이 부족합니다.",
+    "gifUploadFailed": "GIF를 기기에 업로드하지 못했습니다.",
+    "playlistOutOfSpace": "이 재생목록을 재생할 여유 공간이 기기에 부족합니다.",
+    "playlistGifsSkipped": "기기 저장 공간이 부족하여 일부 GIF를 건너뛰었습니다: <strong>{{names}}</strong>. {{total}}개 중 {{playable}}개를 재생합니다.",
+    "playlistUploadsFailed": "이 재생목록의 GIF를 기기에 하나도 업로드하지 못했습니다. 다시 시도해 주세요.",
+    "playlistUploadsPartiallyFailed": "일부 업로드가 실패했거나 기기에서 확인할 수 없습니다: <strong>{{names}}</strong>. 사용 가능한 GIF로 계속합니다.",
+    "notEnoughPresetSlots": "이 재생목록을 재생할 수 없습니다: WLED 기기에 여유 프리셋 슬롯이 부족합니다. 일부 프리셋을 비우거나(또는 재생목록 크기를 줄인 뒤) 다시 시도하세요.",
+    "presetsUpdateFailed": "WLED 기기의 프리셋을 업데이트하지 못했습니다. 다시 시도해 주세요.",
+    "mixedContent": {
+      "title": "앗! 😕",
+      "p1": "요청이 기기에 도달하지 못했습니다. IP 주소가 올바른지, 기기에 접근할 수 있는지 확인해 주세요. 이 오류가 계속되면 혼합 콘텐츠 보안 정책 때문일 가능성이 큽니다.",
+      "whatNow": "❓ 어떻게 할까요?",
+      "p2": "URL 표시줄 왼쪽의 사이트 설정 아이콘 > 사이트 설정 > 안전하지 않은 콘텐츠 > 허용을 선택한 뒤 페이지를 새로고침하여 이 정책을 비활성화해 보세요.",
+      "whyTitle": "왜 차단되나요? 콘텐츠를 허용해도 안전한가요?",
+      "p3": "이 앱은 안전한 HTTPS 환경(GitHub Pages)에서 로드되지만, SSL 인증서가 없는 안전하지 않은 HTTP로 WLED 기기에 접근하려 하기 때문에 브라우저가 요청을 차단합니다. 이 기능을 끄면 앱이 기기와 통신할 수 있습니다. 이 경우에는 안전하지만, 영향을 모르는 상태에서 다른 사이트에서도 그렇게 해서는 안 됩니다."
+    }
+  }
+}
