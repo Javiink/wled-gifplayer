@@ -1,15 +1,17 @@
 import { Component, output } from '@angular/core';
+import { TPipe } from '../i18n/t.pipe';
 
 type NavSection = 'favorites' | 'playlists' | 'all-animations';
 
 @Component({
   selector: 'app-nav-bar',
   standalone: true,
+  imports: [TPipe],
   template: `
     <nav
       class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-cyan-900
              pt-[env(safe-area-inset-top)]"
-      aria-label="Main navigation"
+      [attr.aria-label]="'nav.aria' | t"
     >
       <div
         class="container mx-auto px-3 sm:px-4 py-2
@@ -30,7 +32,7 @@ type NavSection = 'favorites' | 'playlists' | 'all-animations';
                 type="button"
                 class="min-w-11 min-h-11 flex items-center justify-center
                        text-cyan-400 hover:text-cyan-300 rounded hover:bg-cyan-900/50 cursor-pointer"
-                aria-label="Help"
+                [attr.aria-label]="'common.help' | t"
                 (click)="helpClick.emit()"
               >
                 <i class="fas fa-circle-question text-lg"></i>
@@ -39,7 +41,7 @@ type NavSection = 'favorites' | 'playlists' | 'all-animations';
                 type="button"
                 class="min-w-11 min-h-11 flex items-center justify-center
                        text-cyan-400 hover:text-cyan-300 rounded hover:bg-cyan-900/50 cursor-pointer"
-                aria-label="Settings"
+                [attr.aria-label]="'common.settings' | t"
                 (click)="settingsClick.emit()"
               >
                 <i class="fas fa-cog text-lg"></i>
@@ -59,7 +61,7 @@ type NavSection = 'favorites' | 'playlists' | 'all-animations';
                        whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5"
               >
                 <i [class]="'fas ' + link.icon + ' ' + link.iconClass"></i>
-                {{ link.label }}
+                {{ link.labelKey | t }}
               </a>
             }
           </div>
@@ -70,7 +72,7 @@ type NavSection = 'favorites' | 'playlists' | 'all-animations';
             type="button"
             class="min-w-11 min-h-11 flex items-center justify-center
                    text-cyan-400 hover:text-cyan-300 rounded hover:bg-cyan-900/50 cursor-pointer"
-            aria-label="Help"
+            [attr.aria-label]="'common.help' | t"
             (click)="helpClick.emit()"
           >
             <i class="fas fa-circle-question text-lg"></i>
@@ -79,7 +81,7 @@ type NavSection = 'favorites' | 'playlists' | 'all-animations';
             type="button"
             class="min-w-11 min-h-11 flex items-center justify-center
                    text-cyan-400 hover:text-cyan-300 rounded hover:bg-cyan-900/50 cursor-pointer"
-            aria-label="Settings"
+            [attr.aria-label]="'common.settings' | t"
             (click)="settingsClick.emit()"
           >
             <i class="fas fa-cog text-lg"></i>
@@ -94,10 +96,10 @@ export class AppNavBarComponent {
   helpClick = output<void>();
   anchorClick = output<void>();
 
-  readonly navLinks: { id: NavSection; label: string; icon: string; iconClass: string }[] = [
-    { id: 'favorites', label: 'Favorites', icon: 'fa-heart', iconClass: '' },
-    { id: 'playlists', label: 'Playlists', icon: 'fa-list', iconClass: '' },
-    { id: 'all-animations', label: 'All animations', icon: 'fa-images', iconClass: '' }
+  readonly navLinks: { id: NavSection; labelKey: string; icon: string; iconClass: string }[] = [
+    { id: 'favorites', labelKey: 'nav.favorites', icon: 'fa-heart', iconClass: '' },
+    { id: 'playlists', labelKey: 'nav.playlists', icon: 'fa-list', iconClass: '' },
+    { id: 'all-animations', labelKey: 'nav.allAnimations', icon: 'fa-images', iconClass: '' }
   ];
 
   scrollToTop(event: Event): void {

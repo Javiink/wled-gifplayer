@@ -1,22 +1,23 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { GifService } from '../services/gif.service';
 import { WledService } from '../services/wled.service';
 import { AsyncPipe } from '@angular/common';
+import { TPipe } from '../i18n/t.pipe';
 import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-current-gif',
   standalone: true,
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, TPipe],
   template: `
       <div class="text-center aspect-square">
         <div class="size-full mx-auto flex justify-center items-center">
           @if (currentGif | async) {
-            <img [src]="gifService.getGifUrl((currentGif | async)!)" alt="Current GIF" class="size-full shadow-lg shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm gif">
+            <img [src]="gifService.getGifUrl((currentGif | async)!)" [attr.alt]="'currentGif.alt' | t" class="size-full shadow-lg shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm gif">
           } @else {
             <div class="flex flex-col flex-nowrap size-full p-3 shadow-2xl shadow-cyan-500/50 ring-1 ring-cyan-400 rounded-sm">
               <p class="block text-8xl font-mono mt-auto">?</p>
-              <small class="block mb-auto">There isn't anything playing right now</small>
+              <small class="block mb-auto">{{ 'currentGif.empty' | t }}</small>
             </div>
           }
         </div>

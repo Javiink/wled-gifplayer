@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AsyncPipe, NgClass } from '@angular/common';
+import { TPipe } from '../i18n/t.pipe';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { WledService } from '../services/wled.service';
@@ -10,7 +11,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
 @Component({
   selector: 'app-playback-controls',
   standalone: true,
-  imports: [FormsModule, AsyncPipe, NgClass, TooltipDirective],
+  imports: [FormsModule, AsyncPipe, NgClass, TooltipDirective, TPipe],
   template: `
     @if (deviceState$ | async; as state) {
       <div
@@ -30,8 +31,8 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             type="range"
             min="1"
             max="255"
-            appTooltip="Brightness"
-            [attr.aria-label]="'Brightness ' + brightnessPercent + '%'"
+            [appTooltip]="'playback.brightness' | t"
+            [attr.aria-label]="'playback.brightnessAria' | t: { percent: brightnessPercent }"
             [attr.aria-valuetext]="brightnessPercent + '%'"
             class="w-full accent-cyan-500 cursor-pointer disabled:cursor-not-allowed"
             [ngModel]="localBri"
@@ -42,8 +43,8 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
         <div class="flex items-center gap-3 px-0.5">
           <i class="w-5 fas fa-stopwatch shrink-0 text-cyan-300/90" aria-hidden="true"></i>
           <ng-template #speedHelpTpl>
-            <p class="font-medium mb-1">Playback speed</p>
-            <p class="opacity-80">0 = slowest, 255 = fastest. Default is 128.</p>
+            <p class="font-medium mb-1">{{ 'playback.speedHelpTitle' | t }}</p>
+            <p class="opacity-80">{{ 'playback.speedHelpBody' | t }}</p>
           </ng-template>
           <span
             class="w-10 shrink-0 min-w-8 px-2 py-0.5 rounded-full bg-cyan-900
@@ -56,15 +57,15 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             min="0"
             max="255"
             [appTooltip]="speedHelpTpl"
-            aria-label="Speed"
+            [attr.aria-label]="'playback.speed' | t"
             class="w-full accent-cyan-500 cursor-pointer disabled:cursor-not-allowed"
             [ngModel]="localSx"
             [disabled]="!controlsEnabled(state)"
             (ngModelChange)="onSpeedInput($event)">
           <button
             type="button"
-            appTooltip="Reset speed"
-            aria-label="Reset speed"
+            [appTooltip]="'playback.resetSpeed' | t"
+            [attr.aria-label]="'playback.resetSpeed' | t"
             class="shrink-0 size-8 inline-flex items-center justify-center rounded
                    text-cyan-300/80 hover:text-cyan-100 hover:bg-cyan-900/80
                    cursor-pointer disabled:cursor-not-allowed
@@ -77,8 +78,8 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
         <div class="flex mt-6 items-center gap-3">
           <button
             type="button"
-            appTooltip="Power"
-            aria-label="Power"
+            [appTooltip]="'playback.power' | t"
+            [attr.aria-label]="'playback.power' | t"
             class="size-12 inline-flex items-center justify-center rounded
                    cursor-pointer transition-colors
                    disabled:opacity-50 disabled:cursor-not-allowed
@@ -93,8 +94,8 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           </button>
           <button
             type="button"
-            [appTooltip]="state.frz ? 'Play' : 'Pause'"
-            [attr.aria-label]="state.frz ? 'Play' : 'Pause'"
+            [appTooltip]="(state.frz ? 'playback.play' : 'playback.pause') | t"
+            [attr.aria-label]="(state.frz ? 'playback.play' : 'playback.pause') | t"
             class="size-12 inline-flex items-center justify-center rounded
                    cursor-pointer transition-colors
                    disabled:opacity-50 disabled:cursor-not-allowed

@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Kaydet",
+    "close": "Kapat",
+    "settings": "Ayarlar",
+    "help": "Yardım",
+    "share": "Paylaş",
+    "copied": "Kopyalandı!",
+    "copyFailed": "Kopyalanamadı"
+  },
+  "nav": {
+    "aria": "Ana gezinme",
+    "favorites": "Favoriler",
+    "playlists": "Çalma listeleri",
+    "allAnimations": "Tüm animasyonlar"
+  },
+  "home": {
+    "nowPlaying": "Şimdi oynatılıyor"
+  },
+  "currentGif": {
+    "alt": "Geçerli GIF",
+    "empty": "Şu anda oynatılan bir şey yok"
+  },
+  "busy": {
+    "aria": "Cihazla çalışılıyor",
+    "label": "İşleniyor…"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "deviceIp": "WLED tabanlı 2D matris cihazınızın IP adresi:",
+    "ipPlaceholder": "örn. 192.168.X.X",
+    "scan": "Tara",
+    "selectDevice": "Bir cihaz seçin…",
+    "enterIpManually": "IP’yi elle girin…",
+    "scanning": "Yerel ağda 2D matris cihazları taranıyor…",
+    "scanningHint": "Bilinen bir WLED cihazının IP’sini elle girerek bu işlemi hızlandırabilirsiniz.",
+    "noDevices": "2D matris cihazı bulunamadı. IP’yi elle girin veya yeniden tarayın.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Dil",
+      "auto": "Otomatik (cihaz dili)"
+    }
+  },
+  "playback": {
+    "brightness": "Parlaklık",
+    "brightnessAria": "Parlaklık {{percent}}%",
+    "speed": "Hız",
+    "speedHelpTitle": "Oynatma hızı",
+    "speedHelpBody": "0 = en yavaş, 255 = en hızlı. Varsayılan 128’dir.",
+    "resetSpeed": "Hızı sıfırla",
+    "power": "Güç",
+    "play": "Oynat",
+    "pause": "Duraklat"
+  },
+  "playlist": {
+    "name": "Ad",
+    "namePlaceholder": "Çalma listem",
+    "shuffle": "Karışık oynatma",
+    "duration": "GIF başına süre",
+    "seconds": "{{count}} saniye",
+    "new": "Yeni çalma listesi",
+    "edit": "Çalma listesini düzenle",
+    "import": "Çalma listesi içe aktar",
+    "importAction": "İçe aktar",
+    "delete": "Çalma listesini sil",
+    "gifsCount": "GIF ({{count}})",
+    "emptyGifs": "Bu çalma listesinde henüz GIF yok.",
+    "noPlaylistsYet": "Henüz çalma listesi yok",
+    "createNew": "Yeni çalma listesi oluştur",
+    "addTo": "Çalma listesine ekle",
+    "editTooltip": "Çalma listesini düzenle",
+    "removeFrom": "Çalma listesinden kaldır",
+    "full": "Çalma listesi dolu",
+    "fullWarning": "Bu çalma listesi zaten en fazla <strong>{{max}}</strong> GIF’e ulaştı.",
+    "importedName": "İçe aktarılan çalma listesi"
+  },
+  "gif": {
+    "favorite": "Favori",
+    "more": "Diğer…",
+    "addToFavorites": "Favorilere ekle",
+    "removeFromFavorites": "Favorilerden kaldır",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Merhaba! 👋",
+    "p1": "Bu araç, WLED tabanlı LED 2D matris cihazınızda GIF animasyonları oynatır. Cihaz IP adresini <i class=\"fas fa-cog\"></i> ayarlardan yapılandırıp beğendiğiniz animasyondaki <i class=\"fas fa-play\"></i> düğmesine tıklamanız yeterli!",
+    "p2Before": "Bunun çalışması için 16×16 piksel bir LED matris ve",
+    "p2After": "sürüm 16.0 veya üzeri gerekir.",
+    "p3": "GIF animasyonları her gün güncellenir.",
+    "p4": "Bu proje WLED ekibiyle bağlantılı değildir ve onlar tarafından onaylanmamıştır.",
+    "github": "Bu projeye GitHub’da göz atın.",
+    "gotIt": "Anladım"
+  },
+  "share": {
+    "gifNotFound": "GIF bulunamadı.",
+    "invalidPlaylistLink": "Geçersiz çalma listesi bağlantısı."
+  },
+  "notifications": {
+    "missingDeviceIp": "Önce <i class=\"fas fa-cog\"></i> Ayarlar’da WLED cihazının IP adresini yapılandırın.",
+    "notEnoughSpaceForGif": "Cihazda GIF için yeterli boş alan yok.",
+    "gifUploadFailed": "GIF cihaza yüklenemedi.",
+    "playlistOutOfSpace": "Bu çalma listesini oynatmak için cihazda yeterli boş alan yok.",
+    "playlistGifsSkipped": "Cihaz depolama alanı sınırlı olduğu için bazı GIF’ler atlandı: <strong>{{names}}</strong>. {{total}} taneden {{playable}} tanesi oynatılıyor.",
+    "playlistUploadsFailed": "Bu çalma listesindeki hiçbir GIF cihaza yüklenemedi. Lütfen yeniden deneyin.",
+    "playlistUploadsPartiallyFailed": "Bazı yüklemeler başarısız oldu veya cihazda doğrulanamadı: <strong>{{names}}</strong>. Kullanılabilir GIF’lerle devam ediliyor.",
+    "notEnoughPresetSlots": "Bu çalma listesi oynatılamıyor: WLED cihazında yeterli boş ön ayar yuvası yok. Bazı ön ayarları boşaltın (veya listeyi küçültün) ve yeniden deneyin.",
+    "presetsUpdateFailed": "WLED cihazındaki ön ayarlar güncellenemedi. Lütfen yeniden deneyin.",
+    "mixedContent": {
+      "title": "Hay aksi! 😕",
+      "p1": "İstek cihazınıza ulaşamadı. IP adresinin doğru olduğundan ve cihazın erişilebilir olduğundan emin olun. Bu hata sürmeye devam ederse, büyük olasılıkla karma içerik güvenlik politikasından kaynaklanıyordur.",
+      "whatNow": "❓ Şimdi ne olacak?",
+      "p2": "URL çubuğunun solundaki site ayarları simgesine tıklayıp > Site ayarları > Güvenli olmayan içerik > İzin ver seçeneğini kullanarak bu politikayı kapatmayı deneyebilir, ardından sayfayı yenileyebilirsiniz.",
+      "whyTitle": "Neden engelleniyor? İçeriğe izin vermek güvenli mi?",
+      "p3": "Bu uygulamayı güvenli bir HTTPS bağlamından (GitHub Pages) yüklediğiniz ve uygulama SSL sertifikası olmayan güvensiz HTTP üzerinden WLED cihazınıza erişmeye çalıştığı için tarayıcı istekleri engeller. Bu özelliği kapatarak uygulamanın cihazınıza ulaşmasına izin vermiş olursunuz. Bu bağlamda güvenlidir; ancak etkisini bilmiyorsanız her yerde böyle yapmamalısınız."
+    }
+  }
+}

@@ -1,21 +1,22 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TPipe } from '../i18n/t.pipe';
 import { PLAYLIST_DURATION_OPTIONS } from '../models/playlist.model';
 
 @Component({
   selector: 'app-playlist-params-form',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TPipe],
   template: `
     <div [class]="spacingClass">
       <div>
-        <label class="block mb-1" [attr.for]="idPrefix + '-name'">Name</label>
+        <label class="block mb-1" [attr.for]="idPrefix + '-name'">{{ 'playlist.name' | t }}</label>
         <input
           [id]="idPrefix + '-name'"
           [ngModel]="name"
           (ngModelChange)="nameChange.emit($event)"
           (blur)="nameBlur.emit()"
-          placeholder="My playlist"
+          [placeholder]="'playlist.namePlaceholder' | t"
           class="w-full bg-cyan-900 border border-cyan-700 p-2 rounded-lg">
       </div>
       <div class="flex items-center gap-4">
@@ -25,17 +26,17 @@ import { PLAYLIST_DURATION_OPTIONS } from '../models/playlist.model';
           [ngModel]="randomize"
           (ngModelChange)="randomizeChange.emit($event)"
           class="w-5 h-5 accent-cyan-500 cursor-pointer">
-        <label [attr.for]="idPrefix + '-randomize'">Shuffle playback</label>
+        <label [attr.for]="idPrefix + '-randomize'">{{ 'playlist.shuffle' | t }}</label>
       </div>
       <div>
-        <label class="block mb-1" [attr.for]="idPrefix + '-duration'">Duration per GIF</label>
+        <label class="block mb-1" [attr.for]="idPrefix + '-duration'">{{ 'playlist.duration' | t }}</label>
         <select
           [id]="idPrefix + '-duration'"
           [ngModel]="durationSeconds"
           (ngModelChange)="durationSecondsChange.emit($event)"
           class="w-full bg-cyan-900 border border-cyan-700 p-2 rounded-lg">
           @for (d of durationOptions; track d) {
-            <option [ngValue]="d">{{ d }} seconds</option>
+            <option [ngValue]="d">{{ 'playlist.seconds' | t: { count: d } }}</option>
           }
         </select>
       </div>

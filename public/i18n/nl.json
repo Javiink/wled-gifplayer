@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Opslaan",
+    "close": "Sluiten",
+    "settings": "Instellingen",
+    "help": "Help",
+    "share": "Delen",
+    "copied": "Gekopieerd!",
+    "copyFailed": "Kopiëren mislukt"
+  },
+  "nav": {
+    "aria": "Hoofdnavigatie",
+    "favorites": "Favorieten",
+    "playlists": "Afspeellijsten",
+    "allAnimations": "Alle animaties"
+  },
+  "home": {
+    "nowPlaying": "Nu aan het afspelen"
+  },
+  "currentGif": {
+    "alt": "Huidige GIF",
+    "empty": "Er speelt momenteel niets af"
+  },
+  "busy": {
+    "aria": "Bezig met het apparaat",
+    "label": "Bezig…"
+  },
+  "settings": {
+    "title": "Instellingen",
+    "deviceIp": "IP van je WLED-gebaseerde 2D-matrixapparaat:",
+    "ipPlaceholder": "bijv. 192.168.X.X",
+    "scan": "Scannen",
+    "selectDevice": "Selecteer een apparaat…",
+    "enterIpManually": "IP handmatig invoeren…",
+    "scanning": "Zoeken naar 2D-matrixapparaten op het lokale netwerk…",
+    "scanningHint": "Je kunt dit sneller maken door handmatig het IP van een bekend WLED-apparaat in te stellen.",
+    "noDevices": "Geen 2D-matrixapparaten gevonden. Voer handmatig een IP in of scan opnieuw.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Taal",
+      "auto": "Automatisch (apparaattaal)"
+    }
+  },
+  "playback": {
+    "brightness": "Helderheid",
+    "brightnessAria": "Helderheid {{percent}}%",
+    "speed": "Snelheid",
+    "speedHelpTitle": "Afspeelsnelheid",
+    "speedHelpBody": "0 = langzaamst, 255 = snelst. Standaard is 128.",
+    "resetSpeed": "Snelheid resetten",
+    "power": "Voeding",
+    "play": "Afspelen",
+    "pause": "Pauzeren"
+  },
+  "playlist": {
+    "name": "Naam",
+    "namePlaceholder": "Mijn afspeellijst",
+    "shuffle": "Willekeurige weergave",
+    "duration": "Duur per GIF",
+    "seconds": "{{count}} seconden",
+    "new": "Nieuwe afspeellijst",
+    "edit": "Afspeellijst bewerken",
+    "import": "Afspeellijst importeren",
+    "importAction": "Importeren",
+    "delete": "Afspeellijst verwijderen",
+    "gifsCount": "GIF’s ({{count}})",
+    "emptyGifs": "Nog geen GIF’s in deze afspeellijst.",
+    "noPlaylistsYet": "Nog geen afspeellijsten",
+    "createNew": "Nieuwe afspeellijst maken",
+    "addTo": "Toevoegen aan afspeellijst",
+    "editTooltip": "Afspeellijst bewerken",
+    "removeFrom": "Verwijderen uit afspeellijst",
+    "full": "Afspeellijst is vol",
+    "fullWarning": "Deze afspeellijst heeft al het maximum van <strong>{{max}}</strong> GIF’s.",
+    "importedName": "Geïmporteerde afspeellijst"
+  },
+  "gif": {
+    "favorite": "Favoriet",
+    "more": "Meer…",
+    "addToFavorites": "Toevoegen aan favorieten",
+    "removeFromFavorites": "Verwijderen uit favorieten",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Hoi! 👋",
+    "p1": "Met deze tool speel je GIF-animaties af op je WLED-gebaseerde LED 2D-matrixapparaat. Stel het IP-adres van je apparaat in via de <i class=\"fas fa-cog\"></i> instellingen en klik op de <i class=\"fas fa-play\"></i>-knop bij de animatie die je leuk vindt!",
+    "p2Before": "Hiervoor heb je een 16×16-pixel LED-matrix nodig met",
+    "p2After": "versie 16.0 of nieuwer.",
+    "p3": "GIF-animaties worden dagelijks bijgewerkt.",
+    "p4": "Dit project is niet gelieerd aan of goedgekeurd door het WLED-team.",
+    "github": "Bekijk dit project op GitHub.",
+    "gotIt": "Begrepen"
+  },
+  "share": {
+    "gifNotFound": "GIF niet gevonden.",
+    "invalidPlaylistLink": "Ongeldige afspeellijstlink."
+  },
+  "notifications": {
+    "missingDeviceIp": "Stel eerst het IP-adres van het WLED-apparaat in via <i class=\"fas fa-cog\"></i> Instellingen.",
+    "notEnoughSpaceForGif": "Niet genoeg vrije ruimte op het apparaat voor de GIF.",
+    "gifUploadFailed": "Uploaden van de GIF naar het apparaat is mislukt.",
+    "playlistOutOfSpace": "Niet genoeg vrije ruimte op het apparaat om deze afspeellijst af te spelen.",
+    "playlistGifsSkipped": "Sommige GIF’s zijn overgeslagen door beperkte opslag op het apparaat: <strong>{{names}}</strong>. {{playable}} van {{total}} worden afgespeeld.",
+    "playlistUploadsFailed": "Er kon geen GIF uit deze afspeellijst naar het apparaat worden geüpload. Probeer het opnieuw.",
+    "playlistUploadsPartiallyFailed": "Sommige uploads zijn mislukt of konden op het apparaat niet worden geverifieerd: <strong>{{names}}</strong>. Doorgaan met beschikbare GIF’s.",
+    "notEnoughPresetSlots": "Deze afspeellijst kan niet worden afgespeeld: te weinig vrije presetslots op het WLED-apparaat. Maak presets vrij (of verklein de lijst) en probeer het opnieuw.",
+    "presetsUpdateFailed": "Presets op het WLED-apparaat bijwerken is mislukt. Probeer het opnieuw.",
+    "mixedContent": {
+      "title": "Oeps! 😕",
+      "p1": "Het verzoek kon je apparaat niet bereiken. Controleer of het IP-adres klopt en of het apparaat bereikbaar is. Als deze fout aanhoudt, komt dat waarschijnlijk door het beveiligingsbeleid voor gemengde inhoud.",
+      "whatNow": "❓ Wat nu?",
+      "p2": "Je kunt dit beleid uitschakelen via het site-instellingenpictogram (links van de URL-balk) > Site-instellingen > Onveilige inhoud > Toestaan, en daarna de pagina vernieuwen.",
+      "whyTitle": "Waarom wordt dit geblokkeerd? Is het veilig om de inhoud toe te staan?",
+      "p3": "Omdat je deze app laadt vanuit een beveiligde HTTPS-context (GitHub Pages) en die probeert je WLED-apparaat te bereiken via onveilige HTTP (zonder SSL-certificaat), blokkeert de browser de verzoeken. Door deze functie uit te schakelen laat je de app met je apparaat communiceren. In deze context is dat veilig, maar doe dit niet overal als je niet weet wat de gevolgen kunnen zijn."
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "保存",
+    "close": "关闭",
+    "settings": "设置",
+    "help": "帮助",
+    "share": "分享",
+    "copied": "已复制！",
+    "copyFailed": "复制失败"
+  },
+  "nav": {
+    "aria": "主导航",
+    "favorites": "收藏",
+    "playlists": "播放列表",
+    "allAnimations": "全部动画"
+  },
+  "home": {
+    "nowPlaying": "正在播放"
+  },
+  "currentGif": {
+    "alt": "当前 GIF",
+    "empty": "当前没有正在播放的内容"
+  },
+  "busy": {
+    "aria": "正在与设备通信",
+    "label": "处理中…"
+  },
+  "settings": {
+    "title": "设置",
+    "deviceIp": "你的 WLED 二维矩阵设备 IP：",
+    "ipPlaceholder": "例如 192.168.X.X",
+    "scan": "扫描",
+    "selectDevice": "选择设备…",
+    "enterIpManually": "手动输入 IP…",
+    "scanning": "正在扫描本地网络中的二维矩阵设备…",
+    "scanningHint": "如果你已知某台 WLED 设备的 IP，手动填写可以加快此过程。",
+    "noDevices": "未找到二维矩阵设备。请手动输入 IP，或重新扫描。",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "语言",
+      "auto": "自动（设备语言）"
+    }
+  },
+  "playback": {
+    "brightness": "亮度",
+    "brightnessAria": "亮度 {{percent}}%",
+    "speed": "速度",
+    "speedHelpTitle": "播放速度",
+    "speedHelpBody": "0 = 最慢，255 = 最快。默认值为 128。",
+    "resetSpeed": "重置速度",
+    "power": "电源",
+    "play": "播放",
+    "pause": "暂停"
+  },
+  "playlist": {
+    "name": "名称",
+    "namePlaceholder": "我的播放列表",
+    "shuffle": "随机播放",
+    "duration": "每个 GIF 的时长",
+    "seconds": "{{count}} 秒",
+    "new": "新建播放列表",
+    "edit": "编辑播放列表",
+    "import": "导入播放列表",
+    "importAction": "导入",
+    "delete": "删除播放列表",
+    "gifsCount": "GIF（{{count}}）",
+    "emptyGifs": "此播放列表中还没有 GIF。",
+    "noPlaylistsYet": "还没有播放列表",
+    "createNew": "创建新播放列表",
+    "addTo": "添加到播放列表",
+    "editTooltip": "编辑播放列表",
+    "removeFrom": "从播放列表移除",
+    "full": "播放列表已满",
+    "fullWarning": "此播放列表已达到最多 <strong>{{max}}</strong> 个 GIF 的上限。",
+    "importedName": "已导入的播放列表"
+  },
+  "gif": {
+    "favorite": "收藏",
+    "more": "更多…",
+    "addToFavorites": "添加到收藏",
+    "removeFromFavorites": "取消收藏",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "你好！👋",
+    "p1": "本工具可在你的 WLED 二维 LED 矩阵设备上播放 GIF 动画。只需在 <i class=\"fas fa-cog\"></i> 设置中配置设备 IP，然后点击喜欢的动画上的 <i class=\"fas fa-play\"></i> 按钮即可！",
+    "p2Before": "要正常使用，你需要一块 16×16 像素的 LED 矩阵，并运行",
+    "p2After": "16.0 或更高版本。",
+    "p3": "GIF 动画每日更新。",
+    "p4": "本项目与 WLED 团队无任何隶属或背书关系。",
+    "github": "在 GitHub 上查看本项目。",
+    "gotIt": "知道了"
+  },
+  "share": {
+    "gifNotFound": "未找到该 GIF。",
+    "invalidPlaylistLink": "播放列表链接无效。"
+  },
+  "notifications": {
+    "missingDeviceIp": "请先在 <i class=\"fas fa-cog\"></i> 设置中配置 WLED 设备的 IP 地址。",
+    "notEnoughSpaceForGif": "设备可用空间不足，无法存放该 GIF。",
+    "gifUploadFailed": "无法将 GIF 上传到设备。",
+    "playlistOutOfSpace": "设备可用空间不足，无法播放此播放列表。",
+    "playlistGifsSkipped": "由于设备存储空间有限，部分 GIF 已跳过：<strong>{{names}}</strong>。正在播放 {{playable}} / {{total}}。",
+    "playlistUploadsFailed": "无法将此播放列表中的任何 GIF 上传到设备。请重试。",
+    "playlistUploadsPartiallyFailed": "部分上传失败或无法在设备上验证：<strong>{{names}}</strong>。将继续使用可用的 GIF。",
+    "notEnoughPresetSlots": "无法播放此播放列表：WLED 设备上没有足够的空闲预设槽位。请释放一些预设（或减少播放列表大小）后重试。",
+    "presetsUpdateFailed": "无法更新 WLED 设备上的预设。请重试。",
+    "mixedContent": {
+      "title": "哎呀！😕",
+      "p1": "请求未能到达你的设备。请确认 IP 地址正确且设备可访问。如果持续出现此错误，很可能是由混合内容安全策略引起的。",
+      "whatNow": "❓ 接下来怎么办？",
+      "p2": "你可以尝试关闭该策略：点击网址栏左侧的网站设置图标 > 网站设置 > 不安全内容 > 允许，然后刷新页面。",
+      "whyTitle": "为什么会被拦截？允许内容安全吗？",
+      "p3": "由于你是从安全的 HTTPS 环境（GitHub Pages）加载本应用，而它需要通过不安全的 HTTP（设备没有 SSL 证书）访问你的 WLED 设备，浏览器会阻止这些请求。关闭该功能后，应用即可与设备通信。在此场景下是安全的，但如果你不清楚影响范围，请不要在其他网站随意这样做。"
+    }
+  }
+}

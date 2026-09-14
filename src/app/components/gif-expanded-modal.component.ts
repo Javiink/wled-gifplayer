@@ -3,9 +3,12 @@ import {
   ElementRef,
   HostListener,
   Input,
-  ViewChild
+  ViewChild,
+  inject
 } from '@angular/core';
 import { AsyncPipe } from '@angular/common';
+import { TranslocoService } from '@jsverse/transloco';
+import { TPipe } from '../i18n/t.pipe';
 import { GifFile } from '../models/gif.model';
 import { MAX_PLAYLIST_GIFS, Playlist } from '../models/playlist.model';
 import { FavoritesService } from '../services/favorites.service';
@@ -18,16 +21,10 @@ import { CreatePlaylistModalComponent } from './create-playlist-modal.component'
 import { HtmlModalContentComponent } from './html-modal-content-component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
-function formatByteSize(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-}
 @Component({
   selector: 'app-gif-expanded-modal',
   standalone: true,
-  imports: [GifItemComponent, AsyncPipe, TooltipDirective],
+  imports: [GifItemComponent, AsyncPipe, TooltipDirective, TPipe],
   template: `
     <div class="flex flex-col items-center gap-4 w-full mt-3 min-w-48 sm:min-w-60">
       <div class="w-full min-w-48 max-w-full sm:max-w-60">
@@ -50,7 +47,7 @@ function formatByteSize(bytes: number): string {
           (click)="toggleFavorite()"
           class="w-full bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer">
           <i class="fas fa-heart mr-1" [class.text-red-700]="isFavorite"></i>
-          {{ isFavorite ? 'Remove from favorites' : 'Add to favorites' }}
+          {{ (isFavorite ? 'gif.removeFromFavorites' : 'gif.addToFavorites') | t }}
         </button>
 
         <div class="relative w-full" #playlistPickerRef>
@@ -59,14 +56,14 @@ function formatByteSize(bytes: number): string {
             (click)="togglePlaylistMenu($event)"
             class="w-full bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer">
             <i class="fas fa-list-ul mr-1"></i>
-            Add to playlist
+            {{ 'playlist.addTo' | t }}
           </button>
           @if (playlistMenuOpen) {
             <div
               class="absolute left-0 right-0 top-full mt-1 z-[300] bg-cyan-950 border border-cyan-700 rounded-lg shadow-lg py-1 text-sm text-left">
               @if (playlistService.playlists$ | async; as playlists) {
                 @if (playlists.length === 0) {
-                  <p class="px-3 py-1 text-cyan-400/70 text-xs">No playlists yet</p>
+                  <p class="px-3 py-1 text-cyan-400/70 text-xs">{{ 'playlist.noPlaylistsYet' | t }}</p>
                 }
                 @for (pl of playlists; track pl.id) {
                   <button
@@ -75,7 +72,7 @@ function formatByteSize(bytes: number): string {
                     class="w-full px-3 py-1.5 text-left hover:bg-cyan-900 cursor-pointer truncate disabled:opacity-40 disabled:cursor-not-allowed"
                     [class.text-cyan-400]="isGifInPlaylist(pl.id)"
                     [disabled]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id)"
-                    [appTooltip]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? 'Playlist is full' : ''">
+                    [appTooltip]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? ('playlist.full' | t) : ''">
                     {{ pl.name }}
                     @if (isGifInPlaylist(pl.id)) {
                       <i class="fas fa-check ml-1 text-xs"></i>
@@ -88,7 +85,7 @@ function formatByteSize(bytes: number): string {
                 type="button"
                 (click)="openCreatePlaylist($event)"
                 class="w-full px-3 py-1.5 text-left hover:bg-cyan-900 cursor-pointer text-cyan-300">
-                <i class="fas fa-plus mr-1"></i> Create new playlist
+                <i class="fas fa-plus mr-1"></i> {{ 'playlist.createNew' | t }}
               </button>
             </div>
           }
@@ -106,6 +103,7 @@ function formatByteSize(bytes: number): string {
   `
 })
 export class GifExpandedModalComponent {
+  private readonly t = inject(TranslocoService);
   private _gif!: GifFile;
 
   @Input({ required: true })
@@ -122,7 +120,7 @@ export class GifExpandedModalComponent {
   @ViewChild('playlistPickerRef') playlistPickerRef?: ElementRef<HTMLElement>;
 
   playlistMenuOpen = false;
-  shareLabel = 'Share';
+  shareLabel = '';
   fileSizeLabel = '';
   private shareResetTimer?: ReturnType<typeof setTimeout>;
 
@@ -132,7 +130,9 @@ export class GifExpandedModalComponent {
     private modal: ModalService,
     private shareDeepLink: ShareDeepLinkService,
     private gifService: GifService
-  ) {}
+  ) {
+    this.shareLabel = this.t.translate('common.share');
+  }
 
   get displayName(): string {
     return this.gif.file.replace(/\.[^.]+$/, '');
@@ -140,7 +140,21 @@ export class GifExpandedModalComponent {
 
   private async loadFileSize(): Promise<void> {
     const bytes = await this.gifService.getGifByteSize(this.gif.file);
-    this.fileSizeLabel = formatByteSize(bytes);
+    this.fileSizeLabel = this.formatByteSize(bytes);
+  }
+
+  private formatByteSize(bytes: number): string {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '';
+    if (bytes < 1024) {
+      return this.t.translate('gif.sizeB', { value: bytes });
+    }
+    if (bytes < 1024 * 1024) {
+      const value = (bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0);
+      return this.t.translate('gif.sizeKb', { value });
+    }
+    return this.t.translate('gif.sizeMb', {
+      value: (bytes / (1024 * 1024)).toFixed(2)
+    });
   }
 
   get isFavorite(): boolean {
@@ -196,23 +210,24 @@ export class GifExpandedModalComponent {
     const url = this.shareDeepLink.gifShareUrl(this.gif.file);
     try {
       await navigator.clipboard.writeText(url);
-      this.shareLabel = 'Copied!';
+      this.shareLabel = this.t.translate('common.copied');
       if (this.shareResetTimer) clearTimeout(this.shareResetTimer);
       this.shareResetTimer = setTimeout(() => {
-        this.shareLabel = 'Share';
+        this.shareLabel = this.t.translate('common.share');
       }, 2000);
     } catch {
-      this.shareLabel = 'Copy failed';
+      this.shareLabel = this.t.translate('common.copyFailed');
       if (this.shareResetTimer) clearTimeout(this.shareResetTimer);
       this.shareResetTimer = setTimeout(() => {
-        this.shareLabel = 'Share';
+        this.shareLabel = this.t.translate('common.share');
       }, 2000);
     }
   }
 
   private showPlaylistFullWarning(): void {
+    const message = this.t.translate('playlist.fullWarning', { max: MAX_PLAYLIST_GIFS });
     this.modal.open(HtmlModalContentComponent, {
-      html: `<p class="mx-3">This playlist already has the maximum of <strong>${MAX_PLAYLIST_GIFS}</strong> GIFs.</p>`
+      html: `<p class="mx-3">${message}</p>`
     });
   }
 }

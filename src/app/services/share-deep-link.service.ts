@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { filter, firstValueFrom } from 'rxjs';
 import { GifFile } from '../models/gif.model';
 import {
@@ -20,6 +21,7 @@ import { HtmlModalContentComponent } from '../components/html-modal-content-comp
 export class ShareDeepLinkService {
   private openKey: string | null = null;
   private opening = false;
+  private readonly t = inject(TranslocoService);
 
   constructor(
     private router: Router,
@@ -98,7 +100,7 @@ export class ShareDeepLinkService {
       const gif = this.resolveGif(segment);
       if (!gif) {
         await this.modal.open(HtmlModalContentComponent, {
-          html: `<p class="mx-3">GIF not found.</p>`
+          html: `<p class="mx-3">${this.t.translate('share.gifNotFound')}</p>`
         });
         await this.clearShareUrlIfNeeded();
         return;
@@ -139,7 +141,7 @@ export class ShareDeepLinkService {
       const draft = this.decodePlaylistShare(hash);
       if (!draft) {
         await this.modal.open(HtmlModalContentComponent, {
-          html: `<p class="mx-3">Invalid playlist link.</p>`
+          html: `<p class="mx-3">${this.t.translate('share.invalidPlaylistLink')}</p>`
         });
         await this.clearShareUrlIfNeeded();
         return;
@@ -185,7 +187,7 @@ export class ShareDeepLinkService {
 
       return {
         id: '',
-        name: data.name.trim() || 'Imported playlist',
+        name: data.name.trim() || this.t.translate('playlist.importedName'),
         randomize: !!data.randomize,
         durationSeconds,
         gifs

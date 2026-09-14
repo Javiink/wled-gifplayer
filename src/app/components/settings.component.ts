@@ -7,23 +7,27 @@ import {
 } from '../services/wled-discovery.service';
 import { FormsModule } from '@angular/forms';
 import { Subject, Subscription } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
+import { TPipe } from '../i18n/t.pipe';
+import { LanguagePreferenceService } from '../i18n/language-preference.service';
+import { LanguagePreference, langSelectLabel } from '../i18n/available-langs';
 
 type SettingsMode = 'manual' | 'dropdown';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TPipe],
   template: `
-    <p class="mb-4 text-xl"><i class="fas fa-cog"></i> Settings</p>
+    <p class="mb-4 text-xl"><i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}</p>
     <div class="max-w-full">
-      <p class="mb-2">Your WLED-based 2D matrix device IP:</p>
+      <p class="mb-2"><i class="fas fa-wifi me-2"></i> {{ 'settings.deviceIp' | t }}</p>
 
       @if (mode === 'manual') {
         <div class="flex flex-wrap flex-col md:flex-row gap-2">
           <input
             [(ngModel)]="wledIp"
-            placeholder="ex. 192.168.X.X"
+            [placeholder]="'settings.ipPlaceholder' | t"
             class="min-w-0 flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
           >
           <div class="flex flex-wrap sm:flex-nowrap gap-2">
@@ -37,13 +41,13 @@ type SettingsMode = 'manual' | 'dropdown';
               } @else {
                 <i class="fas fa-search"></i>
               }
-              Scan
+              {{ 'settings.scan' | t }}
             </button>
             <button
               (click)="save()"
               class="shrink-0 grow bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer"
             >
-              <i class="fas fa-save"></i> Save
+              <i class="fas fa-save"></i> {{ 'common.save' | t }}
             </button>
           </div>
         </div>
@@ -55,12 +59,12 @@ type SettingsMode = 'manual' | 'dropdown';
             class="min-w-0 max-w-full flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
           >
             @if (devices.length === 0) {
-              <option value="" disabled>Select a device…</option>
+              <option value="" disabled>{{ 'settings.selectDevice' | t }}</option>
             }
             @for (device of devices; track device.ip) {
               <option [value]="device.ip">{{ formatDevice(device) }}</option>
             }
-            <option [value]="manualOptionValue">Enter IP manually…</option>
+            <option [value]="manualOptionValue">{{ 'settings.enterIpManually' | t }}</option>
           </select>
           <div class="flex flex-wrap sm:flex-nowrap gap-2">
             <button
@@ -73,14 +77,14 @@ type SettingsMode = 'manual' | 'dropdown';
               } @else {
                 <i class="fas fa-search"></i>
               }
-              Scan
+              {{ 'settings.scan' | t }}
             </button>
             <button
               (click)="save()"
               [disabled]="!selectedIp || selectedIp === manualOptionValue"
               class="shrink-0 grow bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <i class="fas fa-save"></i> Save
+              <i class="fas fa-save"></i> {{ 'common.save' | t }}
             </button>
           </div>
         </div>
@@ -88,11 +92,26 @@ type SettingsMode = 'manual' | 'dropdown';
 
       @if (scanning) {
         <p class="mt-2 text-sm text-cyan-300/80">
-          <i class="fas fa-spinner fa-spin"></i> Scanning local network for 2D matrix devices…<br>You can speed up this process by manually setting the IP address of a known WLED device.
+          <i class="fas fa-spinner fa-spin"></i> {{ 'settings.scanning' | t }}<br>{{ 'settings.scanningHint' | t }}
         </p>
       } @else if (scanCompleted && mode === 'dropdown' && devices.length === 0) {
-        <p class="mt-2 text-sm text-cyan-300/80">No 2D matrix devices found. Enter an IP manually or try scanning again.</p>
+        <p class="mt-2 text-sm text-cyan-300/80">{{ 'settings.noDevices' | t }}</p>
       }
+
+      <div class="mt-6">
+        <label class="block mb-2" for="settings-language"><i class="fas fa-language me-2"></i> {{ 'settings.language.label' | t }}</label>
+        <select
+          id="settings-language"
+          [(ngModel)]="languagePreference"
+          (ngModelChange)="onLanguageChange($event)"
+          class="w-full max-w-full bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
+        >
+          <option value="auto">{{ 'settings.language.auto' | t }}</option>
+          @for (lang of availableLangs; track lang.id) {
+            <option [value]="lang.id">{{ langLabel(lang) }}</option>
+          }
+        </select>
+      </div>
     </div>
   `
 })
@@ -104,6 +123,9 @@ export class SettingsComponent implements OnDestroy {
   scanning = false;
   scanCompleted = false;
   close!: (result?: unknown) => void;
+  languagePreference: LanguagePreference = 'auto';
+  readonly availableLangs;
+  readonly langLabel = langSelectLabel;
 
   readonly manualOptionValue = MANUAL_OPTION_VALUE;
 
@@ -112,13 +134,21 @@ export class SettingsComponent implements OnDestroy {
 
   constructor(
     protected wledService: WledService,
-    private discovery: WledDiscoveryService
+    private discovery: WledDiscoveryService,
+    private languagePrefs: LanguagePreferenceService,
+    private t: TranslocoService
   ) {
     this.wledIp = wledService.getWledIp() || '';
+    this.availableLangs = languagePrefs.availableLangs;
+    this.languagePreference = languagePrefs.getPreference();
   }
 
   ngOnDestroy(): void {
     this.stopScan();
+  }
+
+  onLanguageChange(preference: LanguagePreference): void {
+    this.languagePrefs.setPreference(preference);
   }
 
   scan(): void {
@@ -169,7 +199,12 @@ export class SettingsComponent implements OnDestroy {
   }
 
   formatDevice(device: WledMatrixDevice): string {
-    return `${device.name} (${device.ip}) — ${device.width}×${device.height}`;
+    return this.t.translate('settings.deviceFormat', {
+      name: device.name,
+      ip: device.ip,
+      width: device.width,
+      height: device.height
+    });
   }
 
   save(): void {

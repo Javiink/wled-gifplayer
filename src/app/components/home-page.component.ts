@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
+import { TPipe } from '../i18n/t.pipe';
 import { Subscription } from 'rxjs';
 
 import { GifGridInfiniteComponent } from './gif-grid-infinite.component';
@@ -24,6 +25,7 @@ import { BusyService } from '../services/busy.service';
     CommonModule,
     FormsModule,
     RouterOutlet,
+    TPipe,
     GifGridInfiniteComponent,
     FavoritesComponent,
     PlaylistsComponent,
