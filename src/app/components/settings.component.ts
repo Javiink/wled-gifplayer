@@ -19,9 +19,9 @@ type SettingsMode = 'manual' | 'dropdown';
   standalone: true,
   imports: [FormsModule, TPipe],
   template: `
-    <p class="mb-4 text-xl"><i class="fas fa-cog mr-2"></i> {{ 'settings.title' | t }}</p>
+    <p class="mb-4 text-xl"><i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}</p>
     <div class="max-w-full">
-      <p class="mb-2"><i class="fas fa-wifi mr-2"></i> {{ 'settings.deviceIp' | t }}</p>
+      <p class="mb-2"><i class="fas fa-wifi me-2"></i> {{ 'settings.deviceIp' | t }}</p>
 
       @if (mode === 'manual') {
         <div class="flex flex-wrap flex-col md:flex-row gap-2">
@@ -99,7 +99,7 @@ type SettingsMode = 'manual' | 'dropdown';
       }
 
       <div class="mt-6">
-        <label class="block mb-2" for="settings-language"><i class="fas fa-language mr-2"></i> {{ 'settings.language.label' | t }}</label>
+        <label class="block mb-2" for="settings-language"><i class="fas fa-language me-2"></i> {{ 'settings.language.label' | t }}</label>
         <select
           id="settings-language"
           [(ngModel)]="languagePreference"

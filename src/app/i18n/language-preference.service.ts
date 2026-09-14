@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Directionality } from '@angular/cdk/bidi';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -9,12 +10,14 @@ import {
   LangId,
   LanguagePreference
 } from './available-langs';
+import { AppDirectionality } from './app-directionality';
 
 const STORAGE_KEY = 'languagePreference';
 
 @Injectable({ providedIn: 'root' })
 export class LanguagePreferenceService {
   private readonly t = inject(TranslocoService);
+  private readonly directionality = inject(Directionality) as AppDirectionality;
   readonly availableLangs = AVAILABLE_LANGS_SORTED;
 
   /** Apply stored preference (or Auto) at startup and whenever preference changes. */
@@ -62,9 +65,13 @@ export class LanguagePreferenceService {
 
   private async applyResolvedLang(): Promise<void> {
     const lang = this.resolveActiveLang();
+    // Load catalog first so pipes don't briefly resolve against an empty lang.
     await firstValueFrom(this.t.load(lang));
     this.t.setActiveLang(lang);
+
+    const direction = isRtlLang(lang) ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
-    document.documentElement.dir = isRtlLang(lang) ? 'rtl' : 'ltr';
+    document.documentElement.dir = direction;
+    this.directionality.set(direction);
   }
 }

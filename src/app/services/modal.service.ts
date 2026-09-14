@@ -1,4 +1,5 @@
-import { Injectable, Injector, Type, ComponentRef } from '@angular/core';
+import { Injectable, Injector, Type, ComponentRef, inject } from '@angular/core';
+import { Directionality } from '@angular/cdk/bidi';
 import { Overlay } from '@angular/cdk/overlay';
 import { ComponentPortal } from '@angular/cdk/portal';
 import { Subject, firstValueFrom, Subscription } from 'rxjs';
@@ -6,6 +7,8 @@ import { ModalComponent } from '../components/modal.component';
 
 @Injectable({ providedIn: 'root' })
 export class ModalService {
+  private readonly directionality = inject(Directionality);
+
   constructor(private overlay: Overlay, private injector: Injector) { }
 
   async open<T, R = any>(component: Type<T>, data?: Partial<T>): Promise<R | undefined> {
@@ -14,6 +17,7 @@ export class ModalService {
       backdropClass: 'bg-black/60',
       panelClass: 'modal-panel',
       disposeOnNavigation: true,
+      direction: this.directionality.value,
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically()
     });
 
@@ -37,6 +41,11 @@ export class ModalService {
     containerRef.instance.innerComponent = component;
     containerRef.instance.innerData = data;
     containerRef.instance.closeFn = (result?: R) => settle(result);
+
+    // Keep an already-open modal in sync when language (and thus dir) changes inside it.
+    subs.push(this.directionality.change.subscribe(direction => {
+      overlayRef.setDirection(direction);
+    }));
 
     subs.push(overlayRef.backdropClick().subscribe(() => settle(undefined)));
     // disposeOnNavigation / external dispose must resolve the open() promise
