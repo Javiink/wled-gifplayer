@@ -13,7 +13,7 @@ export const routes: Routes = [
     children: [
       { path: '', pathMatch: 'full', component: EmptyRouteComponent },
       { path: 'gif/:filename', component: EmptyRouteComponent },
-      // Futuro: { path: 'playlist/:id', component: EmptyRouteComponent },
+      { path: 'playlist/share', component: EmptyRouteComponent },
     ],
   },
 ];
