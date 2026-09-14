@@ -51,13 +51,13 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             <img [src]="previewUrl" class="size-full gif" alt="">
           }
         }
-        <div class="size-full absolute top-0 left-0 bg-black opacity-0 max-sm:opacity-20 sm:group-hover:opacity-20 pointer-events-none"></div>
+        <div class="size-full absolute top-0 left-0 bg-black opacity-0 max-sm:group-[.revealed]:opacity-20 sm:group-hover:opacity-20 pointer-events-none"></div>
       </div>
 
       <div
-        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:opacity-90 sm:group-hover:opacity-90"
+        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:group-[.revealed]:opacity-90 sm:group-hover:opacity-90"
         [class.!opacity-90]="playlistMenuOpen">
-        <div class="relative flex size-full items-center justify-center pointer-events-none max-sm:pointer-events-auto sm:group-hover:pointer-events-auto">
+        <div class="relative flex size-full items-center justify-center pointer-events-none max-sm:group-[.revealed]:pointer-events-auto sm:group-hover:pointer-events-auto">
           <button
             (click)="onPlay(); $event.stopPropagation()"
             [disabled]="mode === 'playlist' && !(playlist?.gifs?.length)"
@@ -378,17 +378,32 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
     });
   }
 
-  onImageAreaClick(_event: Event): void {
-    if (!this.canExpand) {
+  onImageAreaClick(event: Event): void {
+    if (this.isMobileViewport()) {
+      if (!this.mobileControlsVisible) {
+        event.stopPropagation();
+        this.mobileControlsVisible = true;
+        return;
+      }
+      this.onPlay();
       return;
     }
-    this.openExpanded();
+
+    if (this.canExpand) {
+      this.openExpanded();
+      return;
+    }
+    this.onPlay();
   }
 
   openExpanded(event?: Event): void {
     event?.stopPropagation();
     if (!this.canExpand) return;
     void this.router.navigate(['/gif', this.shareDeepLink.gifRouteId(this.gif.file)]);
+  }
+
+  private isMobileViewport(): boolean {
+    return window.matchMedia('(max-width: 639px)').matches;
   }
 
   onPlay(): void {
