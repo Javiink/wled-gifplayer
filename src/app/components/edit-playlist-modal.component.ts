@@ -1,5 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
+import { TPipe } from '../i18n/t.pipe';
 import { GifFile } from '../models/gif.model';
 import { Playlist } from '../models/playlist.model';
 import { PlaylistService } from '../services/playlist.service';
@@ -12,16 +14,16 @@ export type EditPlaylistMode = 'edit' | 'import';
 @Component({
   selector: 'app-edit-playlist-modal',
   standalone: true,
-  imports: [GifItemComponent, PlaylistParamsFormComponent],
+  imports: [GifItemComponent, PlaylistParamsFormComponent, TPipe],
   template: `
     @if (playlist) {
       <div class="flex flex-col w-64 max-h-[90vh] sm:w-96 md:w-2xl">
         <div class="mb-4 flex items-center gap-3 pr-6">
           <p class="text-xl flex-1 min-w-0">
             @if (isImport) {
-              <i class="fas fa-file-import"></i> Import playlist
+              <i class="fas fa-file-import"></i> {{ 'playlist.import' | t }}
             } @else {
-              <i class="fas fa-pencil"></i> Edit playlist
+              <i class="fas fa-pencil"></i> {{ 'playlist.edit' | t }}
             }
           </p>
           @if (!isImport) {
@@ -69,14 +71,14 @@ export type EditPlaylistMode = 'edit' | 'import';
                 type="button"
                 (click)="importPlaylist()"
                 class="w-full bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer">
-                <i class="fas fa-file-import"></i> Import
+                <i class="fas fa-file-import"></i> {{ 'playlist.importAction' | t }}
               </button>
             } @else {
               <button
                 type="button"
                 (click)="deletePlaylist()"
                 class="w-full border border-red-500/60 text-red-400 hover:bg-red-950/50 px-4 py-2 rounded cursor-pointer">
-                <i class="fas fa-trash"></i> Delete playlist
+                <i class="fas fa-trash"></i> {{ 'playlist.delete' | t }}
               </button>
             }
           </div>
@@ -85,10 +87,10 @@ export type EditPlaylistMode = 'edit' | 'import';
         <!-- Bottom: GIF grid -->
         <div class="overflow-y-auto px-5 pb-7 pt-1 -mx-5">
           <p class="mb-2 text-sm text-cyan-300">
-            GIFs ({{ playlist.gifs.length }})
+            {{ 'playlist.gifsCount' | t: { count: playlist.gifs.length } }}
           </p>
           @if (playlist.gifs.length === 0) {
-            <p class="text-sm text-cyan-400/70">No GIFs in this playlist yet.</p>
+            <p class="text-sm text-cyan-400/70">{{ 'playlist.emptyGifs' | t }}</p>
           } @else {
             <div class="">
               <div class="grid gap-4 gif-grid">
@@ -129,15 +131,18 @@ export class EditPlaylistModalComponent implements OnInit, OnDestroy {
   randomize = false;
   durationSeconds = 5;
   previewGif: GifFile = { file: '', date: 0 };
-  shareLabel = 'Share';
+  shareLabel = '';
 
   private sub?: Subscription;
   private shareResetTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
     private playlistService: PlaylistService,
-    private shareDeepLink: ShareDeepLinkService
-  ) {}
+    private shareDeepLink: ShareDeepLinkService,
+    private t: TranslocoService
+  ) {
+    this.shareLabel = this.t.translate('common.share');
+  }
 
   get isImport(): boolean {
     return this.mode === 'import';
@@ -252,7 +257,9 @@ export class EditPlaylistModalComponent implements OnInit, OnDestroy {
 
   importPlaylist(): void {
     if (!this.playlist) return;
-    const name = this.name.trim() || this.playlist.name || 'Imported playlist';
+    const name = this.name.trim()
+      || this.playlist.name
+      || this.t.translate('playlist.importedName');
     this.playlistService.createWithGifs(
       {
         name,
@@ -269,16 +276,16 @@ export class EditPlaylistModalComponent implements OnInit, OnDestroy {
     const url = this.shareDeepLink.playlistShareUrl(this.playlist);
     try {
       await navigator.clipboard.writeText(url);
-      this.shareLabel = 'Copied!';
+      this.shareLabel = this.t.translate('common.copied');
       if (this.shareResetTimer) clearTimeout(this.shareResetTimer);
       this.shareResetTimer = setTimeout(() => {
-        this.shareLabel = 'Share';
+        this.shareLabel = this.t.translate('common.share');
       }, 2000);
     } catch {
-      this.shareLabel = 'Copy failed';
+      this.shareLabel = this.t.translate('common.copyFailed');
       if (this.shareResetTimer) clearTimeout(this.shareResetTimer);
       this.shareResetTimer = setTimeout(() => {
-        this.shareLabel = 'Share';
+        this.shareLabel = this.t.translate('common.share');
       }, 2000);
     }
   }

@@ -7,6 +7,7 @@ import {
   OnInit,
   ViewChild
 } from '@angular/core';
+import { TPipe } from '../i18n/t.pipe';
 import { GifFile } from '../models/gif.model';
 import { GifService } from '../services/gif.service';
 import { GifItemComponent } from './gif-item.component';
@@ -19,10 +20,10 @@ const ROW_BUFFER = 3;
 @Component({
   selector: 'app-gif-grid-infinite',
   standalone: true,
-  imports: [GifItemComponent],
+  imports: [GifItemComponent, TPipe],
   template: `
     <div>
-      <h2 class="text-xl font-semibold mb-2"><i class="fas fa-images text-cyan-500"></i> All animations</h2>
+      <h2 class="text-xl font-semibold mb-2"><i class="fas fa-images text-cyan-500"></i> {{ 'nav.allAnimations' | t }}</h2>
       <div
         #grid
         class="grid gap-4 gif-grid"

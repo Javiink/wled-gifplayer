@@ -25,12 +25,14 @@ import { ShareDeepLinkService } from '../services/share-deep-link.service';
 import { CreatePlaylistModalComponent } from './create-playlist-modal.component';
 import { HtmlModalContentComponent } from './html-modal-content-component';
 import { AsyncPipe, NgClass } from '@angular/common';
+import { TranslocoService } from '@jsverse/transloco';
+import { TPipe } from '../i18n/t.pipe';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
   selector: 'app-gif-item',
   standalone: true,
-  imports: [NgClass, AsyncPipe, TooltipDirective],
+  imports: [NgClass, AsyncPipe, TooltipDirective, TPipe],
   template: `
     <div
       tabindex="0"
@@ -66,14 +68,14 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             <i class="fas fa-play fa-2x sm:text-5xl!"></i>
           </button>
           @if (showFavorite) {
-            <button (click)="toggleFavorite(gif); $event.stopPropagation()" appTooltip="Favorite" class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+            <button (click)="toggleFavorite(gif); $event.stopPropagation()" [appTooltip]="'gif.favorite' | t" class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
               <i [ngClass]="{'fas text-red-600': isFavorite(gif)}" [class.far]="!isFavorite(gif)" class="fa-heart"></i>
             </button>
           }
           @if (showEdit && mode === 'playlist' && playlist) {
             <button
               (click)="openEditPlaylist($event)"
-              appTooltip="Edit playlist"
+              [appTooltip]="'playlist.editTooltip' | t"
               class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-pencil"></i>
             </button>
@@ -81,14 +83,14 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           @if (showRemove) {
             <button
               (click)="onRemove($event)"
-              appTooltip="Remove from playlist"
+              [appTooltip]="'playlist.removeFrom' | t"
               class="absolute right-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-red-400 text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-trash"></i>
             </button>
           }
           @if (showPlaylistPicker) {
             <div class="absolute right-1 top-0" #playlistPickerRef>
-              <button (click)="togglePlaylistMenu($event)" appTooltip="Add to playlist" class="opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+              <button (click)="togglePlaylistMenu($event)" [appTooltip]="'playlist.addTo' | t" class="opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
                 <i class="fas fa-list-ul"></i>
               </button>
               @if (playlistMenuOpen) {
@@ -96,7 +98,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
                   [style.transform]="playlistMenuShiftRight ? 'translateX(50%)' : null">
                   @if (playlistService.playlists$ | async; as playlists) {
                     @if (playlists.length === 0) {
-                      <p class="px-3 py-1 text-cyan-400/70 text-xs">No playlists yet</p>
+                      <p class="px-3 py-1 text-cyan-400/70 text-xs">{{ 'playlist.noPlaylistsYet' | t }}</p>
                     }
                     @for (pl of playlists; track pl.id) {
                       <button
@@ -104,7 +106,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
                         class="w-full px-3 py-1.5 text-left hover:bg-cyan-900 cursor-pointer truncate disabled:opacity-40 disabled:cursor-not-allowed"
                         [class.text-cyan-400]="isGifInPlaylist(pl.id)"
                         [disabled]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id)"
-                        [appTooltip]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? 'Playlist is full' : ''">
+                        [appTooltip]="!isGifInPlaylist(pl.id) && playlistService.isPlaylistFull(pl.id) ? ('playlist.full' | t) : ''">
                         {{ pl.name }}
                         @if (isGifInPlaylist(pl.id)) {
                           <i class="fas fa-check ml-1 text-xs"></i>
@@ -114,7 +116,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
                   }
                   <div class="border-t border-cyan-800 my-1"></div>
                   <button (click)="openCreatePlaylist($event)" class="w-full px-3 py-1.5 text-left hover:bg-cyan-900 cursor-pointer text-cyan-300">
-                    <i class="fas fa-plus mr-1"></i> Create new playlist
+                    <i class="fas fa-plus mr-1"></i> {{ 'playlist.createNew' | t }}
                   </button>
                 </div>
               }
@@ -124,7 +126,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
             <button
               type="button"
               (click)="openExpanded($event)"
-              appTooltip="More..."
+              [appTooltip]="'gif.more' | t"
               class="absolute right-1 bottom-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-ellipsis"></i>
             </button>
@@ -176,7 +178,8 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
     private router: Router,
     private shareDeepLink: ShareDeepLinkService,
     private elementRef: ElementRef<HTMLElement>,
-    private viewportPresence: ViewportPresenceService
+    private viewportPresence: ViewportPresenceService,
+    private t: TranslocoService
   ) {}
 
   get canExpand(): boolean {
@@ -374,8 +377,9 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
   }
 
   private showPlaylistFullWarning(): void {
+    const message = this.t.translate('playlist.fullWarning', { max: MAX_PLAYLIST_GIFS });
     this.modal.open(HtmlModalContentComponent, {
-      html: `<p class="mx-3">This playlist already has the maximum of <strong>${MAX_PLAYLIST_GIFS}</strong> GIFs.</p>`
+      html: `<p class="mx-3">${message}</p>`
     });
   }
 

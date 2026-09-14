@@ -1,18 +1,20 @@
 import { Component } from '@angular/core';
+import { TPipe } from '../i18n/t.pipe';
 
 @Component({
   selector: 'app-device-busy-overlay',
   standalone: true,
+  imports: [TPipe],
   template: `
     <div
       class="fixed inset-0 z-30 flex flex-col items-center justify-center gap-4
              bg-slate-950/80 pointer-events-auto"
       role="status"
       aria-live="polite"
-      aria-label="Working with the device"
+      [attr.aria-label]="'busy.aria' | t"
     >
       <div class="loader" aria-hidden="true"></div>
-      <p class="text-sm sm:text-md text-blue-50/90">Working…</p>
+      <p class="text-sm sm:text-md text-blue-50/90">{{ 'busy.label' | t }}</p>
     </div>
   `,
   styles: `

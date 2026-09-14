@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Save",
+    "close": "Close",
+    "settings": "Settings",
+    "help": "Help",
+    "share": "Share",
+    "copied": "Copied!",
+    "copyFailed": "Copy failed"
+  },
+  "nav": {
+    "aria": "Main navigation",
+    "favorites": "Favorites",
+    "playlists": "Playlists",
+    "allAnimations": "All animations"
+  },
+  "home": {
+    "nowPlaying": "Now playing"
+  },
+  "currentGif": {
+    "alt": "Current GIF",
+    "empty": "There isn't anything playing right now"
+  },
+  "busy": {
+    "aria": "Working with the device",
+    "label": "Working…"
+  },
+  "settings": {
+    "title": "Settings",
+    "deviceIp": "Your WLED-based 2D matrix device IP:",
+    "ipPlaceholder": "ex. 192.168.X.X",
+    "scan": "Scan",
+    "selectDevice": "Select a device…",
+    "enterIpManually": "Enter IP manually…",
+    "scanning": "Scanning local network for 2D matrix devices…",
+    "scanningHint": "You can speed up this process by manually setting the IP address of a known WLED device.",
+    "noDevices": "No 2D matrix devices found. Enter an IP manually or try scanning again.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Language",
+      "auto": "Auto (device language)"
+    }
+  },
+  "playback": {
+    "brightness": "Brightness",
+    "brightnessAria": "Brightness {{percent}}%",
+    "speed": "Speed",
+    "speedHelpTitle": "Playback speed",
+    "speedHelpBody": "0 = slowest, 255 = fastest. Default is 128.",
+    "resetSpeed": "Reset speed",
+    "power": "Power",
+    "play": "Play",
+    "pause": "Pause"
+  },
+  "playlist": {
+    "name": "Name",
+    "namePlaceholder": "My playlist",
+    "shuffle": "Shuffle playback",
+    "duration": "Duration per GIF",
+    "seconds": "{{count}} seconds",
+    "new": "New playlist",
+    "edit": "Edit playlist",
+    "import": "Import playlist",
+    "importAction": "Import",
+    "delete": "Delete playlist",
+    "gifsCount": "GIFs ({{count}})",
+    "emptyGifs": "No GIFs in this playlist yet.",
+    "noPlaylistsYet": "No playlists yet",
+    "createNew": "Create new playlist",
+    "addTo": "Add to playlist",
+    "editTooltip": "Edit playlist",
+    "removeFrom": "Remove from playlist",
+    "full": "Playlist is full",
+    "fullWarning": "This playlist already has the maximum of <strong>{{max}}</strong> GIFs.",
+    "importedName": "Imported playlist"
+  },
+  "gif": {
+    "favorite": "Favorite",
+    "more": "More...",
+    "addToFavorites": "Add to favorites",
+    "removeFromFavorites": "Remove from favorites",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Hey there! 👋",
+    "p1": "This tool will play GIF animations in your WLED-based LED 2D matrix device. Just configure your device IP address in the <i class=\"fas fa-cog\"></i> settings and click the <i class=\"fas fa-play\"></i> button in the animation you like!",
+    "p2Before": "For this to work you need a 16x16 pixel LED matrix working with",
+    "p2After": "version 16.0+.",
+    "p3": "GIF animations are updated daily.",
+    "p4": "This project is not affiliated to nor endorsed by the WLED team.",
+    "github": "Check out this project on GitHub.",
+    "gotIt": "Got it"
+  },
+  "share": {
+    "gifNotFound": "GIF not found.",
+    "invalidPlaylistLink": "Invalid playlist link."
+  },
+  "notifications": {
+    "missingDeviceIp": "Configure the WLED device IP address in <i class=\"fas fa-cog\"></i> Settings first.",
+    "notEnoughSpaceForGif": "Not enough free space on the device for the GIF.",
+    "gifUploadFailed": "Failed to upload the GIF to the device.",
+    "playlistOutOfSpace": "Not enough free space on the device to play this playlist.",
+    "playlistGifsSkipped": "Some GIFs were skipped due to limited device storage: <strong>{{names}}</strong>. Playing {{playable}} of {{total}}.",
+    "playlistUploadsFailed": "Could not upload any GIF from this playlist to the device. Please try again.",
+    "playlistUploadsPartiallyFailed": "Some uploads failed or could not be verified on the device: <strong>{{names}}</strong>. Continuing with available GIF(s).",
+    "notEnoughPresetSlots": "Cannot play this playlist: not enough free preset slots on the WLED device. Free some presets (or reduce playlist size) and try again.",
+    "presetsUpdateFailed": "Failed to update presets on the WLED device. Please try again.",
+    "mixedContent": {
+      "title": "Oops! 😕",
+      "p1": "The request couldn't reach your device. Please double-check that the IP address is correct and your device is reachable. If you keep receiving this error, it is likely caused by the mixed-content security policy.",
+      "whatNow": "❓ What now?",
+      "p2": "You can try disabling this policy clicking on the site-settings icon (on the left of the URL top bar) > Site settings > Insecure content > Allow, and then refresh the page.",
+      "whyTitle": "Why is it blocked? Is it safe to allow the content?",
+      "p3": "As you are loading this application from a secure HTTPS context (GitHub Pages) and it is trying to reach your WLED device in an insecure HTTP context (it does not have a SSL certificate), the browser blocks the requests the application make to the device. Disabling this feature you are allowing the application to reach your device. Is is safe in this context, but you should not be doing it everywhere if you don't know what if could affect."
+    }
+  }
+}
