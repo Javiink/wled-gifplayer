@@ -59,10 +59,10 @@ export class LanguagePreferenceService {
     return null;
   }
 
-  private applyResolvedLang(): Promise<unknown> {
+  private async applyResolvedLang(): Promise<void> {
     const lang = this.resolveActiveLang();
+    await firstValueFrom(this.t.load(lang));
     this.t.setActiveLang(lang);
     document.documentElement.lang = lang;
-    return firstValueFrom(this.t.load(lang));
   }
 }
