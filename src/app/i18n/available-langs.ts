@@ -8,13 +8,19 @@ export const AVAILABLE_LANGS = [
   { id: 'bn', label: 'বাংলা', flag: '🇧🇩', nameEn: 'Bengali' },
   { id: 'ca', label: 'Català', flag: '🏴', nameEn: 'Catalan' },
   { id: 'zh', label: '中文', flag: '🇨🇳', nameEn: 'Chinese' },
+  { id: 'nl', label: 'Nederlands', flag: '🇳🇱', nameEn: 'Dutch' },
   { id: 'en', label: 'English', flag: '🇬🇧', nameEn: 'English' },
   { id: 'fr', label: 'Français', flag: '🇫🇷', nameEn: 'French' },
   { id: 'gl', label: 'Galego', flag: '🏴', nameEn: 'Galician' },
+  { id: 'de', label: 'Deutsch', flag: '🇩🇪', nameEn: 'German' },
   { id: 'hi', label: 'हिन्दी', flag: '🇮🇳', nameEn: 'Hindi' },
+  { id: 'it', label: 'Italiano', flag: '🇮🇹', nameEn: 'Italian' },
   { id: 'ja', label: '日本語', flag: '🇯🇵', nameEn: 'Japanese' },
   { id: 'ko', label: '한국어', flag: '🇰🇷', nameEn: 'Korean' },
+  { id: 'pt', label: 'Português', flag: '🇧🇷', nameEn: 'Portuguese' },
+  { id: 'ru', label: 'Русский', flag: '🇷🇺', nameEn: 'Russian' },
   { id: 'es', label: 'Español', flag: '🇪🇸', nameEn: 'Spanish' },
+  { id: 'tr', label: 'Türkçe', flag: '🇹🇷', nameEn: 'Turkish' },
 ] as const;
 
 export type AvailableLang = (typeof AVAILABLE_LANGS)[number];

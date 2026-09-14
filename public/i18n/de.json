@@ -1,0 +1,119 @@
+{
+  "common": {
+    "save": "Speichern",
+    "close": "Schließen",
+    "settings": "Einstellungen",
+    "help": "Hilfe",
+    "share": "Teilen",
+    "copied": "Kopiert!",
+    "copyFailed": "Kopieren fehlgeschlagen"
+  },
+  "nav": {
+    "aria": "Hauptnavigation",
+    "favorites": "Favoriten",
+    "playlists": "Wiedergabelisten",
+    "allAnimations": "Alle Animationen"
+  },
+  "home": {
+    "nowPlaying": "Wird gerade wiedergegeben"
+  },
+  "currentGif": {
+    "alt": "Aktuelles GIF",
+    "empty": "Gerade wird nichts wiedergegeben"
+  },
+  "busy": {
+    "aria": "Kommunikation mit dem Gerät",
+    "label": "Wird bearbeitet…"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "deviceIp": "IP-Adresse deines WLED-basierten 2D-Matrix-Geräts:",
+    "ipPlaceholder": "z. B. 192.168.X.X",
+    "scan": "Suchen",
+    "selectDevice": "Gerät auswählen…",
+    "enterIpManually": "IP manuell eingeben…",
+    "scanning": "Suche nach 2D-Matrix-Geräten im lokalen Netzwerk…",
+    "scanningHint": "Du kannst diesen Vorgang beschleunigen, indem du die IP eines bekannten WLED-Geräts manuell angibst.",
+    "noDevices": "Keine 2D-Matrix-Geräte gefunden. Gib eine IP manuell ein oder suche erneut.",
+    "deviceFormat": "{{name}} ({{ip}}) — {{width}}×{{height}}",
+    "language": {
+      "label": "Sprache",
+      "auto": "Automatisch (Gerätesprache)"
+    }
+  },
+  "playback": {
+    "brightness": "Helligkeit",
+    "brightnessAria": "Helligkeit {{percent}} %",
+    "speed": "Geschwindigkeit",
+    "speedHelpTitle": "Wiedergabegeschwindigkeit",
+    "speedHelpBody": "0 = am langsamsten, 255 = am schnellsten. Standard ist 128.",
+    "resetSpeed": "Geschwindigkeit zurücksetzen",
+    "power": "Strom",
+    "play": "Wiedergeben",
+    "pause": "Pause"
+  },
+  "playlist": {
+    "name": "Name",
+    "namePlaceholder": "Meine Wiedergabeliste",
+    "shuffle": "Zufallswiedergabe",
+    "duration": "Dauer pro GIF",
+    "seconds": "{{count}} Sekunden",
+    "new": "Neue Wiedergabeliste",
+    "edit": "Wiedergabeliste bearbeiten",
+    "import": "Wiedergabeliste importieren",
+    "importAction": "Importieren",
+    "delete": "Wiedergabeliste löschen",
+    "gifsCount": "GIFs ({{count}})",
+    "emptyGifs": "In dieser Wiedergabeliste sind noch keine GIFs.",
+    "noPlaylistsYet": "Noch keine Wiedergabelisten",
+    "createNew": "Neue Wiedergabeliste erstellen",
+    "addTo": "Zur Wiedergabeliste hinzufügen",
+    "editTooltip": "Wiedergabeliste bearbeiten",
+    "removeFrom": "Aus Wiedergabeliste entfernen",
+    "full": "Wiedergabeliste ist voll",
+    "fullWarning": "Diese Wiedergabeliste hat bereits das Maximum von <strong>{{max}}</strong> GIFs erreicht.",
+    "importedName": "Importierte Wiedergabeliste"
+  },
+  "gif": {
+    "favorite": "Favorit",
+    "more": "Mehr…",
+    "addToFavorites": "Zu Favoriten hinzufügen",
+    "removeFromFavorites": "Aus Favoriten entfernen",
+    "sizeB": "{{value}} B",
+    "sizeKb": "{{value}} KB",
+    "sizeMb": "{{value}} MB"
+  },
+  "welcome": {
+    "title": "Hallo! 👋",
+    "p1": "Mit diesem Tool kannst du GIF-Animationen auf deinem WLED-basierten LED-2D-Matrix-Gerät wiedergeben. Konfiguriere einfach die IP-Adresse deines Geräts in den <i class=\"fas fa-cog\"></i> Einstellungen und klicke auf den <i class=\"fas fa-play\"></i>-Button bei der gewünschten Animation!",
+    "p2Before": "Dafür brauchst du eine 16×16-Pixel-LED-Matrix mit",
+    "p2After": "Version 16.0 oder neuer.",
+    "p3": "GIF-Animationen werden täglich aktualisiert.",
+    "p4": "Dieses Projekt ist weder mit dem WLED-Team verbunden noch von ihm empfohlen.",
+    "github": "Schau dir dieses Projekt auf GitHub an.",
+    "gotIt": "Verstanden"
+  },
+  "share": {
+    "gifNotFound": "GIF nicht gefunden.",
+    "invalidPlaylistLink": "Ungültiger Wiedergabelisten-Link."
+  },
+  "notifications": {
+    "missingDeviceIp": "Konfiguriere zuerst die IP-Adresse des WLED-Geräts in den <i class=\"fas fa-cog\"></i> Einstellungen.",
+    "notEnoughSpaceForGif": "Nicht genug freier Speicher auf dem Gerät für das GIF.",
+    "gifUploadFailed": "Das GIF konnte nicht auf das Gerät hochgeladen werden.",
+    "playlistOutOfSpace": "Nicht genug freier Speicher auf dem Gerät, um diese Wiedergabeliste abzuspielen.",
+    "playlistGifsSkipped": "Einige GIFs wurden wegen begrenztem Gerätespeicher übersprungen: <strong>{{names}}</strong>. Es werden {{playable}} von {{total}} wiedergegeben.",
+    "playlistUploadsFailed": "Es konnte kein GIF aus dieser Wiedergabeliste auf das Gerät hochgeladen werden. Bitte versuche es erneut.",
+    "playlistUploadsPartiallyFailed": "Einige Uploads sind fehlgeschlagen oder konnten auf dem Gerät nicht bestätigt werden: <strong>{{names}}</strong>. Es wird mit den verfügbaren GIFs fortgesetzt.",
+    "notEnoughPresetSlots": "Diese Wiedergabeliste kann nicht abgespielt werden: nicht genug freie Preset-Slots auf dem WLED-Gerät. Gib einige Presets frei (oder verkleinere die Liste) und versuche es erneut.",
+    "presetsUpdateFailed": "Presets auf dem WLED-Gerät konnten nicht aktualisiert werden. Bitte versuche es erneut.",
+    "mixedContent": {
+      "title": "Hoppla! 😕",
+      "p1": "Die Anfrage hat dein Gerät nicht erreicht. Prüfe, ob die IP-Adresse korrekt und das Gerät erreichbar ist. Wenn dieser Fehler weiterhin auftritt, liegt das wahrscheinlich an der Mixed-Content-Sicherheitsrichtlinie.",
+      "whatNow": "❓ Was jetzt?",
+      "p2": "Du kannst diese Richtlinie deaktivieren, indem du auf das Website-Einstellungen-Symbol (links in der URL-Leiste) klickst > Website-Einstellungen > Unsichere Inhalte > Zulassen und die Seite anschließend neu lädst.",
+      "whyTitle": "Warum wird das blockiert? Ist es sicher, den Inhalt zuzulassen?",
+      "p3": "Da du diese Anwendung aus einem sicheren HTTPS-Kontext (GitHub Pages) lädst und sie dein WLED-Gerät über unsicheres HTTP erreichen will (ohne SSL-Zertifikat), blockiert der Browser die Anfragen. Wenn du diese Funktion deaktivierst, darf die App dein Gerät erreichen. In diesem Kontext ist das sicher – aber du solltest das nicht überall tun, wenn du die Auswirkungen nicht kennst."
+    }
+  }
+}
