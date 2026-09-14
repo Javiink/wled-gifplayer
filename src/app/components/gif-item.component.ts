@@ -55,9 +55,10 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
       </div>
 
       <div
-        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:group-[.revealed]:opacity-90 sm:group-hover:opacity-90"
-        [class.!opacity-90]="playlistMenuOpen">
-        <div class="relative flex size-full items-center justify-center pointer-events-none max-sm:group-[.revealed]:pointer-events-auto sm:group-hover:pointer-events-auto">
+        class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:group-[.revealed]:opacity-90 sm:group-hover:opacity-90 max-sm:group-[.revealed]:pointer-events-auto sm:group-hover:pointer-events-auto"
+        [class.!opacity-90]="playlistMenuOpen"
+        [class.!pointer-events-auto]="playlistMenuOpen">
+        <div class="relative flex size-full items-center justify-center">
           <button
             (click)="onPlay(); $event.stopPropagation()"
             [disabled]="mode === 'playlist' && !(playlist?.gifs?.length)"
@@ -385,15 +386,15 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
         this.mobileControlsVisible = true;
         return;
       }
-      this.onPlay();
+      if (this.canExpand) {
+        this.openExpanded();
+      }
       return;
     }
 
     if (this.canExpand) {
       this.openExpanded();
-      return;
     }
-    this.onPlay();
   }
 
   openExpanded(event?: Event): void {
