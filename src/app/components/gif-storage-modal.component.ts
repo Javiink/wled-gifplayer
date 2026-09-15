@@ -9,7 +9,7 @@ import { BusyService } from '../services/busy.service';
 import { GifProtectionService } from '../services/gif-protection.service';
 import { GifService } from '../services/gif.service';
 import { WledNotificationsService } from '../services/wled-notifications.service';
-import { fsAllocatedBytes, WledStorageService } from '../services/wled-storage.service';
+import { fsAllocatedBytes, fsUsageFromBytes, WledStorageService } from '../services/wled-storage.service';
 import { WledService } from '../services/wled.service';
 import { GifItemComponent } from './gif-item.component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
@@ -300,6 +300,7 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
     this.storage.deleteGif(this.ip, file.name).subscribe(ok => {
       if (ok) {
         this.removeFromLocal(file);
+        this.refreshDeviceInfo();
         return;
       }
       this.notifications.gifDeleteFailed();
@@ -342,7 +343,9 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
           if (hadFailure) {
             this.notifications.gifDeleteFailed();
             this.resyncFromDevice();
+            return;
           }
+          this.refreshDeviceInfo();
         },
         error: () => {
           this.notifications.gifDeleteFailed();
@@ -365,6 +368,10 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
     this.gifs = this.gifs.filter(g => g.name !== file.name);
     this.usedBytes = Math.max(0, this.usedBytes - fsAllocatedBytes(file.size));
     this.refreshUsageLabels();
+  }
+
+  private refreshDeviceInfo(): void {
+    this.subs.add(this.storage.getFilesystemInfo(this.ip).subscribe());
   }
 
   private resyncFromDevice(): void {
@@ -399,18 +406,14 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
   }
 
   private refreshUsageLabels(): void {
-    const usedKb = Math.round(this.usedBytes / 1024);
-    const totalKb = Math.round(this.totalBytes / 1024);
-    this.usagePercent =
-      this.totalBytes > 0
-        ? Math.min(100, Math.round((this.usedBytes / this.totalBytes) * 1000) / 10)
-        : 0;
+    const usage = fsUsageFromBytes(this.usedBytes, this.totalBytes);
+    this.usagePercent = usage.percent;
     this.usagePercentLabel = this.t.translate('storageManager.usagePercent', {
-      percent: this.usagePercent
+      percent: usage.percent
     });
     this.usageTooltip = this.t.translate('storageManager.usageTooltip', {
-      used: usedKb,
-      total: totalKb
+      used: usage.usedKb,
+      total: usage.totalKb
     });
   }
 

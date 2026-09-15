@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import { combineLatest, Observable, of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { BusyService } from './busy.service';
 import { isMixedContentError, requestSucceeded, WledApiService } from './wled-api.service';
@@ -14,6 +14,7 @@ import { Playlist } from '../models/playlist.model';
 import {
   DEFAULT_SEGMENT_SPEED,
   DevicePlaybackState,
+  DeviceStatusView,
   GIF_EFFECT_ID,
   UPLOAD_PLACEHOLDER_EFFECT_ID
 } from '../models/wled.model';
@@ -35,6 +36,7 @@ interface PlaylistPlan {
 export class WledService {
   readonly currentGif$: Observable<string | null>;
   readonly deviceState$: Observable<DevicePlaybackState>;
+  readonly deviceStatus$: Observable<DeviceStatusView>;
 
   constructor(
     private api: WledApiService,
@@ -48,6 +50,22 @@ export class WledService {
   ) {
     this.currentGif$ = this.state.currentGif$;
     this.deviceState$ = this.state.deviceState$;
+    this.deviceStatus$ = combineLatest([
+      this.state.deviceState$,
+      this.storage.deviceInfo$
+    ]).pipe(
+      map(([state, info]) => {
+        const hasIp = !!this.connection.ip;
+        const reachable = hasIp && state.reachable;
+        return {
+          hasIp,
+          reachable,
+          name: reachable ? info?.name ?? null : null,
+          version: reachable && info?.version ? info.version : null,
+          fs: reachable && info && info.fs.totalKb > 0 ? info.fs : null
+        };
+      })
+    );
   }
 
   getWledIp(): string | null {
@@ -107,6 +125,7 @@ export class WledService {
         tap(success => {
           if (success) {
             this.state.refresh();
+            this.refreshDeviceInfo(ip);
           }
         })
       )
@@ -143,6 +162,11 @@ export class WledService {
       this.notifications.missingDeviceIp();
     }
     return ip;
+  }
+
+  /** Pulls `/json/info` already used by playback/storage and publishes it to the legend. */
+  private refreshDeviceInfo(ip: string): void {
+    this.storage.getFilesystemInfo(ip).subscribe();
   }
 
   private startGif(ip: string, filename: string): Observable<boolean> {
@@ -271,6 +295,7 @@ export class WledService {
             if (ok) {
               this.state.setCurrentGif(gifs[0].file);
               this.state.refresh();
+              this.refreshDeviceInfo(ip);
             }
           })
         );

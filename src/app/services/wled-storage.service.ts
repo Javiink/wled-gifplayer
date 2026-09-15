@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { forkJoin, Observable, of } from 'rxjs';
+import { BehaviorSubject, forkJoin, Observable, of } from 'rxjs';
 import { catchError, finalize, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 import { DeviceFileInventory } from './device-file-inventory';
 import { FavoritesService } from './favorites.service';
@@ -8,7 +8,7 @@ import { GifService } from './gif.service';
 import { PlaylistService } from './playlist.service';
 import { isMixedContentError, WledApiService } from './wled-api.service';
 import { WledNotificationsService } from './wled-notifications.service';
-import { DeviceFile, FilesystemInfo } from '../models/wled.model';
+import { DeviceFile, DeviceInfo, FilesystemInfo } from '../models/wled.model';
 
 /** Extra free space to leave after making room for an upload. */
 export const FS_HEADROOM_BYTES = 12 * 1024;
@@ -29,6 +29,33 @@ export function fsAllocatedBytes(size: number, blockSize = FS_BLOCK_SIZE_BYTES):
 
 const NO_FILESYSTEM_INFO: FilesystemInfo = { usedKb: 0, totalKb: 0, freeBytes: 0 };
 
+/** Percent (one decimal) and KB totals, matching the storage manager labels. */
+export function fsUsageParts(fs: FilesystemInfo): {
+  usedKb: number;
+  totalKb: number;
+  percent: number;
+} {
+  return fsUsageFromBytes(Math.max(0, fs.usedKb * 1024), Math.max(0, fs.totalKb * 1024));
+}
+
+export function fsUsageFromBytes(usedBytes: number, totalBytes: number): {
+  usedKb: number;
+  totalKb: number;
+  percent: number;
+} {
+  const used = Math.max(0, usedBytes);
+  const total = Math.max(0, totalBytes);
+  const percent =
+    total > 0
+      ? Math.min(100, Math.round((used / total) * 1000) / 10)
+      : 0;
+  return {
+    usedKb: Math.round(used / 1024),
+    totalKb: Math.round(total / 1024),
+    percent
+  };
+}
+
 export interface SpaceCheck {
   ok: boolean;
   freeBytes: number;
@@ -47,6 +74,8 @@ export class WledStorageService {
   /** IP whose inventory was already refreshed for this connection. */
   private syncedIp: string | null = null;
   private readonly listingInFlight = new Map<string, Observable<DeviceFile[]>>();
+  private readonly deviceInfoSubject = new BehaviorSubject<DeviceInfo | null>(null);
+  readonly deviceInfo$ = this.deviceInfoSubject.asObservable();
 
   constructor(
     private api: WledApiService,
@@ -104,11 +133,13 @@ export class WledStorageService {
     }
     this.syncedIp = ip;
     this.listFiles(ip).subscribe();
+    this.getFilesystemInfo(ip).subscribe();
   }
 
   /** Called when the device drops off, so the next connection refreshes the listing again. */
   resetConnectionSync(): void {
     this.syncedIp = null;
+    this.deviceInfoSubject.next(null);
   }
 
   /** One listing to populate cached names + sizes. No-op once the inventory has been seeded. */
@@ -120,7 +151,9 @@ export class WledStorageService {
   }
 
   getFilesystemInfo(ip: string): Observable<FilesystemInfo> {
-    return this.api.getFilesystemInfo(ip).pipe(
+    return this.api.getInfo(ip).pipe(
+      tap(info => this.deviceInfoSubject.next(info)),
+      map(info => info.fs),
       catchError(error => {
         if (isMixedContentError(error)) {
           this.notifications.mixedContentBlocked();
