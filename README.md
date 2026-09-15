@@ -53,7 +53,7 @@ Don't forget to give the project a star! 🌟💖
 - [x] Playback controls (pause/play/stop, turn on/off, brightness...)
 - [x] Ability to create playlists
 - [ ] Ability to filter by predefined tags
-- [ ] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
+- [x] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
 - [ ] Random playlist generated from all available GIFs
 - [ ] Random playlist generated from favorites
 - [ ] Storage space and connection status indicator
