@@ -3,6 +3,7 @@ import { forkJoin, Observable, of } from 'rxjs';
 import { catchError, finalize, map, shareReplay, switchMap, tap } from 'rxjs/operators';
 import { DeviceFileInventory } from './device-file-inventory';
 import { FavoritesService } from './favorites.service';
+import { GifProtectionService } from './gif-protection.service';
 import { PlaylistService } from './playlist.service';
 import { isMixedContentError, WledApiService } from './wled-api.service';
 import { WledNotificationsService } from './wled-notifications.service';
@@ -36,7 +37,8 @@ export class WledStorageService {
     private api: WledApiService,
     private notifications: WledNotificationsService,
     private favoritesService: FavoritesService,
-    private playlistService: PlaylistService
+    private playlistService: PlaylistService,
+    private protection: GifProtectionService
   ) { }
 
   has(ip: string, filename: string): boolean {
@@ -45,6 +47,38 @@ export class WledStorageService {
 
   add(ip: string, filename: string, size: number): void {
     this.inventory.add(ip, filename, size);
+  }
+
+  /** Cached device files for the IP (no network). */
+  cachedFiles(ip: string): DeviceFile[] {
+    return this.inventory.files(ip);
+  }
+
+  /** Cached `.gif` files only. */
+  cachedGifs(ip: string): DeviceFile[] {
+    return this.inventory.files(ip).filter(file => isGifFilename(file.name));
+  }
+
+  /** Full device listing; refreshes the inventory cache. */
+  refreshListing(ip: string): Observable<DeviceFile[]> {
+    return this.listFiles(ip);
+  }
+
+  /**
+   * Delete a single GIF from the device. Returns true only when WLED accepts the delete.
+   * Does not call the API when the file is hard-protected. Does not re-list on success —
+   * callers update their UI from the inventory/cache.
+   */
+  deleteGif(ip: string, filename: string): Observable<boolean> {
+    if (!filename || this.protection.isProtected(filename)) {
+      return of(false);
+    }
+
+    return this.api.deleteFile(ip, filename).pipe(
+      tap(() => this.inventory.remove(ip, [filename])),
+      map(() => true),
+      catchError(() => of(false))
+    );
   }
 
   /** Refresh the cached listing once per successful connection, in the background. */
@@ -84,8 +118,8 @@ export class WledStorageService {
    * Free enough space for `bytesNeeded` by deleting GIFs, and report the resulting free space.
    *
    * Unprotected GIFs go first; if that is not enough, favorites and playlist GIFs are evicted
-   * from the device (they stay in the local favorites/playlists). Names in `protectExtra` — the
-   * file being uploaded and the one currently playing — are never deleted.
+   * from the device (they stay in the local favorites/playlists). Names in `protectExtra` and
+   * user-locked GIFs are never deleted.
    */
   ensureSpaceFor(ip: string, bytesNeeded: number, protectExtra: string[]): Observable<SpaceCheck> {
     return this.getFilesystemInfo(ip).pipe(
@@ -149,24 +183,26 @@ export class WledStorageService {
     );
   }
 
-  /** Unprotected GIFs first (largest first), then favorites/playlist GIFs. */
+  /**
+   * Soft pass: skip favorites, playlists, locks, and protectExtra (largest first).
+   * Hard pass: may evict favorites/playlists, but never locks or protectExtra.
+   */
   private pickFilesToDelete(
     deviceFiles: DeviceFile[],
     protectExtra: string[],
     bytesShort: number
   ): string[] {
-    const unprotected = this.pickLargestGifs(
-      deviceFiles,
-      this.getProtectedFilenames(protectExtra),
-      bytesShort
-    );
+    const hardProtect = this.getHardProtectedFilenames(protectExtra);
+    const softProtect = this.getSoftProtectedFilenames(hardProtect);
+
+    const unprotected = this.pickLargestGifs(deviceFiles, softProtect, bytesShort);
     if (unprotected.freed >= bytesShort) {
       return unprotected.names;
     }
 
     const evicted = this.pickLargestGifs(
       deviceFiles,
-      new Set([...protectExtra, ...unprotected.names]),
+      new Set([...hardProtect, ...unprotected.names]),
       bytesShort - unprotected.freed
     );
     return unprotected.names.concat(evicted.names);
@@ -191,8 +227,18 @@ export class WledStorageService {
     return { names, freed };
   }
 
-  private getProtectedFilenames(extra: string[]): Set<string> {
+  /** Never deleted by eviction: protectExtra + user locks. */
+  private getHardProtectedFilenames(extra: string[]): Set<string> {
     const protectedNames = new Set<string>(extra);
+    for (const name of this.protection.getProtected()) {
+      protectedNames.add(name);
+    }
+    return protectedNames;
+  }
+
+  /** Prefer-keep set for the first eviction pass. */
+  private getSoftProtectedFilenames(hardProtect: Set<string>): Set<string> {
+    const protectedNames = new Set<string>(hardProtect);
     for (const favorite of this.favoritesService.getFavorites()) {
       protectedNames.add(favorite.file);
     }
