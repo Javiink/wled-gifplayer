@@ -18,6 +18,10 @@ export class WledNotificationsService {
     this.show(this.t.translate('notifications.notEnoughSpaceForGif'));
   }
 
+  gifDeleteFailed(): void {
+    this.show(this.t.translate('notifications.gifDeleteFailed'));
+  }
+
   gifUploadFailed(): void {
     this.show(this.t.translate('notifications.gifUploadFailed'));
   }
