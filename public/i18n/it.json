@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "Archiviazione GIF",
-    "evictionHelp": "Quando lo spazio finisce, l'app elimina automaticamente i GIF inutilizzati (preferendo quelli non in preferiti o playlist). I GIF bloccati non vengono mai eliminati automaticamente — solo tu puoi sbloccarli e rimuoverli.",
+    "evictionHelp": "Quando lo spazio finisce, l'app elimina automaticamente i GIF inutilizzati (preferendo quelli non in preferiti o playlist). I GIF bloccati non vengono mai eliminati automaticamente — solo tu puoi sbloccarli e rimuoverli. Questo rende più veloce la riproduzione di questi GIF perché non vengono mai rimossi dal dispositivo.",
     "lockLegendOpen": "Sbloccato: può essere eliminato automaticamente",
     "lockLegendClosed": "Bloccato: mai eliminato automaticamente",
     "loading": "Caricamento file del dispositivo…",
@@ -136,8 +136,8 @@
     "lock": "Proteggi dalla cancellazione automatica",
     "unlock": "Consenti cancellazione automatica",
     "delete": "Elimina dal dispositivo",
-    "wipe": "Svuota GIF sbloccati",
-    "wipeHint": "Di solito non serve: i GIF vengono puliti automaticamente quando ne riproduci uno nuovo.",
+    "wipe": "Pulisci GIF sbloccati",
+    "wipeHint": "Di solito non serve: i GIF vengono puliti automaticamente quando non c'è spazio per riprodurne uno nuovo.",
     "wipeWarning": "Verranno eliminati tutti i .gif sbloccati sul dispositivo (di questa app o di altre). Può richiedere tempo. Restano i bloccati e quello in riproduzione.",
     "wipeConfirm": "Elimina tutti"
   }

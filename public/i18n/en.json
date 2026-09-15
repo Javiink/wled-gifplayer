@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "Device GIF storage",
-    "evictionHelp": "When space runs out, the app deletes unused GIFs automatically (preferring ones not in favorites or playlists). Locked GIFs are never deleted automatically — only you can unlock and remove them.",
+    "evictionHelp": "When space runs out, the app deletes unused GIFs automatically (preferring ones not in favorites or playlists). Locked GIFs are never deleted automatically — only you can unlock and remove them. This helps those GIFs play faster because they are never removed from the device.",
     "lockLegendOpen": "Unlocked: may be auto-deleted to free space",
     "lockLegendClosed": "Locked: never auto-deleted",
     "loading": "Loading device files…",
@@ -136,8 +136,8 @@
     "lock": "Protect from auto-delete",
     "unlock": "Allow auto-delete",
     "delete": "Delete from device",
-    "wipe": "Clear unlocked GIFs",
-    "wipeHint": "This is usually unnecessary: GIFs are cleaned up automatically when you play a new one.",
+    "wipe": "Clean unlocked GIFs",
+    "wipeHint": "This is usually unnecessary: GIFs are cleaned up automatically when there is no space to play a new one.",
     "wipeWarning": "This will delete every unlocked .gif on the device (from this app or elsewhere). The operation may take a while. Locked GIFs and the one currently playing are kept.",
     "wipeConfirm": "Delete all"
   }

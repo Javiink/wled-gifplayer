@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "GIF-opslag",
-    "evictionHelp": "Als er te weinig ruimte is, verwijdert de app ongebruikte GIFs automatisch (bij voorkeur die niet in favorieten of afspeellijsten staan). Vergrendelde GIFs worden nooit automatisch verwijderd — alleen jij kunt ze ontgrendelen en wissen.",
+    "evictionHelp": "Als er te weinig ruimte is, verwijdert de app ongebruikte GIFs automatisch (bij voorkeur die niet in favorieten of afspeellijsten staan). Vergrendelde GIFs worden nooit automatisch verwijderd — alleen jij kunt ze ontgrendelen en wissen. Dit maakt het afspelen van die GIFs sneller omdat ze nooit van het apparaat worden verwijderd.",
     "lockLegendOpen": "Ontgrendeld: mag automatisch worden verwijderd",
     "lockLegendClosed": "Vergrendeld: nooit automatisch verwijderd",
     "loading": "Apparaatbestanden laden…",
@@ -136,8 +136,8 @@
     "lock": "Beschermen tegen automatisch wissen",
     "unlock": "Automatisch wissen toestaan",
     "delete": "Van apparaat verwijderen",
-    "wipe": "Ontgrendelde GIFs legen",
-    "wipeHint": "Meestal niet nodig: GIFs worden automatisch opgeruimd wanneer je een nieuwe afspeelt.",
+    "wipe": "Ontgrendelde GIFs opschonen",
+    "wipeHint": "Meestal niet nodig: GIFs worden automatisch opgeruimd wanneer er geen ruimte is om een nieuwe af te spelen.",
     "wipeWarning": "Alle ontgrendelde .gif-bestanden op het apparaat worden verwijderd (van deze app of elders). Dit kan even duren. Vergrendelde en de huidige blijven behouden.",
     "wipeConfirm": "Alles verwijderen"
   }
