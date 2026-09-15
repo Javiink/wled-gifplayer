@@ -48,7 +48,10 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           </div>
           <div class="h-2.5 w-full rounded-full bg-cyan-900 overflow-hidden ring-1 ring-cyan-700">
             <div
-              class="h-full bg-cyan-500 transition-[width] duration-200"
+              class="h-full transition-[width,background-color] duration-200"
+              [class.bg-emerald-500]="usagePercent < 70"
+              [class.bg-amber-400]="usagePercent >= 70 && usagePercent < 90"
+              [class.bg-red-500]="usagePercent >= 90"
               [style.width.%]="usagePercent">
             </div>
           </div>
@@ -114,7 +117,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
                       </div>
                     </div>
                   }
-                  <p class="text-[10px] sm:text-xs text-cyan-400/80 text-center tabular-nums leading-tight">
+                  <p class="text-[10px] sm:text-xs text-cyan-400/80 text-center tabular-nums leading-tight z-[1]">
                     {{ fileCaption(file) }}
                   </p>
                 </div>
