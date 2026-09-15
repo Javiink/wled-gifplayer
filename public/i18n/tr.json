@@ -6,7 +6,8 @@
     "help": "Yardım",
     "share": "Paylaş",
     "copied": "Kopyalandı!",
-    "copyFailed": "Kopyalanamadı"
+    "copyFailed": "Kopyalanamadı",
+    "cancel": "İptal"
   },
   "nav": {
     "aria": "Ana gezinme",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Dil",
       "auto": "Otomatik (cihaz dili)"
-    }
+    },
+    "storageSection": "Cihaz depolama",
+    "manageStorage": "Cihaz GIF'lerini yönet",
+    "manageStorageDisabled": "Cihaz IP'sini ayarlayın ve bağlantı aktif olana kadar bekleyin."
   },
   "playback": {
     "brightness": "Parlaklık",
@@ -114,6 +118,27 @@
       "p2": "URL çubuğunun solundaki site ayarları simgesine tıklayıp > Site ayarları > Güvenli olmayan içerik > İzin ver seçeneğini kullanarak bu politikayı kapatmayı deneyebilir, ardından sayfayı yenileyebilirsiniz.",
       "whyTitle": "Neden engelleniyor? İçeriğe izin vermek güvenli mi?",
       "p3": "Bu uygulamayı güvenli bir HTTPS bağlamından (GitHub Pages) yüklediğiniz ve uygulama SSL sertifikası olmayan güvensiz HTTP üzerinden WLED cihazınıza erişmeye çalıştığı için tarayıcı istekleri engeller. Bu özelliği kapatarak uygulamanın cihazınıza ulaşmasına izin vermiş olursunuz. Bu bağlamda güvenlidir; ancak etkisini bilmiyorsanız her yerde böyle yapmamalısınız."
-    }
+    },
+    "gifDeleteFailed": "GIF cihazdan silinemedi."
+  },
+  "storageManager": {
+    "title": "GIF depolama",
+    "evictionHelp": "Alan bitince uygulama kullanılmayan GIF'leri otomatik siler (önce favorilerde/listelerde olmayanları). Kilitli GIF'ler asla otomatik silinmez — yalnızca siz kilidi açıp silebilirsiniz.",
+    "lockLegendOpen": "Kilitsiz: alan açmak için otomatik silinebilir",
+    "lockLegendClosed": "Kilitli: asla otomatik silinmez",
+    "loading": "Cihaz dosyaları yükleniyor…",
+    "loadError": "Cihaz dosyaları yüklenemedi.",
+    "empty": "Cihazda GIF dosyası yok.",
+    "usageLabel": "Depolama",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Dolu {{used}} KB / toplam {{total}} KB",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Otomatik silmeden koru",
+    "unlock": "Otomatik silmeye izin ver",
+    "delete": "Cihazdan sil",
+    "wipe": "Kilitsiz GIF'leri temizle",
+    "wipeHint": "Genelde gerekmez: yeni bir GIF oynatınca dosyalar otomatik temizlenir.",
+    "wipeWarning": "Cihazdaki tüm kilitsiz .gif dosyaları silinecek (bu uygulamadan veya başka yerden). Zaman alabilir. Kilitliler ve şu an oynatılan korunur.",
+    "wipeConfirm": "Tümünü sil"
   }
 }

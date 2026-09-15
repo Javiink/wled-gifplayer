@@ -6,7 +6,8 @@
     "help": "帮助",
     "share": "分享",
     "copied": "已复制！",
-    "copyFailed": "复制失败"
+    "copyFailed": "复制失败",
+    "cancel": "取消"
   },
   "nav": {
     "aria": "主导航",
@@ -39,7 +40,10 @@
     "language": {
       "label": "语言",
       "auto": "自动（设备语言）"
-    }
+    },
+    "storageSection": "设备存储",
+    "manageStorage": "管理设备上的 GIF",
+    "manageStorageDisabled": "请先设置设备 IP，并等待连接处于活动状态。"
   },
   "playback": {
     "brightness": "亮度",
@@ -114,6 +118,27 @@
       "p2": "你可以尝试关闭该策略：点击网址栏左侧的网站设置图标 > 网站设置 > 不安全内容 > 允许，然后刷新页面。",
       "whyTitle": "为什么会被拦截？允许内容安全吗？",
       "p3": "由于你是从安全的 HTTPS 环境（GitHub Pages）加载本应用，而它需要通过不安全的 HTTP（设备没有 SSL 证书）访问你的 WLED 设备，浏览器会阻止这些请求。关闭该功能后，应用即可与设备通信。在此场景下是安全的，但如果你不清楚影响范围，请不要在其他网站随意这样做。"
-    }
+    },
+    "gifDeleteFailed": "无法从设备删除该 GIF。"
+  },
+  "storageManager": {
+    "title": "GIF 存储",
+    "evictionHelp": "空间不足时，应用会自动删除未使用的 GIF（优先删除不在收藏或播放列表中的）。已锁定的 GIF 绝不会被自动删除——只有你可以解锁并移除。",
+    "lockLegendOpen": "未锁定：可能被自动删除以释放空间",
+    "lockLegendClosed": "已锁定：绝不会自动删除",
+    "loading": "正在加载设备文件…",
+    "loadError": "无法从设备加载文件。",
+    "empty": "设备上没有 GIF 文件。",
+    "usageLabel": "存储",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "已用 {{used}} KB / 共 {{total}} KB",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "防止自动删除",
+    "unlock": "允许自动删除",
+    "delete": "从设备删除",
+    "wipe": "清除未锁定的 GIF",
+    "wipeHint": "通常不必操作：播放新 GIF 时会自动清理。",
+    "wipeWarning": "将删除设备上所有未锁定的 .gif（来自本应用或其他来源）。可能需要一些时间。已锁定和正在播放的会保留。",
+    "wipeConfirm": "全部删除"
   }
 }

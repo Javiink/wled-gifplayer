@@ -6,7 +6,8 @@
     "help": "Laguntza",
     "share": "Partekatu",
     "copied": "Kopiatuta!",
-    "copyFailed": "Ezin izan da kopiatu"
+    "copyFailed": "Ezin izan da kopiatu",
+    "cancel": "Utzi"
   },
   "nav": {
     "aria": "Nabigazio nagusia",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Hizkuntza",
       "auto": "Automatikoa (gailuaren hizkuntza)"
-    }
+    },
+    "storageSection": "Gailuaren biltegiratzea",
+    "manageStorage": "Kudeatu gailuko GIF-ak",
+    "manageStorageDisabled": "Ezarri gailuaren IP-a eta itxaron konexioa aktibo egon arte."
   },
   "playback": {
     "brightness": "Distira",
@@ -114,6 +118,27 @@
       "p2": "Politika hori desgaitu dezakezu gune-ezarpenen ikonoan klik eginez (URL barraren ezkerrean) > Gunearen ezarpenak > Eduki ez-segurua > Baimendu, eta ondoren orria freskatuz.",
       "whyTitle": "Zergatik blokeatzen da? Segurua al da edukia baimentzea?",
       "p3": "Aplikazio hau HTTPS testuinguru seguru batetik kargatzen ari zaren bitartean (GitHub Pages) eta zure WLED gailura HTTP testuinguru ez-seguru batean iristen saiatzen denez (ez du SSL ziurtagiririk), nabigatzaileak blokeatu egiten ditu aplikazioak gailura egiten dituen eskaerak. Eginbide hau desgaitzean, aplikazioari zure gailura iristea baimentzen diozu. Testuinguru honetan segurua da, baina ez zenuke edonon egin behar zer eragin dezakeen jakin gabe."
-    }
+    },
+    "gifDeleteFailed": "Ezin izan da GIF-a gailutik ezabatu."
+  },
+  "storageManager": {
+    "title": "GIF biltegiratzea",
+    "evictionHelp": "Lekua falta denean, aplikazioak erabili gabeko GIF-ak automatikoki ezabatzen ditu (gogokoetan edo zerrendetan ez daudenak lehenetsiz). Blokeatutako GIF-ak inoiz ez dira bakarrik ezabatzen: zuk bakarrik desblokeatu eta kendu ditzakezu.",
+    "lockLegendOpen": "Desblokeatuta: lekua askatzeko automatikoki ezaba daiteke",
+    "lockLegendClosed": "Blokeatuta: inoiz ez da automatikoki ezabatzen",
+    "loading": "Gailuko fitxategiak kargatzen…",
+    "loadError": "Ezin izan dira gailuko fitxategiak kargatu.",
+    "empty": "Ez dago GIF fitxategirik gailuan.",
+    "usageLabel": "Biltegiratzea",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Okupatuta {{used}} KB / {{total}} KB guztira",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Babestu ezabatze automatikotik",
+    "unlock": "Baimendu ezabatze automatikoa",
+    "delete": "Ezabatu gailutik",
+    "wipe": "Garbitu desblokeatutako GIF-ak",
+    "wipeHint": "Normalean ez da beharrezkoa: GIF-ak automatikoki garbitzen dira berri bat erreproduzitzean.",
+    "wipeWarning": "Gailuko .gif desblokeatu guztiak ezabatuko dira (aplikazio honetakoak edo beste batzuetakoak). Denbora har dezake. Blokeatuak eta unean erreproduzitzen dena gordeko dira.",
+    "wipeConfirm": "Denak ezabatu"
   }
 }

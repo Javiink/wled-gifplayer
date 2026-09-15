@@ -6,7 +6,8 @@
     "help": "Hilfe",
     "share": "Teilen",
     "copied": "Kopiert!",
-    "copyFailed": "Kopieren fehlgeschlagen"
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "cancel": "Abbrechen"
   },
   "nav": {
     "aria": "Hauptnavigation",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Sprache",
       "auto": "Automatisch (Gerätesprache)"
-    }
+    },
+    "storageSection": "Gerätespeicher",
+    "manageStorage": "Geräte-GIFs verwalten",
+    "manageStorageDisabled": "IP des Geräts setzen und warten, bis die Verbindung aktiv ist."
   },
   "playback": {
     "brightness": "Helligkeit",
@@ -114,6 +118,27 @@
       "p2": "Du kannst diese Richtlinie deaktivieren, indem du auf das Website-Einstellungen-Symbol (links in der URL-Leiste) klickst > Website-Einstellungen > Unsichere Inhalte > Zulassen und die Seite anschließend neu lädst.",
       "whyTitle": "Warum wird das blockiert? Ist es sicher, den Inhalt zuzulassen?",
       "p3": "Da du diese Anwendung aus einem sicheren HTTPS-Kontext (GitHub Pages) lädst und sie dein WLED-Gerät über unsicheres HTTP erreichen will (ohne SSL-Zertifikat), blockiert der Browser die Anfragen. Wenn du diese Funktion deaktivierst, darf die App dein Gerät erreichen. In diesem Kontext ist das sicher – aber du solltest das nicht überall tun, wenn du die Auswirkungen nicht kennst."
-    }
+    },
+    "gifDeleteFailed": "GIF konnte nicht vom Gerät gelöscht werden."
+  },
+  "storageManager": {
+    "title": "GIF-Speicher",
+    "evictionHelp": "Wenn der Speicher voll ist, löscht die App ungenutzte GIFs automatisch (bevorzugt solche ohne Favoriten/Playlists). Gesperrte GIFs werden nie automatisch gelöscht — nur du kannst sie entsperren und entfernen.",
+    "lockLegendOpen": "Entsperrt: kann automatisch gelöscht werden",
+    "lockLegendClosed": "Gesperrt: nie automatisch gelöscht",
+    "loading": "Gerätedateien werden geladen…",
+    "loadError": "Dateien vom Gerät konnten nicht geladen werden.",
+    "empty": "Keine GIF-Dateien auf dem Gerät.",
+    "usageLabel": "Speicher",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Belegt {{used}} KB / {{total}} KB insgesamt",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Vor Auto-Löschen schützen",
+    "unlock": "Auto-Löschen erlauben",
+    "delete": "Vom Gerät löschen",
+    "wipe": "Entsperrte GIFs leeren",
+    "wipeHint": "Meist unnötig: GIFs werden automatisch bereinigt, wenn du ein neues abspielst.",
+    "wipeWarning": "Alle entsperrten .gif-Dateien auf dem Gerät werden gelöscht (von dieser App oder anderswo). Das kann dauern. Gesperrte und das aktuell laufende GIF bleiben.",
+    "wipeConfirm": "Alle löschen"
   }
 }

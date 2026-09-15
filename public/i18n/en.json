@@ -6,7 +6,8 @@
     "help": "Help",
     "share": "Share",
     "copied": "Copied!",
-    "copyFailed": "Copy failed"
+    "copyFailed": "Copy failed",
+    "cancel": "Cancel"
   },
   "nav": {
     "aria": "Main navigation",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Language",
       "auto": "Auto (device language)"
-    }
+    },
+    "storageSection": "Device storage",
+    "manageStorage": "Manage device GIFs",
+    "manageStorageDisabled": "Set the device IP and wait until the connection is active."
   },
   "playback": {
     "brightness": "Brightness",
@@ -114,6 +118,27 @@
       "p2": "You can try disabling this policy clicking on the site-settings icon (on the left of the URL top bar) > Site settings > Insecure content > Allow, and then refresh the page.",
       "whyTitle": "Why is it blocked? Is it safe to allow the content?",
       "p3": "As you are loading this application from a secure HTTPS context (GitHub Pages) and it is trying to reach your WLED device in an insecure HTTP context (it does not have a SSL certificate), the browser blocks the requests the application make to the device. Disabling this feature you are allowing the application to reach your device. Is is safe in this context, but you should not be doing it everywhere if you don't know what if could affect."
-    }
+    },
+    "gifDeleteFailed": "Could not delete the GIF from the device."
+  },
+  "storageManager": {
+    "title": "Device GIF storage",
+    "evictionHelp": "When space runs out, the app deletes unused GIFs automatically (preferring ones not in favorites or playlists). Locked GIFs are never deleted automatically — only you can unlock and remove them.",
+    "lockLegendOpen": "Unlocked: may be auto-deleted to free space",
+    "lockLegendClosed": "Locked: never auto-deleted",
+    "loading": "Loading device files…",
+    "loadError": "Could not load files from the device.",
+    "empty": "No GIF files on the device.",
+    "usageLabel": "Storage",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Occupied {{used}} KB / {{total}} KB total",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protect from auto-delete",
+    "unlock": "Allow auto-delete",
+    "delete": "Delete from device",
+    "wipe": "Clear unlocked GIFs",
+    "wipeHint": "This is usually unnecessary: GIFs are cleaned up automatically when you play a new one.",
+    "wipeWarning": "This will delete every unlocked .gif on the device (from this app or elsewhere). The operation may take a while. Locked GIFs and the one currently playing are kept.",
+    "wipeConfirm": "Delete all"
   }
 }

@@ -6,7 +6,8 @@
     "help": "Help",
     "share": "Delen",
     "copied": "Gekopieerd!",
-    "copyFailed": "Kopiëren mislukt"
+    "copyFailed": "Kopiëren mislukt",
+    "cancel": "Annuleren"
   },
   "nav": {
     "aria": "Hoofdnavigatie",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Taal",
       "auto": "Automatisch (apparaattaal)"
-    }
+    },
+    "storageSection": "Apparaatopslag",
+    "manageStorage": "Apparaat-GIFs beheren",
+    "manageStorageDisabled": "Stel het IP van het apparaat in en wacht tot de verbinding actief is."
   },
   "playback": {
     "brightness": "Helderheid",
@@ -114,6 +118,27 @@
       "p2": "Je kunt dit beleid uitschakelen via het site-instellingenpictogram (links van de URL-balk) > Site-instellingen > Onveilige inhoud > Toestaan, en daarna de pagina vernieuwen.",
       "whyTitle": "Waarom wordt dit geblokkeerd? Is het veilig om de inhoud toe te staan?",
       "p3": "Omdat je deze app laadt vanuit een beveiligde HTTPS-context (GitHub Pages) en die probeert je WLED-apparaat te bereiken via onveilige HTTP (zonder SSL-certificaat), blokkeert de browser de verzoeken. Door deze functie uit te schakelen laat je de app met je apparaat communiceren. In deze context is dat veilig, maar doe dit niet overal als je niet weet wat de gevolgen kunnen zijn."
-    }
+    },
+    "gifDeleteFailed": "Kon de GIF niet van het apparaat verwijderen."
+  },
+  "storageManager": {
+    "title": "GIF-opslag",
+    "evictionHelp": "Als er te weinig ruimte is, verwijdert de app ongebruikte GIFs automatisch (bij voorkeur die niet in favorieten of afspeellijsten staan). Vergrendelde GIFs worden nooit automatisch verwijderd — alleen jij kunt ze ontgrendelen en wissen.",
+    "lockLegendOpen": "Ontgrendeld: mag automatisch worden verwijderd",
+    "lockLegendClosed": "Vergrendeld: nooit automatisch verwijderd",
+    "loading": "Apparaatbestanden laden…",
+    "loadError": "Kon bestanden van het apparaat niet laden.",
+    "empty": "Geen GIF-bestanden op het apparaat.",
+    "usageLabel": "Opslag",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Bezet {{used}} KB / {{total}} KB totaal",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Beschermen tegen automatisch wissen",
+    "unlock": "Automatisch wissen toestaan",
+    "delete": "Van apparaat verwijderen",
+    "wipe": "Ontgrendelde GIFs legen",
+    "wipeHint": "Meestal niet nodig: GIFs worden automatisch opgeruimd wanneer je een nieuwe afspeelt.",
+    "wipeWarning": "Alle ontgrendelde .gif-bestanden op het apparaat worden verwijderd (van deze app of elders). Dit kan even duren. Vergrendelde en de huidige blijven behouden.",
+    "wipeConfirm": "Alles verwijderen"
   }
 }

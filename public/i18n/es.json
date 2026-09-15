@@ -6,7 +6,8 @@
     "help": "Ayuda",
     "share": "Compartir",
     "copied": "¡Copiado!",
-    "copyFailed": "No se pudo copiar"
+    "copyFailed": "No se pudo copiar",
+    "cancel": "Cancelar"
   },
   "nav": {
     "aria": "Navegación principal",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Idioma",
       "auto": "Automático (idioma del dispositivo)"
-    }
+    },
+    "storageSection": "Almacenamiento del dispositivo",
+    "manageStorage": "Gestionar GIFs del dispositivo",
+    "manageStorageDisabled": "Configura la IP del dispositivo y espera a que la conexión esté activa."
   },
   "playback": {
     "brightness": "Brillo",
@@ -114,6 +118,27 @@
       "p2": "Puedes desactivar esa política haciendo clic en el icono de ajustes del sitio (a la izquierda de la barra de URL) > Configuración del sitio > Contenido no seguro > Permitir, y después actualizar la página.",
       "whyTitle": "¿Por qué se bloquea? ¿Es seguro permitir el contenido?",
       "p3": "Como estás cargando esta aplicación desde un contexto seguro HTTPS (GitHub Pages) y ella intenta alcanzar tu dispositivo WLED en un contexto HTTP inseguro (no tiene certificado SSL), el navegador bloquea las peticiones que la aplicación hace al dispositivo. Al desactivar esta función permites que la aplicación se comunique con tu dispositivo. En este contexto es seguro, pero no deberías hacerlo en cualquier sitio si no sabes qué podría afectar."
-    }
+    },
+    "gifDeleteFailed": "No se pudo eliminar el GIF del dispositivo."
+  },
+  "storageManager": {
+    "title": "Almacenamiento de GIFs",
+    "evictionHelp": "Cuando falta espacio, la app elimina GIFs sin usar automáticamente (priorizando los que no están en favoritos ni listas). Los GIFs bloqueados nunca se eliminan solos: solo tú puedes desbloquearlos y borrarlos.",
+    "lockLegendOpen": "Desbloqueado: puede borrarse solo para liberar espacio",
+    "lockLegendClosed": "Bloqueado: nunca se borra automáticamente",
+    "loading": "Cargando archivos del dispositivo…",
+    "loadError": "No se pudieron cargar los archivos del dispositivo.",
+    "empty": "No hay archivos GIF en el dispositivo.",
+    "usageLabel": "Almacenamiento",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Ocupado {{used}} KB / {{total}} KB totales",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Proteger del borrado automático",
+    "unlock": "Permitir borrado automático",
+    "delete": "Eliminar del dispositivo",
+    "wipe": "Vaciar GIFs desbloqueados",
+    "wipeHint": "Normalmente no hace falta: los GIFs se limpian solos al reproducir uno nuevo.",
+    "wipeWarning": "Se eliminarán todos los .gif desbloqueados del dispositivo (de esta app o de otras). Puede tardar. Se conservan los bloqueados y el que se está reproduciendo.",
+    "wipeConfirm": "Eliminar todos"
   }
 }

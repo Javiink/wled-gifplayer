@@ -6,7 +6,8 @@
     "help": "Aide",
     "share": "Partager",
     "copied": "Copié !",
-    "copyFailed": "Échec de la copie"
+    "copyFailed": "Échec de la copie",
+    "cancel": "Annuler"
   },
   "nav": {
     "aria": "Navigation principale",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Langue",
       "auto": "Auto (langue de l’appareil)"
-    }
+    },
+    "storageSection": "Stockage de l'appareil",
+    "manageStorage": "Gérer les GIF de l'appareil",
+    "manageStorageDisabled": "Définissez l'IP de l'appareil et attendez que la connexion soit active."
   },
   "playback": {
     "brightness": "Luminosité",
@@ -114,6 +118,27 @@
       "p2": "Vous pouvez désactiver cette politique en cliquant sur l’icône des paramètres du site (à gauche de la barre d’URL) > Paramètres du site > Contenu non sécurisé > Autoriser, puis en actualisant la page.",
       "whyTitle": "Pourquoi est-ce bloqué ? Est-il sûr d’autoriser le contenu ?",
       "p3": "Comme vous chargez cette application depuis un contexte HTTPS sécurisé (GitHub Pages) et qu’elle tente d’atteindre votre appareil WLED en HTTP non sécurisé (sans certificat SSL), le navigateur bloque les requêtes. En désactivant cette fonctionnalité, vous autorisez l’application à joindre votre appareil. C’est sûr dans ce contexte, mais vous ne devriez pas le faire partout si vous ignorez les conséquences possibles."
-    }
+    },
+    "gifDeleteFailed": "Impossible de supprimer le GIF de l'appareil."
+  },
+  "storageManager": {
+    "title": "Stockage des GIF",
+    "evictionHelp": "Quand l'espace manque, l'appli supprime automatiquement les GIF inutilisés (en priorité ceux hors favoris et listes). Les GIF verrouillés ne sont jamais supprimés automatiquement — vous seul pouvez les déverrouiller et les retirer.",
+    "lockLegendOpen": "Déverrouillé : peut être auto-supprimé pour libérer de l'espace",
+    "lockLegendClosed": "Verrouillé : jamais auto-supprimé",
+    "loading": "Chargement des fichiers de l'appareil…",
+    "loadError": "Impossible de charger les fichiers de l'appareil.",
+    "empty": "Aucun fichier GIF sur l'appareil.",
+    "usageLabel": "Stockage",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Occupé {{used}} Ko / {{total}} Ko au total",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protéger de la suppression auto",
+    "unlock": "Autoriser la suppression auto",
+    "delete": "Supprimer de l'appareil",
+    "wipe": "Vider les GIF déverrouillés",
+    "wipeHint": "Ce n'est en général pas nécessaire : les GIF sont nettoyés automatiquement quand vous en lancez un nouveau.",
+    "wipeWarning": "Tous les .gif déverrouillés de l'appareil seront supprimés (de cette appli ou d'ailleurs). Cela peut prendre du temps. Les verrouillés et celui en lecture sont conservés.",
+    "wipeConfirm": "Tout supprimer"
   }
 }

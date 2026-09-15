@@ -6,7 +6,8 @@
     "help": "Ajuda",
     "share": "Comparteix",
     "copied": "Copiat!",
-    "copyFailed": "No s'ha pogut copiar"
+    "copyFailed": "No s'ha pogut copiar",
+    "cancel": "Cancel·lar"
   },
   "nav": {
     "aria": "Navegació principal",
@@ -39,7 +40,10 @@
     "language": {
       "label": "Idioma",
       "auto": "Automàtic (idioma del dispositiu)"
-    }
+    },
+    "storageSection": "Emmagatzematge del dispositiu",
+    "manageStorage": "Gestionar GIFs del dispositiu",
+    "manageStorageDisabled": "Configura la IP del dispositiu i espera que la connexió estigui activa."
   },
   "playback": {
     "brightness": "Brillantor",
@@ -114,6 +118,27 @@
       "p2": "Pots desactivar aquesta política fent clic a la icona de configuració del lloc (a l'esquerra de la barra d'URL) > Configuració del lloc > Contingut no segur > Permet, i després actualitzar la pàgina.",
       "whyTitle": "Per què es bloqueja? És segur permetre el contingut?",
       "p3": "Com que estàs carregant aquesta aplicació des d'un context segur HTTPS (GitHub Pages) i ella intenta arribar al teu dispositiu WLED en un context HTTP insegur (no té certificat SSL), el navegador bloqueja les peticions que l'aplicació fa al dispositiu. En desactivar aquesta funció permets que l'aplicació es comuniqui amb el teu dispositiu. En aquest context és segur, però no ho hauries de fer a tot arreu si no saps què podria afectar."
-    }
+    },
+    "gifDeleteFailed": "No s'ha pogut eliminar el GIF del dispositiu."
+  },
+  "storageManager": {
+    "title": "Emmagatzematge de GIFs",
+    "evictionHelp": "Quan falta espai, l'app elimina GIFs sense ús automàticament (priorizant els que no són a favorits ni llistes). Els GIFs bloquejats mai s'eliminen sols: només tu pots desbloquejar-los i esborrar-los.",
+    "lockLegendOpen": "Desbloquejat: es pot esborrar sol per alliberar espai",
+    "lockLegendClosed": "Bloquejat: mai s'esborra automàticament",
+    "loading": "Carregant fitxers del dispositiu…",
+    "loadError": "No s'han pogut carregar els fitxers del dispositiu.",
+    "empty": "No hi ha fitxers GIF al dispositiu.",
+    "usageLabel": "Emmagatzematge",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Ocupat {{used}} KB / {{total}} KB totals",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protegir de l'esborrat automàtic",
+    "unlock": "Permetre l'esborrat automàtic",
+    "delete": "Eliminar del dispositiu",
+    "wipe": "Buidar GIFs desbloquejats",
+    "wipeHint": "Normalment no cal: els GIFs es netegen sols en reproduir-ne un de nou.",
+    "wipeWarning": "S'eliminaran tots els .gif desbloquejats del dispositiu (d'aquesta app o d'altres). Pot trigar. Es conserven els bloquejats i el que s'està reproduint.",
+    "wipeConfirm": "Eliminar-los tots"
   }
 }

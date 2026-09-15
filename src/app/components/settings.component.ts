@@ -1,3 +1,4 @@
+import { AsyncPipe } from '@angular/common';
 import { Component, OnDestroy } from '@angular/core';
 import { WledService } from '../services/wled.service';
 import {
@@ -6,18 +7,22 @@ import {
   WledMatrixDevice
 } from '../services/wled-discovery.service';
 import { FormsModule } from '@angular/forms';
-import { Subject, Subscription } from 'rxjs';
+import { Observable, Subject, Subscription } from 'rxjs';
 import { TranslocoService } from '@jsverse/transloco';
 import { TPipe } from '../i18n/t.pipe';
 import { LanguagePreferenceService } from '../i18n/language-preference.service';
 import { LanguagePreference, langSelectLabel } from '../i18n/available-langs';
+import { ModalService } from '../services/modal.service';
+import { DevicePlaybackState } from '../models/wled.model';
+import { GifStorageModalComponent } from './gif-storage-modal.component';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 type SettingsMode = 'manual' | 'dropdown';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [FormsModule, TPipe],
+  imports: [FormsModule, TPipe, AsyncPipe, TooltipDirective],
   template: `
     <p class="mb-4 text-xl"><i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}</p>
     <div class="max-w-full">
@@ -112,6 +117,20 @@ type SettingsMode = 'manual' | 'dropdown';
           }
         </select>
       </div>
+
+      <div class="mt-6">
+        <p class="mb-2"><i class="fas fa-hard-drive me-2"></i> {{ 'settings.storageSection' | t }}</p>
+        @if (deviceState$ | async; as state) {
+          <button
+            type="button"
+            (click)="openStorageManager()"
+            [disabled]="!storageManagerEnabled(state)"
+            [appTooltip]="storageManagerEnabled(state) ? '' : ('settings.manageStorageDisabled' | t)"
+            class="w-full bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+            <i class="fas fa-folder-open me-1"></i>{{ 'settings.manageStorage' | t }}
+          </button>
+        }
+      </div>
     </div>
   `
 })
@@ -126,6 +145,7 @@ export class SettingsComponent implements OnDestroy {
   languagePreference: LanguagePreference = 'auto';
   readonly availableLangs;
   readonly langLabel = langSelectLabel;
+  readonly deviceState$: Observable<DevicePlaybackState>;
 
   readonly manualOptionValue = MANUAL_OPTION_VALUE;
 
@@ -136,11 +156,13 @@ export class SettingsComponent implements OnDestroy {
     protected wledService: WledService,
     private discovery: WledDiscoveryService,
     private languagePrefs: LanguagePreferenceService,
-    private t: TranslocoService
+    private t: TranslocoService,
+    private modal: ModalService
   ) {
     this.wledIp = wledService.getWledIp() || '';
     this.availableLangs = languagePrefs.availableLangs;
     this.languagePreference = languagePrefs.getPreference();
+    this.deviceState$ = wledService.deviceState$;
   }
 
   ngOnDestroy(): void {
@@ -149,6 +171,14 @@ export class SettingsComponent implements OnDestroy {
 
   onLanguageChange(preference: LanguagePreference): void {
     this.languagePrefs.setPreference(preference);
+  }
+
+  storageManagerEnabled(state: DevicePlaybackState): boolean {
+    return !!this.wledService.getWledIp() && state.reachable;
+  }
+
+  async openStorageManager(): Promise<void> {
+    await this.modal.open(GifStorageModalComponent);
   }
 
   scan(): void {
