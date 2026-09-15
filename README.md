@@ -50,9 +50,15 @@ Don't forget to give the project a star! 🌟💖
 
 - [x] Delete old GIF from WLED to save space
 - [x] Add favorites management
-- [ ] Playback controls (pause/play/stop, turn on/off, brightness...)
+- [x] Playback controls (pause/play/stop, turn on/off, brightness...)
 - [x] Ability to create playlists
 - [ ] Ability to filter by predefined tags
+- [ ] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
+- [ ] Random playlist generated from all available GIFs
+- [ ] Random playlist generated from favorites
+- [ ] Storage space and connection status indicator
+- [ ] Import/export of app data (favorites, playlists, settings)
+- [ ] Installable PWA
 
 ## 💡 Inspiration
 
