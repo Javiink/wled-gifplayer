@@ -66,6 +66,10 @@ This project is heavily inpired in <a href="https://github.com/Manut38/WLED-GifP
 
 Of course, thanks to Aircookie and the WLED contributors for creating such an awesome tool. ❣️
 
+## 🤖 AI usage disclaimer
+
+From version **1.1.0** onward, this project uses AI agents for assisted development. All code is reviewed by a human before it is committed.
+
 ## ⚖️ License
 
 This project is [GNU licensed](LICENSE).
