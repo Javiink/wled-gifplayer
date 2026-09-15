@@ -12,6 +12,20 @@ import { DeviceFile, FilesystemInfo } from '../models/wled.model';
 /** Extra free space to leave after making room for an upload. */
 export const FS_HEADROOM_BYTES = 12 * 1024;
 
+/**
+ * LittleFS allocation unit on typical WLED builds (ESP32 default; ESP8266 LittleFS
+ * minimum). File listings report logical size; `usedBytes()` counts whole blocks.
+ */
+export const FS_BLOCK_SIZE_BYTES = 4096;
+
+/** Bytes the device actually frees when a file of `size` is deleted. */
+export function fsAllocatedBytes(size: number, blockSize = FS_BLOCK_SIZE_BYTES): number {
+  if (!Number.isFinite(size) || size <= 0) {
+    return 0;
+  }
+  return Math.ceil(size / blockSize) * blockSize;
+}
+
 const NO_FILESYSTEM_INFO: FilesystemInfo = { usedKb: 0, totalKb: 0, freeBytes: 0 };
 
 export interface SpaceCheck {

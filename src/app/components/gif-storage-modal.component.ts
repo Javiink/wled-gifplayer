@@ -9,7 +9,7 @@ import { BusyService } from '../services/busy.service';
 import { GifProtectionService } from '../services/gif-protection.service';
 import { GifService } from '../services/gif.service';
 import { WledNotificationsService } from '../services/wled-notifications.service';
-import { WledStorageService } from '../services/wled-storage.service';
+import { fsAllocatedBytes, WledStorageService } from '../services/wled-storage.service';
 import { WledService } from '../services/wled.service';
 import { GifItemComponent } from './gif-item.component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
@@ -360,7 +360,7 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
 
   private removeFromLocal(file: DeviceFile): void {
     this.gifs = this.gifs.filter(g => g.name !== file.name);
-    this.usedBytes = Math.max(0, this.usedBytes - (file.size || 0));
+    this.usedBytes = Math.max(0, this.usedBytes - fsAllocatedBytes(file.size));
     this.refreshUsageLabels();
   }
 
