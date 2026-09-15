@@ -56,7 +56,7 @@ Don't forget to give the project a star! 🌟💖
 - [x] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
 - [ ] Random playlist generated from all available GIFs
 - [ ] Random playlist generated from favorites
-- [ ] Storage space and connection status indicator
+- [x] Storage space and connection status indicator
 - [ ] Import/export of app data (favorites, playlists, settings)
 - [ ] Installable PWA
 
