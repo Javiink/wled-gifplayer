@@ -56,6 +56,15 @@
     "play": "চালান",
     "pause": "বিরতি"
   },
+  "deviceStatus": {
+    "aria": "ডিভাইসের অবস্থা",
+    "connected": "সংযুক্ত",
+    "disconnected": "সংযোগ বিচ্ছিন্ন",
+    "noDevice": "কোনো ডিভাইস নেই",
+    "openSettings": "IP সেট করতে বা খুঁজতে সেটিংস খুলুন",
+    "version": "WLED {{version}}",
+    "storageAria": "ডিভাইস স্টোরেজ {{percent}} শতাংশ. স্টোরেজ ম্যানেজার খুলুন."
+  },
   "playlist": {
     "name": "নাম",
     "namePlaceholder": "আমার প্লেলিস্ট",

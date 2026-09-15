@@ -56,6 +56,15 @@
     "play": "Afspelen",
     "pause": "Pauzeren"
   },
+  "deviceStatus": {
+    "aria": "Apparaatstatus",
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "noDevice": "Geen apparaat",
+    "openSettings": "Open instellingen om het IP in te stellen of te zoeken",
+    "version": "WLED {{version}}",
+    "storageAria": "Apparaatopslag {{percent}} procent. Opslagbeheer openen."
+  },
   "playlist": {
     "name": "Naam",
     "namePlaceholder": "Mijn afspeellijst",

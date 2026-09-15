@@ -56,6 +56,15 @@
     "play": "播放",
     "pause": "暂停"
   },
+  "deviceStatus": {
+    "aria": "设备状态",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "noDevice": "无设备",
+    "openSettings": "打开设置以填写 IP 或扫描设备",
+    "version": "WLED {{version}}",
+    "storageAria": "设备存储 {{percent}} 百分比。打开存储管理器。"
+  },
   "playlist": {
     "name": "名称",
     "namePlaceholder": "我的播放列表",

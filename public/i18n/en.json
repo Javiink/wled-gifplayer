@@ -56,6 +56,15 @@
     "play": "Play",
     "pause": "Pause"
   },
+  "deviceStatus": {
+    "aria": "Device status",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "noDevice": "No device",
+    "openSettings": "Open settings to set the device IP or scan",
+    "version": "WLED {{version}}",
+    "storageAria": "Device storage {{percent}} percent. Open storage manager."
+  },
   "playlist": {
     "name": "Name",
     "namePlaceholder": "My playlist",

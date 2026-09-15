@@ -56,6 +56,15 @@
     "play": "تشغيل",
     "pause": "إيقاف مؤقت"
   },
+  "deviceStatus": {
+    "aria": "حالة الجهاز",
+    "connected": "متصل",
+    "disconnected": "غير متصل",
+    "noDevice": "لا يوجد جهاز",
+    "openSettings": "افتح الإعدادات لتعيين عنوان IP أو البحث",
+    "version": "WLED {{version}}",
+    "storageAria": "تخزين الجهاز {{percent}} بالمئة. فتح مدير التخزين."
+  },
   "playlist": {
     "name": "الاسم",
     "namePlaceholder": "قائمة التشغيل الخاصة بي",

@@ -56,6 +56,15 @@
     "play": "Wiedergeben",
     "pause": "Pause"
   },
+  "deviceStatus": {
+    "aria": "Gerätestatus",
+    "connected": "Verbunden",
+    "disconnected": "Getrennt",
+    "noDevice": "Kein Gerät",
+    "openSettings": "Einstellungen öffnen, um die IP festzulegen oder zu suchen",
+    "version": "WLED {{version}}",
+    "storageAria": "Gerätespeicher {{percent}} Prozent. Speichermanager öffnen."
+  },
   "playlist": {
     "name": "Name",
     "namePlaceholder": "Meine Wiedergabeliste",

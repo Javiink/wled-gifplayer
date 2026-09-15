@@ -56,6 +56,15 @@
     "play": "Erreproduzitu",
     "pause": "Pausatu"
   },
+  "deviceStatus": {
+    "aria": "Gailuaren egoera",
+    "connected": "Konektatuta",
+    "disconnected": "Deskonektatuta",
+    "noDevice": "Gailurik ez",
+    "openSettings": "Ireki ezarpenak IP-a jartzeko edo gailua bilatzeko",
+    "version": "WLED {{version}}",
+    "storageAria": "Gailuaren biltegia {{percent}} ehuneko. Ireki biltegi-kudeatzailea."
+  },
   "playlist": {
     "name": "Izena",
     "namePlaceholder": "Nire erreprodukzio-zerrenda",

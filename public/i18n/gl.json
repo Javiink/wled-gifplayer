@@ -56,6 +56,15 @@
     "play": "Reproducir",
     "pause": "Pausar"
   },
+  "deviceStatus": {
+    "aria": "Estado do dispositivo",
+    "connected": "Conectado",
+    "disconnected": "Desconectado",
+    "noDevice": "Sen dispositivo",
+    "openSettings": "Abrir os axustes para indicar o IP ou buscar o dispositivo",
+    "version": "WLED {{version}}",
+    "storageAria": "Almacenamento do dispositivo ao {{percent}} por cento. Abrir o xestor de almacenamento."
+  },
   "playlist": {
     "name": "Nome",
     "namePlaceholder": "A miña lista de reprodución",

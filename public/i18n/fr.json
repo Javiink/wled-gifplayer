@@ -56,6 +56,15 @@
     "play": "Lecture",
     "pause": "Pause"
   },
+  "deviceStatus": {
+    "aria": "État de l'appareil",
+    "connected": "Connecté",
+    "disconnected": "Déconnecté",
+    "noDevice": "Aucun appareil",
+    "openSettings": "Ouvrir les paramètres pour saisir l'IP ou rechercher l'appareil",
+    "version": "WLED {{version}}",
+    "storageAria": "Stockage de l'appareil à {{percent}} pour cent. Ouvrir le gestionnaire de stockage."
+  },
   "playlist": {
     "name": "Nom",
     "namePlaceholder": "Ma liste de lecture",

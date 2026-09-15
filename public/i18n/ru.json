@@ -56,6 +56,15 @@
     "play": "Воспроизвести",
     "pause": "Пауза"
   },
+  "deviceStatus": {
+    "aria": "Состояние устройства",
+    "connected": "Подключено",
+    "disconnected": "Нет связи",
+    "noDevice": "Нет устройства",
+    "openSettings": "Открыть настройки, чтобы указать IP или найти устройство",
+    "version": "WLED {{version}}",
+    "storageAria": "Память устройства {{percent}} процентов. Открыть диспетчер памяти."
+  },
   "playlist": {
     "name": "Название",
     "namePlaceholder": "Мой плейлист",

@@ -56,6 +56,15 @@
     "play": "चलाएँ",
     "pause": "रोकें"
   },
+  "deviceStatus": {
+    "aria": "डिवाइस स्थिति",
+    "connected": "कनेक्टेड",
+    "disconnected": "डिस्कनेक्टेड",
+    "noDevice": "कोई डिवाइस नहीं",
+    "openSettings": "IP सेट करने या स्कैन करने के लिए सेटिंग खोलें",
+    "version": "WLED {{version}}",
+    "storageAria": "डिवाइस स्टोरेज {{percent}} प्रतिशत. स्टोरेज प्रबंधक खोलें."
+  },
   "playlist": {
     "name": "नाम",
     "namePlaceholder": "मेरी प्लेलिस्ट",

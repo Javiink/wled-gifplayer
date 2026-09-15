@@ -56,6 +56,15 @@
     "play": "再生",
     "pause": "一時停止"
   },
+  "deviceStatus": {
+    "aria": "デバイスの状態",
+    "connected": "接続済み",
+    "disconnected": "未接続",
+    "noDevice": "デバイスなし",
+    "openSettings": "設定を開いてIPを入力するかスキャンする",
+    "version": "WLED {{version}}",
+    "storageAria": "デバイスストレージ {{percent}}パーセント。ストレージマネージャーを開く。"
+  },
   "playlist": {
     "name": "名前",
     "namePlaceholder": "マイプレイリスト",

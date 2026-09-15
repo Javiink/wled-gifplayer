@@ -56,6 +56,15 @@
     "play": "Reprodueix",
     "pause": "Posa en pausa"
   },
+  "deviceStatus": {
+    "aria": "Estat del dispositiu",
+    "connected": "Connectat",
+    "disconnected": "Desconnectat",
+    "noDevice": "Sense dispositiu",
+    "openSettings": "Obre la configuració per indicar l'IP o cercar el dispositiu",
+    "version": "WLED {{version}}",
+    "storageAria": "Emmagatzematge del dispositiu al {{percent}} per cent. Obre el gestor d'emmagatzematge."
+  },
   "playlist": {
     "name": "Nom",
     "namePlaceholder": "La meva llista de reproducció",

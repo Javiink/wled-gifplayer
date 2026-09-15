@@ -2,22 +2,28 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AsyncPipe, NgClass } from '@angular/common';
 import { TPipe } from '../i18n/t.pipe';
-import { Subject, Subscription } from 'rxjs';
+import { Observable, Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { ModalService } from '../services/modal.service';
+import { fsUsageParts } from '../services/wled-storage.service';
 import { WledService } from '../services/wled.service';
-import { DevicePlaybackState } from '../models/wled.model';
+import { DevicePlaybackState, DeviceStatusView, FilesystemInfo } from '../models/wled.model';
+import { GifStorageModalComponent } from './gif-storage-modal.component';
+import { SettingsComponent } from './settings.component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
   selector: 'app-playback-controls',
   standalone: true,
   imports: [FormsModule, AsyncPipe, NgClass, TooltipDirective, TPipe],
+  host: { class: 'block h-full w-full min-h-0' },
   template: `
     @if (deviceState$ | async; as state) {
-      <div
-        class="flex flex-col justify-center gap-3 w-full"
-        [class.opacity-50]="!controlsEnabled(state)"
-        [class.pointer-events-none]="!controlsEnabled(state)">
+      <div class="flex flex-col w-full h-full min-h-0">
+        <div
+          class="flex flex-col justify-center gap-3 flex-1 min-h-0"
+          [class.opacity-50]="!controlsEnabled(state)"
+          [class.pointer-events-none]="!controlsEnabled(state)">
 
         <div class="flex items-center gap-3 px-0.5">
           <i class="w-5 fas fa-circle-half-stroke shrink-0 text-cyan-300/90" aria-hidden="true"></i>
@@ -113,12 +119,67 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
               aria-hidden="true"></i>
           </button>
         </div>
+        </div>
+
+        @if (deviceStatus$ | async; as status) {
+          <div
+            class="mt-auto pt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-cyan-300/80"
+            role="status">
+            <span
+              class="size-2 rounded-full shrink-0"
+              [class.bg-emerald-400]="status.reachable"
+              [class.bg-red-400]="!status.reachable"
+              aria-hidden="true"></span>
+            @if (status.reachable) {
+              <span>{{ 'deviceStatus.connected' | t }}</span>
+              @if (status.name) {
+                <span class="opacity-50" aria-hidden="true">·</span>
+                <span class="truncate max-w-40">{{ status.name }}</span>
+              }
+              @if (status.version) {
+                <span class="opacity-50" aria-hidden="true">·</span>
+                <span>{{ 'deviceStatus.version' | t: { version: status.version } }}</span>
+              }
+              @if (status.fs; as fs) {
+                @let usage = fsUsage(fs);
+                <span class="opacity-50" aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  [appTooltip]="'storageManager.usageTooltip' | t: { used: usage.usedKb, total: usage.totalKb }"
+                  tooltipPlacement="top"
+                  [attr.aria-label]="'deviceStatus.storageAria' | t: { percent: usage.percent }"
+                  class="inline-flex items-center gap-1 tabular-nums text-cyan-200 hover:text-cyan-50 cursor-pointer
+                         underline-offset-2 hover:underline rounded-sm
+                         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  (click)="openStorage()">
+                  <i class="fas fa-hard-drive" aria-hidden="true"></i>
+                  {{ 'storageManager.usagePercent' | t: { percent: usage.percent } }}
+                </button>
+              }
+            } @else if (status.hasIp) {
+              <span>{{ 'deviceStatus.disconnected' | t }}</span>
+            } @else {
+              <button
+                type="button"
+                [appTooltip]="'deviceStatus.openSettings' | t"
+                tooltipPlacement="top"
+                [attr.aria-label]="'deviceStatus.openSettings' | t"
+                class="text-cyan-200 hover:text-cyan-50 cursor-pointer
+                       underline-offset-2 hover:underline rounded-sm
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                (click)="openSettings()">
+                {{ 'deviceStatus.noDevice' | t }}
+              </button>
+            }
+          </div>
+        }
       </div>
     }
   `
 })
 export class PlaybackControlsComponent implements OnInit, OnDestroy {
   readonly deviceState$;
+  readonly deviceStatus$: Observable<DeviceStatusView>;
   readonly defaultSpeed = 128;
   localBri = 128;
   localSx = 128;
@@ -128,8 +189,12 @@ export class PlaybackControlsComponent implements OnInit, OnDestroy {
   private subs = new Subscription();
   private syncingFromDevice = false;
 
-  constructor(private wled: WledService) {
+  constructor(
+    private wled: WledService,
+    private modal: ModalService
+  ) {
     this.deviceState$ = this.wled.deviceState$;
+    this.deviceStatus$ = this.wled.deviceStatus$;
   }
 
   ngOnInit(): void {
@@ -194,5 +259,17 @@ export class PlaybackControlsComponent implements OnInit, OnDestroy {
   resetSpeed(): void {
     this.localSx = this.defaultSpeed;
     this.wled.setSpeed(this.defaultSpeed).subscribe();
+  }
+
+  fsUsage(fs: FilesystemInfo) {
+    return fsUsageParts(fs);
+  }
+
+  async openStorage(): Promise<void> {
+    await this.modal.open(GifStorageModalComponent);
+  }
+
+  async openSettings(): Promise<void> {
+    await this.modal.open(SettingsComponent);
   }
 }

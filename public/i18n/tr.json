@@ -56,6 +56,15 @@
     "play": "Oynat",
     "pause": "Duraklat"
   },
+  "deviceStatus": {
+    "aria": "Cihaz durumu",
+    "connected": "Bağlı",
+    "disconnected": "Bağlı değil",
+    "noDevice": "Cihaz yok",
+    "openSettings": "IP girmek veya taramak için ayarları aç",
+    "version": "WLED {{version}}",
+    "storageAria": "Cihaz depolaması yüzde {{percent}}. Depolama yöneticisini aç."
+  },
   "playlist": {
     "name": "Ad",
     "namePlaceholder": "Çalma listem",
