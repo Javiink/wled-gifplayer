@@ -36,6 +36,22 @@ export interface FilesystemInfo {
   freeBytes: number;
 }
 
+/** Identity and filesystem snapshot from `GET /json/info`. */
+export interface DeviceInfo {
+  name: string;
+  version: string;
+  fs: FilesystemInfo;
+}
+
+/** Connection + identity + storage as shown in the hero legend. */
+export interface DeviceStatusView {
+  hasIp: boolean;
+  reachable: boolean;
+  name: string | null;
+  version: string | null;
+  fs: FilesystemInfo | null;
+}
+
 /** Segment as returned by / sent to `/json/state`. Only the fields this app uses are typed. */
 export interface WledSegment {
   id?: number;
