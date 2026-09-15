@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "GIF-Speicher",
-    "evictionHelp": "Wenn der Speicher voll ist, löscht die App ungenutzte GIFs automatisch (bevorzugt solche ohne Favoriten/Playlists). Gesperrte GIFs werden nie automatisch gelöscht — nur du kannst sie entsperren und entfernen. Das macht die Wiedergabe dieser GIFs schneller, weil sie nie vom Gerät entfernt werden.",
+    "evictionHelp": "Wenn der Speicher voll ist, löscht die App ungenutzte GIFs aus dieser App automatisch (bevorzugt solche ohne Favoriten/Playlists). GIFs aus anderen Quellen werden nie automatisch entfernt. Gesperrte GIFs werden nie automatisch gelöscht — nur du kannst sie entsperren und entfernen. Das macht die Wiedergabe dieser GIFs schneller, weil sie nie vom Gerät entfernt werden.",
     "lockLegendOpen": "Entsperrt: kann automatisch gelöscht werden",
     "lockLegendClosed": "Gesperrt: nie automatisch gelöscht",
     "loading": "Gerätedateien werden geladen…",
@@ -138,7 +138,7 @@
     "delete": "Vom Gerät löschen",
     "wipe": "Entsperrte GIFs bereinigen",
     "wipeHint": "Meist unnötig: GIFs werden automatisch bereinigt, wenn kein Speicherplatz für ein neues vorhanden ist.",
-    "wipeWarning": "Alle entsperrten .gif-Dateien auf dem Gerät werden gelöscht (von dieser App oder anderswo). Das kann dauern. Gesperrte und das aktuell laufende GIF bleiben.",
+    "wipeWarning": "Alle entsperrten GIFs, die diese App auf das Gerät gelegt hat, werden gelöscht. GIFs aus anderen Quellen bleiben. Das kann dauern. Gesperrte und das aktuell laufende GIF bleiben.",
     "wipeConfirm": "Alle löschen"
   }
 }

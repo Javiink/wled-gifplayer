@@ -4,6 +4,7 @@ import { catchError, finalize, map, shareReplay, switchMap, tap } from 'rxjs/ope
 import { DeviceFileInventory } from './device-file-inventory';
 import { FavoritesService } from './favorites.service';
 import { GifProtectionService } from './gif-protection.service';
+import { GifService } from './gif.service';
 import { PlaylistService } from './playlist.service';
 import { isMixedContentError, WledApiService } from './wled-api.service';
 import { WledNotificationsService } from './wled-notifications.service';
@@ -52,7 +53,8 @@ export class WledStorageService {
     private notifications: WledNotificationsService,
     private favoritesService: FavoritesService,
     private playlistService: PlaylistService,
-    private protection: GifProtectionService
+    private protection: GifProtectionService,
+    private gifService: GifService
   ) { }
 
   has(ip: string, filename: string): boolean {
@@ -131,16 +133,26 @@ export class WledStorageService {
   /**
    * Free enough space for `bytesNeeded` by deleting GIFs, and report the resulting free space.
    *
-   * Unprotected GIFs go first; if that is not enough, favorites and playlist GIFs are evicted
-   * from the device (they stay in the local favorites/playlists). Names in `protectExtra` and
-   * user-locked GIFs are never deleted.
+   * Only catalog GIFs (files this app can play) are deleted. Unprotected ones go first; if
+   * that is not enough, favorites and playlist GIFs are evicted from the device (they stay
+   * in the local favorites/playlists). Names in `protectExtra` and user-locked GIFs are
+   * never deleted. GIFs from other sources on the device are left alone.
    */
   ensureSpaceFor(ip: string, bytesNeeded: number, protectExtra: string[]): Observable<SpaceCheck> {
-    return this.getFilesystemInfo(ip).pipe(
+    return this.ensureCatalog().pipe(
+      switchMap(() => this.getFilesystemInfo(ip)),
       switchMap(fs =>
         this.freeSpace(ip, bytesNeeded, protectExtra, this.inventory.files(ip), fs.freeBytes, true)
       )
     );
+  }
+
+  /** Load the GIF catalog once so eviction can tell app files from foreign ones. */
+  private ensureCatalog(): Observable<void> {
+    if (this.gifService.getTotalGifCount() > 0) {
+      return of(undefined);
+    }
+    return this.gifService.loadAllGifs().pipe(map(() => undefined));
   }
 
   private freeSpace(
@@ -200,6 +212,7 @@ export class WledStorageService {
   /**
    * Soft pass: skip favorites, playlists, locks, and protectExtra (largest first).
    * Hard pass: may evict favorites/playlists, but never locks or protectExtra.
+   * Non-catalog GIFs are never candidates.
    */
   private pickFilesToDelete(
     deviceFiles: DeviceFile[],
@@ -228,7 +241,11 @@ export class WledStorageService {
     bytesShort: number
   ): { names: string[]; freed: number } {
     const candidates = deviceFiles
-      .filter(file => isGifFilename(file.name) && !skip.has(file.name))
+      .filter(file =>
+        isGifFilename(file.name)
+        && this.gifService.isCatalogGif(file.name)
+        && !skip.has(file.name)
+      )
       .sort((a, b) => b.size - a.size);
 
     const names: string[] = [];

@@ -354,7 +354,10 @@ export class GifStorageModalComponent implements OnInit, OnDestroy {
 
   private wipeCandidates(): DeviceFile[] {
     return this.gifs.filter(
-      file => !this.isProtected(file.name) && file.name !== this.currentGif
+      file =>
+        !!this.catalogGif(file)
+        && !this.isProtected(file.name)
+        && file.name !== this.currentGif
     );
   }
 

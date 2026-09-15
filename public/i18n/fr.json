@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "Stockage des GIF",
-    "evictionHelp": "Quand l'espace manque, l'appli supprime automatiquement les GIF inutilisés (en priorité ceux hors favoris et listes). Les GIF verrouillés ne sont jamais supprimés automatiquement — vous seul pouvez les déverrouiller et les retirer. Cela accélère la lecture de ces GIF, car ils ne sont jamais retirés de l'appareil.",
+    "evictionHelp": "Quand l'espace manque, l'appli supprime automatiquement les GIF inutilisés provenant de cette appli (en priorité ceux hors favoris et listes). Les GIF d'autres sources ne sont jamais retirés automatiquement. Les GIF verrouillés ne sont jamais supprimés automatiquement — vous seul pouvez les déverrouiller et les retirer. Cela accélère la lecture de ces GIF, car ils ne sont jamais retirés de l'appareil.",
     "lockLegendOpen": "Déverrouillé : peut être auto-supprimé pour libérer de l'espace",
     "lockLegendClosed": "Verrouillé : jamais auto-supprimé",
     "loading": "Chargement des fichiers de l'appareil…",
@@ -138,7 +138,7 @@
     "delete": "Supprimer de l'appareil",
     "wipe": "Nettoyer les GIF déverrouillés",
     "wipeHint": "Ce n'est en général pas nécessaire : les GIF sont nettoyés automatiquement quand il n'y a plus d'espace pour en lancer un nouveau.",
-    "wipeWarning": "Tous les .gif déverrouillés de l'appareil seront supprimés (de cette appli ou d'ailleurs). Cela peut prendre du temps. Les verrouillés et celui en lecture sont conservés.",
+    "wipeWarning": "Tous les GIF déverrouillés que cette appli a placés sur l'appareil seront supprimés. Ceux d'autres sources sont conservés. Cela peut prendre du temps. Les verrouillés et celui en lecture sont conservés.",
     "wipeConfirm": "Tout supprimer"
   }
 }

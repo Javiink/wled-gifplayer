@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "Armazenamento de GIFs",
-    "evictionHelp": "Quando o espaço acaba, a app elimina automaticamente GIFs sem uso (preferindo os que não estão em favoritos ou listas). GIFs bloqueados nunca são eliminados automaticamente — só você pode desbloqueá-los e removê-los. Isto ajuda a reprodução destes GIFs a ser mais rápida porque nunca são removidos do dispositivo.",
+    "evictionHelp": "Quando o espaço acaba, a app elimina automaticamente GIFs sem uso que vieram desta app (preferindo os que não estão em favoritos ou listas). GIFs de outras fontes nunca são removidos automaticamente. GIFs bloqueados nunca são eliminados automaticamente — só você pode desbloqueá-los e removê-los. Isto ajuda a reprodução destes GIFs a ser mais rápida porque nunca são removidos do dispositivo.",
     "lockLegendOpen": "Desbloqueado: pode ser eliminado automaticamente",
     "lockLegendClosed": "Bloqueado: nunca eliminado automaticamente",
     "loading": "A carregar ficheiros do dispositivo…",
@@ -138,7 +138,7 @@
     "delete": "Eliminar do dispositivo",
     "wipe": "Limpar GIFs desbloqueados",
     "wipeHint": "Normalmente não é necessário: os GIFs são limpos automaticamente quando não há espaço para reproduzir um novo.",
-    "wipeWarning": "Serão eliminados todos os .gif desbloqueados no dispositivo (desta app ou de outras). Pode demorar. Mantêm-se os bloqueados e o que está a tocar.",
+    "wipeWarning": "Serão eliminados todos os GIFs desbloqueados que esta app colocou no dispositivo. Os de outras fontes são mantidos. Pode demorar. Mantêm-se os bloqueados e o que está a tocar.",
     "wipeConfirm": "Eliminar todos"
   }
 }

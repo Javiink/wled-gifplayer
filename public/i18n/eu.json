@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "GIF biltegiratzea",
-    "evictionHelp": "Lekua falta denean, aplikazioak erabili gabeko GIF-ak automatikoki ezabatzen ditu (gogokoetan edo zerrendetan ez daudenak lehenetsiz). Blokeatutako GIF-ak inoiz ez dira bakarrik ezabatzen: zuk bakarrik desblokeatu eta kendu ditzakezu. Honek GIF horien erreprodukzioa azkarragoa izan dadin laguntzen du, gailutik inoiz ezabatzen ez direlako.",
+    "evictionHelp": "Lekua falta denean, aplikazioak aplikazio honetako erabili gabeko GIF-ak automatikoki ezabatzen ditu (gogokoetan edo zerrendetan ez daudenak lehenetsiz). Beste iturrietako GIF-ak ez dira bakarrik ezabatzen. Blokeatutako GIF-ak inoiz ez dira bakarrik ezabatzen: zuk bakarrik desblokeatu eta kendu ditzakezu. Honek GIF horien erreprodukzioa azkarragoa izan dadin laguntzen du, gailutik inoiz ezabatzen ez direlako.",
     "lockLegendOpen": "Desblokeatuta: lekua askatzeko automatikoki ezaba daiteke",
     "lockLegendClosed": "Blokeatuta: inoiz ez da automatikoki ezabatzen",
     "loading": "Gailuko fitxategiak kargatzen…",
@@ -138,7 +138,7 @@
     "delete": "Ezabatu gailutik",
     "wipe": "Garbitu desblokeatutako GIF-ak",
     "wipeHint": "Normalean ez da beharrezkoa: GIF-ak automatikoki garbitzen dira berri bat erreproduzitzeko lekurik ez dagoenean.",
-    "wipeWarning": "Gailuko .gif desblokeatu guztiak ezabatuko dira (aplikazio honetakoak edo beste batzuetakoak). Denbora har dezake. Blokeatuak eta unean erreproduzitzen dena gordeko dira.",
+    "wipeWarning": "Aplikazio honek gailuan jarritako GIF desblokeatu guztiak ezabatuko dira. Beste iturrietakoak gordeko dira. Denbora har dezake. Blokeatuak eta unean erreproduzitzen dena gordeko dira.",
     "wipeConfirm": "Denak ezabatu"
   }
 }

@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "Emmagatzematge de GIFs",
-    "evictionHelp": "Quan falta espai, l'app elimina GIFs sense ús automàticament (priorizant els que no són a favorits ni llistes). Els GIFs bloquejats mai s'eliminen sols: només tu pots desbloquejar-los i esborrar-los. Això ajuda que la reproducció d'aquests GIFs sigui més ràpida perquè mai s'eliminen del dispositiu.",
+    "evictionHelp": "Quan falta espai, l'app elimina automàticament GIFs sense ús que provenen d'aquesta app (priorizant els que no són a favorits ni llistes). Els GIFs d'altres fonts no s'eliminen sols. Els GIFs bloquejats mai s'eliminen sols: només tu pots desbloquejar-los i esborrar-los. Això ajuda que la reproducció d'aquests GIFs sigui més ràpida perquè mai s'eliminen del dispositiu.",
     "lockLegendOpen": "Desbloquejat: es pot esborrar sol per alliberar espai",
     "lockLegendClosed": "Bloquejat: mai s'esborra automàticament",
     "loading": "Carregant fitxers del dispositiu…",
@@ -138,7 +138,7 @@
     "delete": "Eliminar del dispositiu",
     "wipe": "Netejar GIFs desbloquejats",
     "wipeHint": "Normalment no cal: els GIFs es netegen sols quan no hi ha espai per reproduir-ne un de nou.",
-    "wipeWarning": "S'eliminaran tots els .gif desbloquejats del dispositiu (d'aquesta app o d'altres). Pot trigar. Es conserven els bloquejats i el que s'està reproduint.",
+    "wipeWarning": "S'eliminaran tots els GIFs desbloquejats que aquesta app hagi posat al dispositiu. Els d'altres fonts es conserven. Pot trigar. Es conserven els bloquejats i el que s'està reproduint.",
     "wipeConfirm": "Eliminar-los tots"
   }
 }

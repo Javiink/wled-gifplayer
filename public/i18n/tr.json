@@ -123,7 +123,7 @@
   },
   "storageManager": {
     "title": "GIF depolama",
-    "evictionHelp": "Alan bitince uygulama kullanılmayan GIF'leri otomatik siler (önce favorilerde/listelerde olmayanları). Kilitli GIF'ler asla otomatik silinmez — yalnızca siz kilidi açıp silebilirsiniz. Bu, bu GIF'lerin daha hızlı oynatılmasına yardımcı olur çünkü cihazdan asla silinmezler.",
+    "evictionHelp": "Alan bitince uygulama bu uygulamadan gelen kullanılmayan GIF'leri otomatik siler (önce favorilerde/listelerde olmayanları). Diğer kaynaklardaki GIF'ler asla otomatik silinmez. Kilitli GIF'ler asla otomatik silinmez — yalnızca siz kilidi açıp silebilirsiniz. Bu, bu GIF'lerin daha hızlı oynatılmasına yardımcı olur çünkü cihazdan asla silinmezler.",
     "lockLegendOpen": "Kilitsiz: alan açmak için otomatik silinebilir",
     "lockLegendClosed": "Kilitli: asla otomatik silinmez",
     "loading": "Cihaz dosyaları yükleniyor…",
@@ -138,7 +138,7 @@
     "delete": "Cihazdan sil",
     "wipe": "Kilitsiz GIF'leri temizle",
     "wipeHint": "Genelde gerekmez: yeni bir GIF oynatmak için yer kalmadığında dosyalar otomatik temizlenir.",
-    "wipeWarning": "Cihazdaki tüm kilitsiz .gif dosyaları silinecek (bu uygulamadan veya başka yerden). Zaman alabilir. Kilitliler ve şu an oynatılan korunur.",
+    "wipeWarning": "Bu uygulamanın cihaza koyduğu tüm kilitsiz GIF'ler silinecek. Diğer kaynaklardakiler korunur. Zaman alabilir. Kilitliler ve şu an oynatılan korunur.",
     "wipeConfirm": "Tümünü sil"
   }
 }

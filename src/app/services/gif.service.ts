@@ -51,6 +51,11 @@ export class GifService {
     return this.gifsCache.find(g => g.file === id);
   }
 
+  /** True when this filename is one the app serves from its catalog. */
+  isCatalogGif(filename: string): boolean {
+    return !!this.findGifById(filename);
+  }
+
   /** Preloads GIFs into the browser cache (no extra network once cached). */
   preloadGifs(filenames: string[]): Promise<void[]> {
     return Promise.all(
