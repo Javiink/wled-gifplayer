@@ -156,6 +156,7 @@
     "wipe": "Clean unlocked GIFs",
     "wipeHint": "This is usually unnecessary: GIFs are cleaned up automatically when there is no space to play a new one.",
     "wipeWarning": "This will delete every unlocked GIF that this app put on the device. GIFs from other sources are kept. The operation may take a while. Locked GIFs and the one currently playing are kept.",
-    "wipeConfirm": "Delete all"
+    "wipeConfirm": "Delete all",
+    "deviceGifs": "GIFs on the device"
   }
 }

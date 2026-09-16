@@ -156,6 +156,7 @@
     "wipe": "Netejar GIFs desbloquejats",
     "wipeHint": "Normalment no cal: els GIFs es netegen sols quan no hi ha espai per reproduir-ne un de nou.",
     "wipeWarning": "S'eliminaran tots els GIFs desbloquejats que aquesta app hagi posat al dispositiu. Els d'altres fonts es conserven. Pot trigar. Es conserven els bloquejats i el que s'està reproduint.",
-    "wipeConfirm": "Eliminar-los tots"
+    "wipeConfirm": "Eliminar-los tots",
+    "deviceGifs": "GIFs al dispositiu"
   }
 }

@@ -156,6 +156,7 @@
     "wipe": "Entsperrte GIFs bereinigen",
     "wipeHint": "Meist unnötig: GIFs werden automatisch bereinigt, wenn kein Speicherplatz für ein neues vorhanden ist.",
     "wipeWarning": "Alle entsperrten GIFs, die diese App auf das Gerät gelegt hat, werden gelöscht. GIFs aus anderen Quellen bleiben. Das kann dauern. Gesperrte und das aktuell laufende GIF bleiben.",
-    "wipeConfirm": "Alle löschen"
+    "wipeConfirm": "Alle löschen",
+    "deviceGifs": "GIFs auf dem Gerät"
   }
 }

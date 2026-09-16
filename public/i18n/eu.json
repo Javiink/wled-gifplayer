@@ -156,6 +156,7 @@
     "wipe": "Garbitu desblokeatutako GIF-ak",
     "wipeHint": "Normalean ez da beharrezkoa: GIF-ak automatikoki garbitzen dira berri bat erreproduzitzeko lekurik ez dagoenean.",
     "wipeWarning": "Aplikazio honek gailuan jarritako GIF desblokeatu guztiak ezabatuko dira. Beste iturrietakoak gordeko dira. Denbora har dezake. Blokeatuak eta unean erreproduzitzen dena gordeko dira.",
-    "wipeConfirm": "Denak ezabatu"
+    "wipeConfirm": "Denak ezabatu",
+    "deviceGifs": "GIF-ak gailuan"
   }
 }

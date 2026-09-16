@@ -156,6 +156,7 @@
     "wipe": "Limpar GIFs desbloqueados",
     "wipeHint": "Normalmente non fai falta: os GIFs limpánse solos cando non hai espazo para reproducir un novo.",
     "wipeWarning": "Eliminaranse todos os GIFs desbloqueados que esta app puxera no dispositivo. Os doutras fontes consérvanse. Pode tardar. Consérvanse os bloqueados e o que se está a reproducir.",
-    "wipeConfirm": "Eliminar todos"
+    "wipeConfirm": "Eliminar todos",
+    "deviceGifs": "GIFs no dispositivo"
   }
 }

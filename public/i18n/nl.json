@@ -156,6 +156,7 @@
     "wipe": "Ontgrendelde GIFs opschonen",
     "wipeHint": "Meestal niet nodig: GIFs worden automatisch opgeruimd wanneer er geen ruimte is om een nieuwe af te spelen.",
     "wipeWarning": "Alle ontgrendelde GIFs die deze app op het apparaat heeft gezet, worden verwijderd. GIFs van andere bronnen blijven. Dit kan even duren. Vergrendelde en de huidige blijven behouden.",
-    "wipeConfirm": "Alles verwijderen"
+    "wipeConfirm": "Alles verwijderen",
+    "deviceGifs": "GIFs op het apparaat"
   }
 }

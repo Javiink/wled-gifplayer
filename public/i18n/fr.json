@@ -156,6 +156,7 @@
     "wipe": "Nettoyer les GIF déverrouillés",
     "wipeHint": "Ce n'est en général pas nécessaire : les GIF sont nettoyés automatiquement quand il n'y a plus d'espace pour en lancer un nouveau.",
     "wipeWarning": "Tous les GIF déverrouillés que cette appli a placés sur l'appareil seront supprimés. Ceux d'autres sources sont conservés. Cela peut prendre du temps. Les verrouillés et celui en lecture sont conservés.",
-    "wipeConfirm": "Tout supprimer"
+    "wipeConfirm": "Tout supprimer",
+    "deviceGifs": "GIF sur l’appareil"
   }
 }

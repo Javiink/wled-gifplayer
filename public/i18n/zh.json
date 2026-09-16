@@ -156,6 +156,7 @@
     "wipe": "清理未锁定的 GIF",
     "wipeHint": "通常不必操作：没有空间播放新 GIF 时会自动清理。",
     "wipeWarning": "将删除本应用放到设备上的所有未锁定 GIF。其他来源的 GIF 会保留。可能需要一些时间。已锁定和正在播放的会保留。",
-    "wipeConfirm": "全部删除"
+    "wipeConfirm": "全部删除",
+    "deviceGifs": "设备上的 GIF"
   }
 }

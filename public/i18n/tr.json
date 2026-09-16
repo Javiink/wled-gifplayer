@@ -156,6 +156,7 @@
     "wipe": "Kilitsiz GIF'leri temizle",
     "wipeHint": "Genelde gerekmez: yeni bir GIF oynatmak için yer kalmadığında dosyalar otomatik temizlenir.",
     "wipeWarning": "Bu uygulamanın cihaza koyduğu tüm kilitsiz GIF'ler silinecek. Diğer kaynaklardakiler korunur. Zaman alabilir. Kilitliler ve şu an oynatılan korunur.",
-    "wipeConfirm": "Tümünü sil"
+    "wipeConfirm": "Tümünü sil",
+    "deviceGifs": "Cihazdaki GIF’ler"
   }
 }

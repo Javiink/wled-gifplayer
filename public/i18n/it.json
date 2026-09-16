@@ -156,6 +156,7 @@
     "wipe": "Pulisci GIF sbloccati",
     "wipeHint": "Di solito non serve: i GIF vengono puliti automaticamente quando non c'è spazio per riprodurne uno nuovo.",
     "wipeWarning": "Verranno eliminati tutti i GIF sbloccati che questa app ha messo sul dispositivo. Quelli di altre fonti restano. Può richiedere tempo. Restano i bloccati e quello in riproduzione.",
-    "wipeConfirm": "Elimina tutti"
+    "wipeConfirm": "Elimina tutti",
+    "deviceGifs": "GIF sul dispositivo"
   }
 }

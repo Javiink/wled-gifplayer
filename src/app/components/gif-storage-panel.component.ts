@@ -21,22 +21,25 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
   host: { class: 'flex flex-col min-h-0 flex-1 overflow-hidden' },
   template: `
     <div class="flex flex-col min-h-0 flex-1 overflow-hidden">
-      <p class="mb-3 text-sm text-cyan-300/90">{{ 'storageManager.evictionHelp' | t }}</p>
-
-      <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-cyan-300/80">
-        <span><i class="fas fa-lock-open me-1"></i>{{ 'storageManager.lockLegendOpen' | t }}</span>
-        <span><i class="fas fa-lock me-1 text-amber-300"></i>{{ 'storageManager.lockLegendClosed' | t }}</span>
-      </div>
-
       @if (loading) {
-        <p class="text-sm text-cyan-300/80">
-          <i class="fas fa-spinner fa-spin me-1"></i>{{ 'storageManager.loading' | t }}
-        </p>
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1">
+          <p class="mb-3 text-sm text-cyan-300/90">{{ 'storageManager.evictionHelp' | t }}</p>
+          <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-cyan-300/80">
+            <span><i class="fas fa-lock-open me-1"></i>{{ 'storageManager.lockLegendOpen' | t }}</span>
+            <span><i class="fas fa-lock me-1 text-amber-300"></i>{{ 'storageManager.lockLegendClosed' | t }}</span>
+          </div>
+          <p class="text-sm text-cyan-300/80">
+            <i class="fas fa-spinner fa-spin me-1"></i>{{ 'storageManager.loading' | t }}
+          </p>
+        </div>
       } @else if (loadError) {
-        <p class="text-sm text-red-400">{{ 'storageManager.loadError' | t }}</p>
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1">
+          <p class="mb-3 text-sm text-cyan-300/90">{{ 'storageManager.evictionHelp' | t }}</p>
+          <p class="text-sm text-red-400">{{ 'storageManager.loadError' | t }}</p>
+        </div>
       } @else {
         <div
-          class="mb-4 shrink-0"
+          class="shrink-0 mb-3 pb-3 border-b border-cyan-800/60"
           [appTooltip]="usageTooltip"
           tooltipPlacement="top">
           <div class="flex items-center justify-between text-xs text-cyan-300 mb-1">
@@ -54,11 +57,21 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           </div>
         </div>
 
-        <div class="overflow-y-auto px-1 pb-2 pt-1 min-h-0 flex-1">
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 [scrollbar-gutter:stable]">
+          <p class="mb-3 text-sm text-cyan-300/90">{{ 'storageManager.evictionHelp' | t }}</p>
+          <div class="mb-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-cyan-300/80">
+            <span><i class="fas fa-lock-open me-1"></i>{{ 'storageManager.lockLegendOpen' | t }}</span>
+            <span><i class="fas fa-lock me-1 text-amber-300"></i>{{ 'storageManager.lockLegendClosed' | t }}</span>
+          </div>
+
+          <p class="mb-3 text-base font-medium">
+            <i class="fas fa-images me-2" aria-hidden="true"></i>{{ 'storageManager.deviceGifs' | t }}
+          </p>
+
           @if (gifs.length === 0) {
             <p class="text-sm text-cyan-400/70">{{ 'storageManager.empty' | t }}</p>
           } @else {
-            <div class="grid gap-4 gif-grid">
+            <div class="grid gap-4 gif-grid pb-2">
               @for (file of gifs; track file.name) {
                 <div class="flex flex-col gap-1 min-w-0">
                   @if (catalogGif(file); as gif) {
@@ -123,7 +136,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           }
         </div>
 
-        <div class="mt-4 border-t border-cyan-800 pt-4 shrink-0">
+        <div class="shrink-0 mt-auto border-t border-cyan-800 pt-3 bg-cyan-950">
           @if (!confirmWipe) {
             <button
               type="button"

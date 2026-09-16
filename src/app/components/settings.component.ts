@@ -22,11 +22,11 @@ export type SettingsSection = 'general' | 'storage';
   selector: 'app-settings',
   standalone: true,
   imports: [FormsModule, TPipe, AsyncPipe, GifStoragePanelComponent],
-  host: { class: 'block w-full min-h-0 max-h-full' },
+  host: { class: 'flex flex-col w-full min-h-0 max-sm:h-full' },
   template: `
     <div
       class="flex flex-col w-full max-w-[min(42rem,calc(100vw-3.5rem))] min-h-0
-             max-sm:h-full
+             max-sm:flex-1 max-sm:h-full
              sm:h-[min(36rem,calc(100dvh-5.5rem))] sm:max-h-[calc(100dvh-5.5rem)]">
       <p class="mb-3 sm:mb-4 text-xl shrink-0 pe-6">
         <i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}
@@ -151,7 +151,7 @@ export type SettingsSection = 'general' | 'storage';
                 </div>
               </div>
 
-              <div class="shrink-0 pt-3 flex justify-end border-t border-cyan-800/60 bg-cyan-950">
+              <div class="shrink-0 mt-auto pt-3 flex justify-end border-t border-cyan-800/60 bg-cyan-950">
                 <button
                   type="button"
                   (click)="save()"
