@@ -76,6 +76,6 @@ export class HomePageComponent implements OnInit, OnDestroy {
   }
 
   async openConfigDialog() {
-    await this.modal.open(SettingsComponent);
+    await this.modal.open(SettingsComponent, undefined, { fullHeightMobile: true });
   }
 }

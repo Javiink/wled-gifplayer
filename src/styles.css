@@ -58,3 +58,19 @@ img.gif {
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   overflow: visible;
 }
+
+/* Settings (and similar) can opt into a full-height shell on small screens. */
+.cdk-overlay-pane.modal-panel--full-mobile {
+  max-width: 100vw;
+  max-height: 100dvh;
+}
+
+@media (max-width: 639px) {
+  .cdk-overlay-pane.modal-panel--full-mobile {
+    width: 100%;
+    height: 100%;
+    max-width: 100vw;
+    max-height: 100dvh;
+  }
+}
+
