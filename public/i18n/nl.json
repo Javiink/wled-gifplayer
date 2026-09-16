@@ -43,7 +43,15 @@
     },
     "storageSection": "Apparaatopslag",
     "manageStorage": "Apparaat-GIFs beheren",
-    "manageStorageDisabled": "Stel het IP van het apparaat in en wacht tot de verbinding actief is."
+    "manageStorageDisabled": "Stel het IP van het apparaat in en wacht tot de verbinding actief is.",
+    "nav": {
+      "general": "Algemeen",
+      "storage": "Opslagbeheer"
+    },
+    "help": {
+      "generalIp": "Voer het IP in van de WLED v16.0.0+ 2D-matrix die je wilt bedienen.",
+      "generalScan": "Gebruik «Scannen» om compatibele apparaten op het lokale netwerk te vinden. Vul eerst een bekend WLED-IP in (hoeft geen matrix te zijn) om het zoeken te versnellen."
+    }
   },
   "playback": {
     "brightness": "Helderheid",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "GIF-opslag",
-    "evictionHelp": "Als er te weinig ruimte is, verwijdert de app automatisch ongebruikte GIFs van deze app (bij voorkeur die niet in favorieten of afspeellijsten staan). GIFs van andere bronnen worden nooit automatisch verwijderd. Vergrendelde GIFs worden nooit automatisch verwijderd — alleen jij kunt ze ontgrendelen en wissen. Dit maakt het afspelen van die GIFs sneller omdat ze nooit van het apparaat worden verwijderd.",
+    "evictionHelp": "Bij weinig ruimte kan de app ongebruikte GIFs van deze app automatisch verwijderen (bij voorkeur buiten favorieten/afspeellijsten). Externe en vergrendelde GIFs worden nooit automatisch verwijderd. Vergrendelen houdt ze op het apparaat voor snellere weergave.",
     "lockLegendOpen": "Ontgrendeld: mag automatisch worden verwijderd",
     "lockLegendClosed": "Vergrendeld: nooit automatisch verwijderd",
     "loading": "Apparaatbestanden laden…",

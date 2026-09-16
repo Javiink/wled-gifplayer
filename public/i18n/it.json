@@ -43,7 +43,15 @@
     },
     "storageSection": "Archiviazione del dispositivo",
     "manageStorage": "Gestisci i GIF del dispositivo",
-    "manageStorageDisabled": "Imposta l'IP del dispositivo e attendi che la connessione sia attiva."
+    "manageStorageDisabled": "Imposta l'IP del dispositivo e attendi che la connessione sia attiva.",
+    "nav": {
+      "general": "Generale",
+      "storage": "Gestione archiviazione"
+    },
+    "help": {
+      "generalIp": "Inserisci l’IP della matrice 2D WLED v16.0.0+ da controllare.",
+      "generalScan": "Usa «Cerca» per trovare dispositivi compatibili sulla rete locale. Inserire prima l’IP di un WLED noto (non deve essere una matrice) velocizza la ricerca."
+    }
   },
   "playback": {
     "brightness": "Luminosità",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "Archiviazione GIF",
-    "evictionHelp": "Quando lo spazio finisce, l'app elimina automaticamente i GIF inutilizzati provenienti da questa app (preferendo quelli non in preferiti o playlist). I GIF di altre fonti non vengono mai rimossi automaticamente. I GIF bloccati non vengono mai eliminati automaticamente — solo tu puoi sbloccarli e rimuoverli. Questo rende più veloce la riproduzione di questi GIF perché non vengono mai rimossi dal dispositivo.",
+    "evictionHelp": "Se lo spazio è scarso, l’app può eliminare automaticamente GIF inutilizzati di questa app (preferendo quelli fuori da preferiti/playlist). GIF esterni e bloccati non vengono mai eliminati automaticamente. Il blocco li tiene sul dispositivo per una riproduzione più rapida.",
     "lockLegendOpen": "Sbloccato: può essere eliminato automaticamente",
     "lockLegendClosed": "Bloccato: mai eliminato automaticamente",
     "loading": "Caricamento file del dispositivo…",

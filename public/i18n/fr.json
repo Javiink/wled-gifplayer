@@ -43,7 +43,15 @@
     },
     "storageSection": "Stockage de l'appareil",
     "manageStorage": "Gérer les GIF de l'appareil",
-    "manageStorageDisabled": "Définissez l'IP de l'appareil et attendez que la connexion soit active."
+    "manageStorageDisabled": "Définissez l'IP de l'appareil et attendez que la connexion soit active.",
+    "nav": {
+      "general": "Général",
+      "storage": "Gestionnaire de stockage"
+    },
+    "help": {
+      "generalIp": "Saisissez l’IP de la matrice 2D WLED v16.0.0+ à contrôler.",
+      "generalScan": "Utilisez « Rechercher » pour trouver des appareils compatibles sur le réseau local. Indiquer d’abord l’IP d’un WLED connu (pas forcément une matrice) accélère la recherche."
+    }
   },
   "playback": {
     "brightness": "Luminosité",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "Stockage des GIF",
-    "evictionHelp": "Quand l'espace manque, l'appli supprime automatiquement les GIF inutilisés provenant de cette appli (en priorité ceux hors favoris et listes). Les GIF d'autres sources ne sont jamais retirés automatiquement. Les GIF verrouillés ne sont jamais supprimés automatiquement — vous seul pouvez les déverrouiller et les retirer. Cela accélère la lecture de ces GIF, car ils ne sont jamais retirés de l'appareil.",
+    "evictionHelp": "S’il manque d’espace, l’app peut supprimer automatiquement des GIF inutilisés venant de cette app (en priorité hors favoris/listes). Les GIF externes et verrouillés ne sont jamais supprimés automatiquement. Le verrouillage les garde sur l’appareil pour une lecture plus rapide.",
     "lockLegendOpen": "Déverrouillé : peut être auto-supprimé pour libérer de l'espace",
     "lockLegendClosed": "Verrouillé : jamais auto-supprimé",
     "loading": "Chargement des fichiers de l'appareil…",

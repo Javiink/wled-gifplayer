@@ -43,7 +43,15 @@
     },
     "storageSection": "Cihaz depolama",
     "manageStorage": "Cihaz GIF'lerini yönet",
-    "manageStorageDisabled": "Cihaz IP'sini ayarlayın ve bağlantı aktif olana kadar bekleyin."
+    "manageStorageDisabled": "Cihaz IP'sini ayarlayın ve bağlantı aktif olana kadar bekleyin.",
+    "nav": {
+      "general": "Genel",
+      "storage": "Depolama yöneticisi"
+    },
+    "help": {
+      "generalIp": "Kontrol etmek istediğiniz WLED v16.0.0+ 2D matrisin IP adresini girin.",
+      "generalScan": "Yerel ağda uyumlu cihazları bulmak için «Tara»yı kullanın. Önce bilinen bir WLED IP’si girmek (matris olması gerekmez) aramayı hızlandırır."
+    }
   },
   "playback": {
     "brightness": "Parlaklık",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "GIF depolama",
-    "evictionHelp": "Alan bitince uygulama bu uygulamadan gelen kullanılmayan GIF'leri otomatik siler (önce favorilerde/listelerde olmayanları). Diğer kaynaklardaki GIF'ler asla otomatik silinmez. Kilitli GIF'ler asla otomatik silinmez — yalnızca siz kilidi açıp silebilirsiniz. Bu, bu GIF'lerin daha hızlı oynatılmasına yardımcı olur çünkü cihazdan asla silinmezler.",
+    "evictionHelp": "Alan azaldığında uygulama, bu uygulamadan gelen kullanılmayan GIF’leri otomatik silebilir (favori/listede olmayanları tercih eder). Harici ve kilitli GIF’ler asla otomatik silinmez. Kilitlemek, daha hızlı oynatma için onları cihazda tutar.",
     "lockLegendOpen": "Kilitsiz: alan açmak için otomatik silinebilir",
     "lockLegendClosed": "Kilitli: asla otomatik silinmez",
     "loading": "Cihaz dosyaları yükleniyor…",

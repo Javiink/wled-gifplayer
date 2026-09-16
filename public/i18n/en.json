@@ -43,7 +43,15 @@
     },
     "storageSection": "Device storage",
     "manageStorage": "Manage device GIFs",
-    "manageStorageDisabled": "Set the device IP and wait until the connection is active."
+    "manageStorageDisabled": "Set the device IP and wait until the connection is active.",
+    "nav": {
+      "general": "General",
+      "storage": "Storage manager"
+    },
+    "help": {
+      "generalIp": "Enter the IP of the WLED v16.0.0+ 2D matrix you want to control.",
+      "generalScan": "Use \"Scan\" to find compatible devices on this computer's local network. Enter a known WLED IP first (it need not be a matrix) to speed up the search."
+    }
   },
   "playback": {
     "brightness": "Brightness",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "Device GIF storage",
-    "evictionHelp": "When space runs out, the app automatically deletes unused GIFs that came from this app (preferring ones not in favorites or playlists). GIFs from other sources are never removed automatically. Locked GIFs are never deleted automatically — only you can unlock and remove them. This helps those GIFs play faster because they are never removed from the device.",
+    "evictionHelp": "When space is low, unused GIFs from this app may be auto-deleted (preferring ones not in favorites or playlists). External and locked GIFs are never auto-deleted. Lock keeps them on the device for faster playback.",
     "lockLegendOpen": "Unlocked: may be auto-deleted to free space",
     "lockLegendClosed": "Locked: never auto-deleted",
     "loading": "Loading device files…",

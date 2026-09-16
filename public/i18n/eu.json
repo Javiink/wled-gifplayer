@@ -43,7 +43,15 @@
     },
     "storageSection": "Gailuaren biltegiratzea",
     "manageStorage": "Kudeatu gailuko GIF-ak",
-    "manageStorageDisabled": "Ezarri gailuaren IP-a eta itxaron konexioa aktibo egon arte."
+    "manageStorageDisabled": "Ezarri gailuaren IP-a eta itxaron konexioa aktibo egon arte.",
+    "nav": {
+      "general": "Orokorra",
+      "storage": "Biltegiratze-kudeatzailea"
+    },
+    "help": {
+      "generalIp": "Sartu kontrolatu nahi duzun WLED v16.0.0+ 2D matrizearen IP helbidea.",
+      "generalScan": "Erabili \"Bilatu\" sare lokalean gailu bateragarriak aurkitzeko. Ezagutzen duzun WLED baten IP sartzen baduzu lehenik (ez da beharrezkoa matrizea izatea), bilaketa azkarragoa izango da."
+    }
   },
   "playback": {
     "brightness": "Distira",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "GIF biltegiratzea",
-    "evictionHelp": "Lekua falta denean, aplikazioak aplikazio honetako erabili gabeko GIF-ak automatikoki ezabatzen ditu (gogokoetan edo zerrendetan ez daudenak lehenetsiz). Beste iturrietako GIF-ak ez dira bakarrik ezabatzen. Blokeatutako GIF-ak inoiz ez dira bakarrik ezabatzen: zuk bakarrik desblokeatu eta kendu ditzakezu. Honek GIF horien erreprodukzioa azkarragoa izan dadin laguntzen du, gailutik inoiz ezabatzen ez direlako.",
+    "evictionHelp": "Espazioa urria denean, app honek erabili gabeko GIFak ezaba ditzake automatikoki (gogokoetan edo zerrendetan ez daudenak lehenetsiz). Kanpokoak eta blokeatuak ez dira automatikoki ezabatzen. Blokeatzeak gailuan mantentzen ditu erreprodukzio azkarragoa izateko.",
     "lockLegendOpen": "Desblokeatuta: lekua askatzeko automatikoki ezaba daiteke",
     "lockLegendClosed": "Blokeatuta: inoiz ez da automatikoki ezabatzen",
     "loading": "Gailuko fitxategiak kargatzen…",

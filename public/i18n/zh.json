@@ -43,7 +43,15 @@
     },
     "storageSection": "设备存储",
     "manageStorage": "管理设备上的 GIF",
-    "manageStorageDisabled": "请先设置设备 IP，并等待连接处于活动状态。"
+    "manageStorageDisabled": "请先设置设备 IP，并等待连接处于活动状态。",
+    "nav": {
+      "general": "常规",
+      "storage": "存储管理"
+    },
+    "help": {
+      "generalIp": "输入要控制的 WLED v16.0.0+ 二维矩阵设备的 IP。",
+      "generalScan": "使用「扫描」在本机局域网查找兼容设备。先填入已知 WLED 的 IP（不必是矩阵）可加快扫描。"
+    }
   },
   "playback": {
     "brightness": "亮度",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "GIF 存储",
-    "evictionHelp": "空间不足时，应用会自动删除来自本应用的未使用 GIF（优先删除不在收藏或播放列表中的）。其他来源的 GIF 绝不会被自动删除。已锁定的 GIF 绝不会被自动删除——只有你可以解锁并移除。这样有助于更快播放这些 GIF，因为它们不会从设备上删除。",
+    "evictionHelp": "空间不足时，应用可能自动删除来自此应用的未使用 GIF（优先删不在收藏/播放列表中的）。外部和已锁定的 GIF 不会自动删除。锁定可保留在设备上以加快播放。",
     "lockLegendOpen": "未锁定：可能被自动删除以释放空间",
     "lockLegendClosed": "已锁定：绝不会自动删除",
     "loading": "正在加载设备文件…",

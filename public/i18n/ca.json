@@ -43,7 +43,15 @@
     },
     "storageSection": "Emmagatzematge del dispositiu",
     "manageStorage": "Gestionar GIFs del dispositiu",
-    "manageStorageDisabled": "Configura la IP del dispositiu i espera que la connexió estigui activa."
+    "manageStorageDisabled": "Configura la IP del dispositiu i espera que la connexió estigui activa.",
+    "nav": {
+      "general": "General",
+      "storage": "Gestor d'emmagatzematge"
+    },
+    "help": {
+      "generalIp": "Introdueix la IP del dispositiu WLED v16.0.0+ en matriu 2D que vols controlar.",
+      "generalScan": "Fes servir \"Cercar\" per trobar dispositius compatibles a la xarxa local. Si indiques abans la IP d'un WLED conegut (no cal que sigui matriu), la cerca serà més ràpida."
+    }
   },
   "playback": {
     "brightness": "Brillantor",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "Emmagatzematge de GIFs",
-    "evictionHelp": "Quan falta espai, l'app elimina automàticament GIFs sense ús que provenen d'aquesta app (priorizant els que no són a favorits ni llistes). Els GIFs d'altres fonts no s'eliminen sols. Els GIFs bloquejats mai s'eliminen sols: només tu pots desbloquejar-los i esborrar-los. Això ajuda que la reproducció d'aquests GIFs sigui més ràpida perquè mai s'eliminen del dispositiu.",
+    "evictionHelp": "Si falta espai, l'app pot esborrar GIFs sense usar d'aquesta app (prioritzant els que no són a favorits ni llistes). Els d'altres fonts i els bloquejats no s'esborren sols. Bloquejar-los els manté al dispositiu per una reproducció més ràpida.",
     "lockLegendOpen": "Desbloquejat: es pot esborrar sol per alliberar espai",
     "lockLegendClosed": "Bloquejat: mai s'esborra automàticament",
     "loading": "Carregant fitxers del dispositiu…",

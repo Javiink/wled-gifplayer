@@ -43,7 +43,15 @@
     },
     "storageSection": "Almacenamento do dispositivo",
     "manageStorage": "Xestionar GIFs do dispositivo",
-    "manageStorageDisabled": "Configura o IP do dispositivo e espera a que a conexión estea activa."
+    "manageStorageDisabled": "Configura o IP do dispositivo e espera a que a conexión estea activa.",
+    "nav": {
+      "general": "Xeral",
+      "storage": "Xestor de almacenamento"
+    },
+    "help": {
+      "generalIp": "Introduce a IP do dispositivo WLED v16.0.0+ en matriz 2D que queres controlar.",
+      "generalScan": "Usa \"Buscar\" para atopar dispositivos compatibles na rede local. Se introduces antes a IP dun WLED coñecido (non ten que ser matriz), a busca será máis rápida."
+    }
   },
   "playback": {
     "brightness": "Brillo",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "Almacenamento de GIFs",
-    "evictionHelp": "Cando falta espazo, a app elimina automaticamente GIFs sen uso que veñen desta app (priorizando os que non están en favoritos nin listas). Os GIFs doutras fontes non se eliminan solos. Os GIFs bloqueados nunca se eliminan solos: só ti podes desbloquealos e borralos. Isto axuda a que a reprodución destes GIFs sexa máis rápida porque nunca se eliminan do dispositivo.",
+    "evictionHelp": "Se falta espazo, a app pode borrar GIFs sen usar desta app (priorizando os que non están en favoritos nin listas). Os doutras fontes e os bloqueados non se borran soitos. Bloquealos manténos no dispositivo para unha reprodución máis rápida.",
     "lockLegendOpen": "Desbloqueado: pode borrarse só para liberar espazo",
     "lockLegendClosed": "Bloqueado: nunca se borra automaticamente",
     "loading": "Cargando ficheiros do dispositivo…",

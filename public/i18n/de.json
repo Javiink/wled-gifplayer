@@ -43,7 +43,15 @@
     },
     "storageSection": "Gerätespeicher",
     "manageStorage": "Geräte-GIFs verwalten",
-    "manageStorageDisabled": "IP des Geräts setzen und warten, bis die Verbindung aktiv ist."
+    "manageStorageDisabled": "IP des Geräts setzen und warten, bis die Verbindung aktiv ist.",
+    "nav": {
+      "general": "Allgemein",
+      "storage": "Speicherverwaltung"
+    },
+    "help": {
+      "generalIp": "Gib die IP der WLED-v16.0.0+-2D-Matrix ein, die du steuern möchtest.",
+      "generalScan": "Mit „Scannen“ suchst du kompatible Geräte im lokalen Netzwerk. Eine bekannte WLED-IP zuerst eingeben (muss keine Matrix sein) beschleunigt die Suche."
+    }
   },
   "playback": {
     "brightness": "Helligkeit",
@@ -132,7 +140,7 @@
   },
   "storageManager": {
     "title": "GIF-Speicher",
-    "evictionHelp": "Wenn der Speicher voll ist, löscht die App ungenutzte GIFs aus dieser App automatisch (bevorzugt solche ohne Favoriten/Playlists). GIFs aus anderen Quellen werden nie automatisch entfernt. Gesperrte GIFs werden nie automatisch gelöscht — nur du kannst sie entsperren und entfernen. Das macht die Wiedergabe dieser GIFs schneller, weil sie nie vom Gerät entfernt werden.",
+    "evictionHelp": "Bei wenig Speicher können ungenutzte GIFs aus dieser App automatisch gelöscht werden (bevorzugt solche außerhalb von Favoriten/Playlists). Externe und gesperrte GIFs werden nie automatisch gelöscht. Sperren hält sie auf dem Gerät für schnellere Wiedergabe.",
     "lockLegendOpen": "Entsperrt: kann automatisch gelöscht werden",
     "lockLegendClosed": "Gesperrt: nie automatisch gelöscht",
     "loading": "Gerätedateien werden geladen…",
