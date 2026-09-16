@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Définissez l'IP de l'appareil et attendez que la connexion soit active.",
     "nav": {
       "general": "Général",
-      "storage": "Gestionnaire de stockage"
+      "storage": "Gestionnaire de stockage",
+      "backup": "Sauvegarde"
     },
     "help": {
       "generalIp": "Saisissez l’IP de la matrice 2D WLED v16.0.0+ à contrôler.",
       "generalScan": "Utilisez « Rechercher » pour trouver des appareils compatibles sur le réseau local. Indiquer d’abord l’IP d’un WLED connu (pas forcément une matrice) accélère la recherche."
+    },
+    "backup": {
+      "help": "Exportez ou importez toutes les données de l'app dans ce navigateur : favoris, playlists, IP de l'appareil, langue et GIFs verrouillés.",
+      "replaceWarning": "L'import remplace toutes les données existantes dans ce navigateur. Rien n'est fusionné.",
+      "exportTitle": "Exporter",
+      "exportHelp": "Téléchargez un fichier JSON que vous pourrez ouvrir plus tard dans un autre navigateur.",
+      "export": "Exporter la configuration",
+      "importTitle": "Importer",
+      "importHelp": "Choisissez un fichier de sauvegarde exporté précédemment. Les données actuelles seront d'abord supprimées.",
+      "import": "Importer la configuration",
+      "importConfirm": "Cela remplacera définitivement les favoris, playlists, IP de l'appareil, la langue et les GIFs verrouillés dans ce navigateur. Continuer ?",
+      "chooseFile": "Choisir un fichier…",
+      "importSuccess": "Configuration importée avec succès.",
+      "errorNotJson": "Le fichier n'est pas un JSON valide. Rien n'a été importé.",
+      "errorInvalid": "Le fichier n'est pas une sauvegarde valide. Rien n'a été importé.",
+      "errorUnsupportedVersion": "Cette version de sauvegarde n'est pas prise en charge. Rien n'a été importé."
     }
   },
   "playback": {

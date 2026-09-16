@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Configura o IP do dispositivo e espera a que a conexión estea activa.",
     "nav": {
       "general": "Xeral",
-      "storage": "Xestor de almacenamento"
+      "storage": "Xestor de almacenamento",
+      "backup": "Copia de seguridade"
     },
     "help": {
       "generalIp": "Introduce a IP do dispositivo WLED v16.0.0+ en matriz 2D que queres controlar.",
       "generalScan": "Usa \"Buscar\" para atopar dispositivos compatibles na rede local. Se introduces antes a IP dun WLED coñecido (non ten que ser matriz), a busca será máis rápida."
+    },
+    "backup": {
+      "help": "Exporta ou importa todos os datos da app neste navegador: favoritos, playlists, IP do dispositivo, idioma e GIFs protexidos.",
+      "replaceWarning": "Importar substitúe todos os datos existentes neste navegador. Non se fusiona nada.",
+      "exportTitle": "Exportar",
+      "exportHelp": "Descarga un ficheiro JSON que poderás abrir máis tarde noutro navegador.",
+      "export": "Exportar configuración",
+      "importTitle": "Importar",
+      "importHelp": "Escolle un ficheiro de copia exportado antes. Os datos actuais eliminaranse primeiro.",
+      "import": "Importar configuración",
+      "importConfirm": "Isto substituirá de forma permanente favoritos, playlists, IP do dispositivo, idioma e GIFs protexidos neste navegador. Continuar?",
+      "chooseFile": "Escoller ficheiro…",
+      "importSuccess": "Configuración importada correctamente.",
+      "errorNotJson": "O ficheiro non é un JSON válido. Non se importou nada.",
+      "errorInvalid": "O ficheiro non é unha copia de seguridade válida. Non se importou nada.",
+      "errorUnsupportedVersion": "Esta versión de copia non é compatible. Non se importou nada."
     }
   },
   "playback": {

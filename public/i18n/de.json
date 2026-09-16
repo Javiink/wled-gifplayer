@@ -46,11 +46,28 @@
     "manageStorageDisabled": "IP des Geräts setzen und warten, bis die Verbindung aktiv ist.",
     "nav": {
       "general": "Allgemein",
-      "storage": "Speicherverwaltung"
+      "storage": "Speicherverwaltung",
+      "backup": "Sicherung"
     },
     "help": {
       "generalIp": "Gib die IP der WLED-v16.0.0+-2D-Matrix ein, die du steuern möchtest.",
       "generalScan": "Mit „Scannen“ suchst du kompatible Geräte im lokalen Netzwerk. Eine bekannte WLED-IP zuerst eingeben (muss keine Matrix sein) beschleunigt die Suche."
+    },
+    "backup": {
+      "help": "Exportieren oder importieren Sie alle App-Daten in diesem Browser: Favoriten, Playlists, Geräte-IP, Sprache und gesperrte GIFs.",
+      "replaceWarning": "Import ersetzt alle vorhandenen Daten in diesem Browser. Es wird nichts zusammengeführt.",
+      "exportTitle": "Exportieren",
+      "exportHelp": "Laden Sie eine JSON-Datei herunter, die Sie später in einem anderen Browser öffnen können.",
+      "export": "Konfiguration exportieren",
+      "importTitle": "Importieren",
+      "importHelp": "Wählen Sie eine zuvor exportierte Sicherungsdatei. Aktuelle Daten werden zuerst gelöscht.",
+      "import": "Konfiguration importieren",
+      "importConfirm": "Dadurch werden Favoriten, Playlists, Geräte-IP, Sprache und gesperrte GIFs in diesem Browser dauerhaft ersetzt. Fortfahren?",
+      "chooseFile": "Datei wählen…",
+      "importSuccess": "Konfiguration erfolgreich importiert.",
+      "errorNotJson": "Die Datei ist kein gültiges JSON. Es wurde nichts importiert.",
+      "errorInvalid": "Die Datei ist keine gültige Sicherung. Es wurde nichts importiert.",
+      "errorUnsupportedVersion": "Diese Sicherungsversion wird nicht unterstützt. Es wurde nichts importiert."
     }
   },
   "playback": {

@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Ezarri gailuaren IP-a eta itxaron konexioa aktibo egon arte.",
     "nav": {
       "general": "Orokorra",
-      "storage": "Biltegiratze-kudeatzailea"
+      "storage": "Biltegiratze-kudeatzailea",
+      "backup": "Babeskopia"
     },
     "help": {
       "generalIp": "Sartu kontrolatu nahi duzun WLED v16.0.0+ 2D matrizearen IP helbidea.",
       "generalScan": "Erabili \"Bilatu\" sare lokalean gailu bateragarriak aurkitzeko. Ezagutzen duzun WLED baten IP sartzen baduzu lehenik (ez da beharrezkoa matrizea izatea), bilaketa azkarragoa izango da."
+    },
+    "backup": {
+      "help": "Esportatu edo inportatu nabigatzaile honetako app datu guztiak: gogokoak, playlists, gailuaren IPa, hizkuntza eta babestutako GIFak.",
+      "replaceWarning": "Inportatzeak nabigatzaile honetako datu guztiak ordezkatzen ditu. Ez da ezer batzen.",
+      "exportTitle": "Esportatu",
+      "exportHelp": "Deskargatu geroago beste nabigatzaile batean ireki dezakezun JSON fitxategi bat.",
+      "export": "Esportatu konfigurazioa",
+      "importTitle": "Inportatu",
+      "importHelp": "Aukeratu lehen esportatutako babeskopia fitxategi bat. Oraingo datuak ezabatuko dira lehenik.",
+      "import": "Inportatu konfigurazioa",
+      "importConfirm": "Honek behin betiko ordezkatuko ditu gogokoak, playlists, gailuaren IPa, hizkuntza eta babestutako GIFak nabigatzaile honetan. Jarraitu?",
+      "chooseFile": "Aukeratu fitxategia…",
+      "importSuccess": "Konfigurazioa ongi inportatu da.",
+      "errorNotJson": "Fitxategia ez da JSON baliozkoa. Ez da ezer inportatu.",
+      "errorInvalid": "Fitxategia ez da babeskopia baliozkoa. Ez da ezer inportatu.",
+      "errorUnsupportedVersion": "Babeskopia bertsio hau ez da bateragarria. Ez da ezer inportatu."
     }
   },
   "playback": {

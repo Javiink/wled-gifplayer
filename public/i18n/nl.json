@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Stel het IP van het apparaat in en wacht tot de verbinding actief is.",
     "nav": {
       "general": "Algemeen",
-      "storage": "Opslagbeheer"
+      "storage": "Opslagbeheer",
+      "backup": "Back-up"
     },
     "help": {
       "generalIp": "Voer het IP in van de WLED v16.0.0+ 2D-matrix die je wilt bedienen.",
       "generalScan": "Gebruik «Scannen» om compatibele apparaten op het lokale netwerk te vinden. Vul eerst een bekend WLED-IP in (hoeft geen matrix te zijn) om het zoeken te versnellen."
+    },
+    "backup": {
+      "help": "Exporteer of importeer alle app-gegevens in deze browser: favorieten, playlists, apparaat-IP, taal en vergrendelde GIFs.",
+      "replaceWarning": "Importeren vervangt alle bestaande gegevens in deze browser. Er wordt niets samengevoegd.",
+      "exportTitle": "Exporteren",
+      "exportHelp": "Download een JSON-bestand dat je later in een andere browser kunt openen.",
+      "export": "Configuratie exporteren",
+      "importTitle": "Importeren",
+      "importHelp": "Kies een eerder geëxporteerd back-upbestand. Huidige gegevens worden eerst verwijderd.",
+      "import": "Configuratie importeren",
+      "importConfirm": "Dit vervangt permanent favorieten, playlists, apparaat-IP, taal en vergrendelde GIFs in deze browser. Doorgaan?",
+      "chooseFile": "Bestand kiezen…",
+      "importSuccess": "Configuratie succesvol geïmporteerd.",
+      "errorNotJson": "Het bestand is geen geldige JSON. Er is niets geïmporteerd.",
+      "errorInvalid": "Het bestand is geen geldige back-up. Er is niets geïmporteerd.",
+      "errorUnsupportedVersion": "Deze back-upversie wordt niet ondersteund. Er is niets geïmporteerd."
     }
   },
   "playback": {

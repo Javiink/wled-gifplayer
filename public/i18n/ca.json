@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Configura la IP del dispositiu i espera que la connexió estigui activa.",
     "nav": {
       "general": "General",
-      "storage": "Gestor d'emmagatzematge"
+      "storage": "Gestor d'emmagatzematge",
+      "backup": "Còpia de seguretat"
     },
     "help": {
       "generalIp": "Introdueix la IP del dispositiu WLED v16.0.0+ en matriu 2D que vols controlar.",
       "generalScan": "Fes servir \"Cercar\" per trobar dispositius compatibles a la xarxa local. Si indiques abans la IP d'un WLED conegut (no cal que sigui matriu), la cerca serà més ràpida."
+    },
+    "backup": {
+      "help": "Exporta o importa totes les dades de l'app en aquest navegador: preferits, playlists, IP del dispositiu, idioma i GIFs protegits.",
+      "replaceWarning": "Importar substitueix totes les dades existents en aquest navegador. No es fusiona res.",
+      "exportTitle": "Exportar",
+      "exportHelp": "Descarrega un fitxer JSON que podràs obrir més tard en un altre navegador.",
+      "export": "Exportar configuració",
+      "importTitle": "Importar",
+      "importHelp": "Tria un fitxer de còpia exportat abans. Les dades actuals s'eliminaran primer.",
+      "import": "Importar configuració",
+      "importConfirm": "Això substituirà de forma permanent preferits, playlists, IP del dispositiu, idioma i GIFs protegits en aquest navegador. Continuar?",
+      "chooseFile": "Tria fitxer…",
+      "importSuccess": "Configuració importada correctament.",
+      "errorNotJson": "El fitxer no és un JSON vàlid. No s'ha importat res.",
+      "errorInvalid": "El fitxer no és una còpia de seguretat vàlida. No s'ha importat res.",
+      "errorUnsupportedVersion": "Aquesta versió de còpia no és compatible. No s'ha importat res."
     }
   },
   "playback": {

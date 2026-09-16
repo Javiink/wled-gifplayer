@@ -46,11 +46,28 @@
     "manageStorageDisabled": "Defina o IP do dispositivo e aguarde até a ligação estar ativa.",
     "nav": {
       "general": "Geral",
-      "storage": "Gestor de armazenamento"
+      "storage": "Gestor de armazenamento",
+      "backup": "Backup"
     },
     "help": {
       "generalIp": "Introduza o IP da matriz 2D WLED v16.0.0+ que pretende controlar.",
       "generalScan": "Use «Procurar» para encontrar dispositivos compatíveis na rede local. Indicar primeiro o IP de um WLED conhecido (não tem de ser uma matriz) acelera a procura."
+    },
+    "backup": {
+      "help": "Exporte ou importe todos os dados do app neste navegador: favoritos, playlists, IP do dispositivo, idioma e GIFs bloqueados.",
+      "replaceWarning": "Importar substitui todos os dados existentes neste navegador. Nada é mesclado.",
+      "exportTitle": "Exportar",
+      "exportHelp": "Baixe um arquivo JSON que você poderá abrir depois em outro navegador.",
+      "export": "Exportar configuração",
+      "importTitle": "Importar",
+      "importHelp": "Escolha um arquivo de backup exportado anteriormente. Os dados atuais serão excluídos primeiro.",
+      "import": "Importar configuração",
+      "importConfirm": "Isso substituirá permanentemente favoritos, playlists, IP do dispositivo, idioma e GIFs bloqueados neste navegador. Continuar?",
+      "chooseFile": "Escolher arquivo…",
+      "importSuccess": "Configuração importada com sucesso.",
+      "errorNotJson": "O arquivo não é um JSON válido. Nada foi importado.",
+      "errorInvalid": "O arquivo não é um backup válido. Nada foi importado.",
+      "errorUnsupportedVersion": "Esta versão de backup não é suportada. Nada foi importado."
     }
   },
   "playback": {

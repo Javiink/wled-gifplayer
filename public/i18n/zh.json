@@ -46,11 +46,28 @@
     "manageStorageDisabled": "请先设置设备 IP，并等待连接处于活动状态。",
     "nav": {
       "general": "常规",
-      "storage": "存储管理"
+      "storage": "存储管理",
+      "backup": "备份"
     },
     "help": {
       "generalIp": "输入要控制的 WLED v16.0.0+ 二维矩阵设备的 IP。",
       "generalScan": "使用「扫描」在本机局域网查找兼容设备。先填入已知 WLED 的 IP（不必是矩阵）可加快扫描。"
+    },
+    "backup": {
+      "help": "导出或导入此浏览器中的所有应用数据：收藏、播放列表、设备 IP、语言和已锁定的 GIF。",
+      "replaceWarning": "导入会替换此浏览器中的所有现有数据，不会合并。",
+      "exportTitle": "导出",
+      "exportHelp": "下载一个之后可在其他浏览器打开的 JSON 文件。",
+      "export": "导出配置",
+      "importTitle": "导入",
+      "importHelp": "选择之前导出的备份文件。当前数据会先被删除。",
+      "import": "导入配置",
+      "importConfirm": "这将永久替换此浏览器中的收藏、播放列表、设备 IP、语言和已锁定的 GIF。继续？",
+      "chooseFile": "选择文件…",
+      "importSuccess": "配置已成功导入。",
+      "errorNotJson": "文件不是有效的 JSON。未导入任何内容。",
+      "errorInvalid": "文件不是有效的备份。未导入任何内容。",
+      "errorUnsupportedVersion": "不支持此备份版本。未导入任何内容。"
     }
   },
   "playback": {
