@@ -77,6 +77,11 @@ export class WledService {
     this.storage.resetConnectionSync();
   }
 
+  clearWledIp(): void {
+    this.connection.clearIp();
+    this.storage.resetConnectionSync();
+  }
+
   refreshDeviceState(): void {
     this.state.refresh();
   }

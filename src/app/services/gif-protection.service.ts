@@ -51,6 +51,12 @@ export class GifProtectionService {
     this.save(next);
   }
 
+  /** Replace the entire hard-protect set (import/backup). Dedupes filenames. */
+  replaceAll(names: string[]): void {
+    const next = new Set(names.filter((name): name is string => typeof name === 'string' && !!name));
+    this.save(next);
+  }
+
   private load(): ReadonlySet<string> {
     try {
       const raw = localStorage.getItem(this.storageKey);

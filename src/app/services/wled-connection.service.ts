@@ -15,4 +15,9 @@ export class WledConnectionService {
     this.currentIp = ip;
     localStorage.setItem(STORAGE_KEY, ip);
   }
+
+  clearIp(): void {
+    this.currentIp = null;
+    localStorage.removeItem(STORAGE_KEY);
+  }
 }
