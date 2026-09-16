@@ -15,15 +15,12 @@ import { GifItemComponent } from './gif-item.component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
 @Component({
-  selector: 'app-gif-storage-modal',
+  selector: 'app-gif-storage-panel',
   standalone: true,
   imports: [GifItemComponent, TPipe, TooltipDirective],
+  host: { class: 'flex flex-col min-h-0 flex-1 overflow-hidden' },
   template: `
-    <div class="flex flex-col w-64 max-h-[90vh] sm:w-96 md:w-2xl">
-      <p class="mb-3 text-xl pr-6">
-        <i class="fas fa-hard-drive me-2"></i>{{ 'storageManager.title' | t }}
-      </p>
-
+    <div class="flex flex-col min-h-0 flex-1 overflow-hidden">
       <p class="mb-3 text-sm text-cyan-300/90">{{ 'storageManager.evictionHelp' | t }}</p>
 
       <div class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-cyan-300/80">
@@ -39,7 +36,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
         <p class="text-sm text-red-400">{{ 'storageManager.loadError' | t }}</p>
       } @else {
         <div
-          class="mb-4"
+          class="mb-4 shrink-0"
           [appTooltip]="usageTooltip"
           tooltipPlacement="top">
           <div class="flex items-center justify-between text-xs text-cyan-300 mb-1">
@@ -57,7 +54,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           </div>
         </div>
 
-        <div class="overflow-y-auto px-5 pb-4 pt-1 -mx-5 min-h-0 flex-1">
+        <div class="overflow-y-auto px-1 pb-2 pt-1 min-h-0 flex-1">
           @if (gifs.length === 0) {
             <p class="text-sm text-cyan-400/70">{{ 'storageManager.empty' | t }}</p>
           } @else {
@@ -126,7 +123,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
           }
         </div>
 
-        <div class="mt-4 border-t border-cyan-800 pt-4">
+        <div class="mt-4 border-t border-cyan-800 pt-4 shrink-0">
           @if (!confirmWipe) {
             <button
               type="button"
@@ -163,9 +160,7 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
     </div>
   `
 })
-export class GifStorageModalComponent implements OnInit, OnDestroy {
-  close!: (result?: void) => void;
-
+export class GifStoragePanelComponent implements OnInit, OnDestroy {
   loading = true;
   loadError = false;
   wiping = false;

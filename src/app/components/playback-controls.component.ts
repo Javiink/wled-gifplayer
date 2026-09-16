@@ -8,7 +8,6 @@ import { ModalService } from '../services/modal.service';
 import { fsUsageParts } from '../services/wled-storage.service';
 import { WledService } from '../services/wled.service';
 import { DevicePlaybackState, DeviceStatusView, FilesystemInfo } from '../models/wled.model';
-import { GifStorageModalComponent } from './gif-storage-modal.component';
 import { SettingsComponent } from './settings.component';
 import { TooltipDirective } from './tooltip/tooltip.directive';
 
@@ -266,10 +265,10 @@ export class PlaybackControlsComponent implements OnInit, OnDestroy {
   }
 
   async openStorage(): Promise<void> {
-    await this.modal.open(GifStorageModalComponent);
+    await this.modal.open(SettingsComponent, { activeSection: 'storage' }, { fullHeightMobile: true });
   }
 
   async openSettings(): Promise<void> {
-    await this.modal.open(SettingsComponent);
+    await this.modal.open(SettingsComponent, undefined, { fullHeightMobile: true });
   }
 }

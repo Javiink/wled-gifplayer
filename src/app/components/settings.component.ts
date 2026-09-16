@@ -12,124 +12,174 @@ import { TranslocoService } from '@jsverse/transloco';
 import { TPipe } from '../i18n/t.pipe';
 import { LanguagePreferenceService } from '../i18n/language-preference.service';
 import { LanguagePreference, langSelectLabel } from '../i18n/available-langs';
-import { ModalService } from '../services/modal.service';
 import { DevicePlaybackState } from '../models/wled.model';
-import { GifStorageModalComponent } from './gif-storage-modal.component';
-import { TooltipDirective } from './tooltip/tooltip.directive';
+import { GifStoragePanelComponent } from './gif-storage-panel.component';
 
 type SettingsMode = 'manual' | 'dropdown';
+export type SettingsSection = 'general' | 'storage';
 
 @Component({
   selector: 'app-settings',
   standalone: true,
-  imports: [FormsModule, TPipe, AsyncPipe, TooltipDirective],
+  imports: [FormsModule, TPipe, AsyncPipe, GifStoragePanelComponent],
+  host: { class: 'block w-full min-h-0 max-h-full' },
   template: `
-    <p class="mb-4 text-xl"><i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}</p>
-    <div class="max-w-full">
-      <p class="mb-2"><i class="fas fa-wifi me-2"></i> {{ 'settings.deviceIp' | t }}</p>
+    <div
+      class="flex flex-col w-full max-w-[min(42rem,calc(100vw-3.5rem))] min-h-0
+             max-sm:h-full
+             sm:h-[min(36rem,calc(100dvh-5.5rem))] sm:max-h-[calc(100dvh-5.5rem)]">
+      <p class="mb-3 sm:mb-4 text-xl shrink-0 pe-6">
+        <i class="fas fa-cog me-2"></i> {{ 'settings.title' | t }}
+      </p>
 
-      @if (mode === 'manual') {
-        <div class="flex flex-wrap flex-col md:flex-row gap-2">
-          <input
-            [(ngModel)]="wledIp"
-            [placeholder]="'settings.ipPlaceholder' | t"
-            class="min-w-0 flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
-          >
-          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+      <div class="flex flex-col md:flex-row gap-3 md:gap-4 min-h-0 flex-1 overflow-hidden">
+        <div
+          role="tablist"
+          [attr.aria-label]="'settings.title' | t"
+          class="flex md:flex-col gap-1 shrink-0 overflow-x-auto md:overflow-visible
+                 border-b md:border-b-0 md:border-e border-cyan-800 pb-2 md:pb-0 md:pe-3">
+          @for (section of sections; track section.id; let i = $index) {
             <button
-              (click)="scan()"
-              [disabled]="scanning"
-              class="shrink-0 grow bg-cyan-700 shadow-lg shadow-cyan-700/50 px-3 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              @if (scanning) {
-                <i class="fas fa-spinner fa-spin"></i>
-              } @else {
-                <i class="fas fa-search"></i>
-              }
-              {{ 'settings.scan' | t }}
+              type="button"
+              role="tab"
+              [id]="'settings-tab-' + section.id"
+              [attr.aria-selected]="activeSection === section.id"
+              [attr.aria-controls]="'settings-panel-' + section.id"
+              [attr.tabindex]="activeSection === section.id ? 0 : -1"
+              (click)="selectSection(section.id)"
+              (keydown)="onTabKeydown($event, i)"
+              class="shrink-0 whitespace-nowrap px-3 py-2 rounded text-start text-sm cursor-pointer
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400
+                     {{ activeSection === section.id
+                       ? 'bg-cyan-700 text-white shadow-md shadow-cyan-700/40'
+                       : 'text-cyan-200/80 hover:bg-cyan-900 hover:text-cyan-50' }}">
+              <i class="fas {{ section.icon }} me-2" aria-hidden="true"></i>{{ section.labelKey | t }}
             </button>
-            <button
-              (click)="save()"
-              class="shrink-0 grow bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer"
-            >
-              <i class="fas fa-save"></i> {{ 'common.save' | t }}
-            </button>
-          </div>
-        </div>
-      } @else {
-        <div class="flex flex-wrap flex-col md:flex-row gap-2 max-w-full">
-          <select
-            [(ngModel)]="selectedIp"
-            (change)="onDeviceSelected($any($event.target).value)"
-            class="min-w-0 max-w-full flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
-          >
-            @if (devices.length === 0) {
-              <option value="" disabled>{{ 'settings.selectDevice' | t }}</option>
-            }
-            @for (device of devices; track device.ip) {
-              <option [value]="device.ip">{{ formatDevice(device) }}</option>
-            }
-            <option [value]="manualOptionValue">{{ 'settings.enterIpManually' | t }}</option>
-          </select>
-          <div class="flex flex-wrap sm:flex-nowrap gap-2">
-            <button
-              (click)="scan()"
-              [disabled]="scanning"
-              class="shrink-0 grow bg-cyan-700 shadow-lg shadow-cyan-700/50 px-3 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              @if (scanning) {
-                <i class="fas fa-spinner fa-spin"></i>
-              } @else {
-                <i class="fas fa-search"></i>
-              }
-              {{ 'settings.scan' | t }}
-            </button>
-            <button
-              (click)="save()"
-              [disabled]="!selectedIp || selectedIp === manualOptionValue"
-              class="shrink-0 grow bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <i class="fas fa-save"></i> {{ 'common.save' | t }}
-            </button>
-          </div>
-        </div>
-      }
-
-      @if (scanning) {
-        <p class="mt-2 text-sm text-cyan-300/80">
-          <i class="fas fa-spinner fa-spin"></i> {{ 'settings.scanning' | t }}<br>{{ 'settings.scanningHint' | t }}
-        </p>
-      } @else if (scanCompleted && mode === 'dropdown' && devices.length === 0) {
-        <p class="mt-2 text-sm text-cyan-300/80">{{ 'settings.noDevices' | t }}</p>
-      }
-
-      <div class="mt-6">
-        <label class="block mb-2" for="settings-language"><i class="fas fa-language me-2"></i> {{ 'settings.language.label' | t }}</label>
-        <select
-          id="settings-language"
-          [(ngModel)]="languagePreference"
-          (ngModelChange)="onLanguageChange($event)"
-          class="w-full max-w-full bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
-        >
-          <option value="auto">{{ 'settings.language.auto' | t }}</option>
-          @for (lang of availableLangs; track lang.id) {
-            <option [value]="lang.id">{{ langLabel(lang) }}</option>
           }
-        </select>
-      </div>
+        </div>
 
-      <div class="mt-6">
-        <p class="mb-2"><i class="fas fa-hard-drive me-2"></i> {{ 'settings.storageSection' | t }}</p>
-        @if (deviceState$ | async; as state) {
-          <button
-            type="button"
-            (click)="openStorageManager()"
-            [disabled]="!storageManagerEnabled(state)"
-            [appTooltip]="storageManagerEnabled(state) ? '' : ('settings.manageStorageDisabled' | t)"
-            class="w-full bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
-            <i class="fas fa-folder-open me-1"></i>{{ 'settings.manageStorage' | t }}
-          </button>
-        }
+        <div class="min-w-0 min-h-0 flex-1 flex flex-col overflow-hidden">
+          @if (activeSection === 'general') {
+            <div
+              role="tabpanel"
+              id="settings-panel-general"
+              aria-labelledby="settings-tab-general"
+              class="flex flex-col min-h-0 flex-1 overflow-hidden">
+              <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 [scrollbar-gutter:stable]">
+                <div class="space-y-2 mb-4 text-sm text-cyan-300/90">
+                  <p>{{ 'settings.help.generalIp' | t }}</p>
+                  <p>{{ 'settings.help.generalScan' | t }}</p>
+                </div>
+
+                <p class="mb-2"><i class="fas fa-wifi me-2"></i> {{ 'settings.deviceIp' | t }}</p>
+
+                @if (mode === 'manual') {
+                  <div class="flex flex-wrap flex-col sm:flex-row gap-2">
+                    <input
+                      [(ngModel)]="wledIp"
+                      [placeholder]="'settings.ipPlaceholder' | t"
+                      class="min-w-0 w-full sm:flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
+                    >
+                    <button
+                      type="button"
+                      (click)="scan()"
+                      [disabled]="scanning"
+                      class="shrink-0 bg-cyan-700 shadow-lg shadow-cyan-700/50 px-3 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      @if (scanning) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                      } @else {
+                        <i class="fas fa-search"></i>
+                      }
+                      {{ 'settings.scan' | t }}
+                    </button>
+                  </div>
+                } @else {
+                  <div class="flex flex-wrap flex-col sm:flex-row gap-2 max-w-full">
+                    <select
+                      [(ngModel)]="selectedIp"
+                      (change)="onDeviceSelected($any($event.target).value)"
+                      class="min-w-0 max-w-full w-full sm:flex-1 bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
+                    >
+                      @if (devices.length === 0) {
+                        <option value="" disabled>{{ 'settings.selectDevice' | t }}</option>
+                      }
+                      @for (device of devices; track device.ip) {
+                        <option [value]="device.ip">{{ formatDevice(device) }}</option>
+                      }
+                      <option [value]="manualOptionValue">{{ 'settings.enterIpManually' | t }}</option>
+                    </select>
+                    <button
+                      type="button"
+                      (click)="scan()"
+                      [disabled]="scanning"
+                      class="shrink-0 bg-cyan-700 shadow-lg shadow-cyan-700/50 px-3 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      @if (scanning) {
+                        <i class="fas fa-spinner fa-spin"></i>
+                      } @else {
+                        <i class="fas fa-search"></i>
+                      }
+                      {{ 'settings.scan' | t }}
+                    </button>
+                  </div>
+                }
+
+                @if (scanning) {
+                  <p class="mt-2 text-sm text-cyan-300/80">
+                    <i class="fas fa-spinner fa-spin"></i> {{ 'settings.scanning' | t }}<br>{{ 'settings.scanningHint' | t }}
+                  </p>
+                } @else if (scanCompleted && mode === 'dropdown' && devices.length === 0) {
+                  <p class="mt-2 text-sm text-cyan-300/80">{{ 'settings.noDevices' | t }}</p>
+                }
+
+                <div class="mt-6 pb-1">
+                  <label class="block mb-2" for="settings-language">
+                    <i class="fas fa-language me-2"></i> {{ 'settings.language.label' | t }}
+                  </label>
+                  <select
+                    id="settings-language"
+                    [(ngModel)]="languagePreference"
+                    (ngModelChange)="onLanguageChange($event)"
+                    class="w-full max-w-full bg-cyan-900 border border-cyan-700 p-2 rounded-lg"
+                  >
+                    <option value="auto">{{ 'settings.language.auto' | t }}</option>
+                    @for (lang of availableLangs; track lang.id) {
+                      <option [value]="lang.id">{{ langLabel(lang) }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="shrink-0 pt-3 flex justify-end border-t border-cyan-800/60 bg-cyan-950">
+                <button
+                  type="button"
+                  (click)="save()"
+                  [disabled]="mode === 'dropdown' && (!selectedIp || selectedIp === manualOptionValue)"
+                  class="bg-cyan-500 shadow-lg shadow-cyan-500/50 px-4 py-2 rounded cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <i class="fas fa-save"></i> {{ 'common.save' | t }}
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (activeSection === 'storage') {
+            <div
+              role="tabpanel"
+              id="settings-panel-storage"
+              aria-labelledby="settings-tab-storage"
+              class="flex flex-col min-h-0 flex-1 overflow-hidden">
+              @if (deviceState$ | async; as state) {
+                @if (storageManagerEnabled(state)) {
+                  <app-gif-storage-panel class="flex flex-col min-h-0 flex-1 overflow-hidden h-full" />
+                } @else {
+                  <p class="text-sm text-cyan-300/80">{{ 'settings.manageStorageDisabled' | t }}</p>
+                }
+              }
+            </div>
+          }
+        </div>
       </div>
     </div>
   `
@@ -143,9 +193,14 @@ export class SettingsComponent implements OnDestroy {
   scanCompleted = false;
   close!: (result?: unknown) => void;
   languagePreference: LanguagePreference = 'auto';
+  activeSection: SettingsSection = 'general';
   readonly availableLangs;
   readonly langLabel = langSelectLabel;
   readonly deviceState$: Observable<DevicePlaybackState>;
+  readonly sections: ReadonlyArray<{ id: SettingsSection; labelKey: string; icon: string }> = [
+    { id: 'general', labelKey: 'settings.nav.general', icon: 'fa-sliders' },
+    { id: 'storage', labelKey: 'settings.nav.storage', icon: 'fa-hard-drive' }
+  ];
 
   readonly manualOptionValue = MANUAL_OPTION_VALUE;
 
@@ -156,8 +211,7 @@ export class SettingsComponent implements OnDestroy {
     protected wledService: WledService,
     private discovery: WledDiscoveryService,
     private languagePrefs: LanguagePreferenceService,
-    private t: TranslocoService,
-    private modal: ModalService
+    private t: TranslocoService
   ) {
     this.wledIp = wledService.getWledIp() || '';
     this.availableLangs = languagePrefs.availableLangs;
@@ -169,16 +223,37 @@ export class SettingsComponent implements OnDestroy {
     this.stopScan();
   }
 
+  selectSection(section: SettingsSection): void {
+    this.activeSection = section;
+  }
+
+  onTabKeydown(event: KeyboardEvent, index: number): void {
+    const last = this.sections.length - 1;
+    let next = index;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      next = index === last ? 0 : index + 1;
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      next = index === 0 ? last : index - 1;
+    } else if (event.key === 'Home') {
+      next = 0;
+    } else if (event.key === 'End') {
+      next = last;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    this.selectSection(this.sections[next].id);
+    queueMicrotask(() => {
+      document.getElementById(`settings-tab-${this.sections[next].id}`)?.focus();
+    });
+  }
+
   onLanguageChange(preference: LanguagePreference): void {
     this.languagePrefs.setPreference(preference);
   }
 
   storageManagerEnabled(state: DevicePlaybackState): boolean {
     return !!this.wledService.getWledIp() && state.reachable;
-  }
-
-  async openStorageManager(): Promise<void> {
-    await this.modal.open(GifStorageModalComponent);
   }
 
   scan(): void {
