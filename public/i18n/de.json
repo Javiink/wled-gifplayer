@@ -6,7 +6,8 @@
     "help": "Hilfe",
     "share": "Teilen",
     "copied": "Kopiert!",
-    "copyFailed": "Kopieren fehlgeschlagen"
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "cancel": "Abbrechen"
   },
   "nav": {
     "aria": "Hauptnavigation",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Sprache",
       "auto": "Automatisch (Gerätesprache)"
+    },
+    "storageSection": "Gerätespeicher",
+    "manageStorage": "Geräte-GIFs verwalten",
+    "manageStorageDisabled": "IP des Geräts setzen und warten, bis die Verbindung aktiv ist.",
+    "nav": {
+      "general": "Allgemein",
+      "storage": "Speicherverwaltung",
+      "backup": "Sicherung"
+    },
+    "help": {
+      "generalIp": "Gib die IP der WLED-v16.0.0+-2D-Matrix ein, die du steuern möchtest.",
+      "generalScan": "Mit „Scannen“ suchst du kompatible Geräte im lokalen Netzwerk. Eine bekannte WLED-IP zuerst eingeben (muss keine Matrix sein) beschleunigt die Suche."
+    },
+    "backup": {
+      "help": "Exportieren oder importieren Sie alle App-Daten in diesem Browser: Favoriten, Playlists, Geräte-IP, Sprache und gesperrte GIFs.",
+      "replaceWarning": "Import ersetzt alle vorhandenen Daten in diesem Browser. Es wird nichts zusammengeführt.",
+      "exportTitle": "Exportieren",
+      "exportHelp": "Laden Sie eine JSON-Datei herunter, die Sie später in einem anderen Browser öffnen können.",
+      "export": "Konfiguration exportieren",
+      "importTitle": "Importieren",
+      "importHelp": "Wählen Sie eine zuvor exportierte Sicherungsdatei. Aktuelle Daten werden zuerst gelöscht.",
+      "import": "Konfiguration importieren",
+      "importConfirm": "Dadurch werden Favoriten, Playlists, Geräte-IP, Sprache und gesperrte GIFs in diesem Browser dauerhaft ersetzt. Fortfahren?",
+      "chooseFile": "Datei wählen…",
+      "importSuccess": "Konfiguration erfolgreich importiert.",
+      "errorNotJson": "Die Datei ist kein gültiges JSON. Es wurde nichts importiert.",
+      "errorInvalid": "Die Datei ist keine gültige Sicherung. Es wurde nichts importiert.",
+      "errorUnsupportedVersion": "Diese Sicherungsversion wird nicht unterstützt. Es wurde nichts importiert."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Strom",
     "play": "Wiedergeben",
     "pause": "Pause"
+  },
+  "deviceStatus": {
+    "aria": "Gerätestatus",
+    "connected": "Verbunden",
+    "disconnected": "Getrennt",
+    "noDevice": "Kein Gerät",
+    "openSettings": "Einstellungen öffnen, um die IP festzulegen oder zu suchen",
+    "version": "WLED {{version}}",
+    "storageAria": "Gerätespeicher {{percent}} Prozent. Speichermanager öffnen."
   },
   "playlist": {
     "name": "Name",
@@ -114,6 +152,28 @@
       "p2": "Du kannst diese Richtlinie deaktivieren, indem du auf das Website-Einstellungen-Symbol (links in der URL-Leiste) klickst > Website-Einstellungen > Unsichere Inhalte > Zulassen und die Seite anschließend neu lädst.",
       "whyTitle": "Warum wird das blockiert? Ist es sicher, den Inhalt zuzulassen?",
       "p3": "Da du diese Anwendung aus einem sicheren HTTPS-Kontext (GitHub Pages) lädst und sie dein WLED-Gerät über unsicheres HTTP erreichen will (ohne SSL-Zertifikat), blockiert der Browser die Anfragen. Wenn du diese Funktion deaktivierst, darf die App dein Gerät erreichen. In diesem Kontext ist das sicher – aber du solltest das nicht überall tun, wenn du die Auswirkungen nicht kennst."
-    }
+    },
+    "gifDeleteFailed": "GIF konnte nicht vom Gerät gelöscht werden."
+  },
+  "storageManager": {
+    "title": "GIF-Speicher",
+    "evictionHelp": "Bei wenig Speicher können ungenutzte GIFs aus dieser App automatisch gelöscht werden (bevorzugt solche außerhalb von Favoriten/Playlists). Externe und gesperrte GIFs werden nie automatisch gelöscht. Sperren hält sie auf dem Gerät für schnellere Wiedergabe.",
+    "lockLegendOpen": "Entsperrt: kann automatisch gelöscht werden",
+    "lockLegendClosed": "Gesperrt: nie automatisch gelöscht",
+    "loading": "Gerätedateien werden geladen…",
+    "loadError": "Dateien vom Gerät konnten nicht geladen werden.",
+    "empty": "Keine GIF-Dateien auf dem Gerät.",
+    "usageLabel": "Speicher",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Belegt {{used}} KB / {{total}} KB insgesamt",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Vor Auto-Löschen schützen",
+    "unlock": "Auto-Löschen erlauben",
+    "delete": "Vom Gerät löschen",
+    "wipe": "Entsperrte GIFs bereinigen",
+    "wipeHint": "Meist unnötig: GIFs werden automatisch bereinigt, wenn kein Speicherplatz für ein neues vorhanden ist.",
+    "wipeWarning": "Alle entsperrten GIFs, die diese App auf das Gerät gelegt hat, werden gelöscht. GIFs aus anderen Quellen bleiben. Das kann dauern. Gesperrte und das aktuell laufende GIF bleiben.",
+    "wipeConfirm": "Alle löschen",
+    "deviceGifs": "GIFs auf dem Gerät"
   }
 }

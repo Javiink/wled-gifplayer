@@ -6,7 +6,8 @@
     "help": "Aiuto",
     "share": "Condividi",
     "copied": "Copiato!",
-    "copyFailed": "Copia non riuscita"
+    "copyFailed": "Copia non riuscita",
+    "cancel": "Annulla"
   },
   "nav": {
     "aria": "Navigazione principale",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Lingua",
       "auto": "Automatica (lingua del dispositivo)"
+    },
+    "storageSection": "Archiviazione del dispositivo",
+    "manageStorage": "Gestisci i GIF del dispositivo",
+    "manageStorageDisabled": "Imposta l'IP del dispositivo e attendi che la connessione sia attiva.",
+    "nav": {
+      "general": "Generale",
+      "storage": "Gestione archiviazione",
+      "backup": "Backup"
+    },
+    "help": {
+      "generalIp": "Inserisci l’IP della matrice 2D WLED v16.0.0+ da controllare.",
+      "generalScan": "Usa «Cerca» per trovare dispositivi compatibili sulla rete locale. Inserire prima l’IP di un WLED noto (non deve essere una matrice) velocizza la ricerca."
+    },
+    "backup": {
+      "help": "Esporta o importa tutti i dati dell'app in questo browser: preferiti, playlist, IP del dispositivo, lingua e GIF bloccate.",
+      "replaceWarning": "L'importazione sostituisce tutti i dati esistenti in questo browser. Nulla viene unito.",
+      "exportTitle": "Esporta",
+      "exportHelp": "Scarica un file JSON che potrai aprire più tardi in un altro browser.",
+      "export": "Esporta configurazione",
+      "importTitle": "Importa",
+      "importHelp": "Scegli un file di backup esportato in precedenza. I dati attuali verranno eliminati prima.",
+      "import": "Importa configurazione",
+      "importConfirm": "Questo sostituirà in modo permanente preferiti, playlist, IP del dispositivo, lingua e GIF bloccate in questo browser. Continuare?",
+      "chooseFile": "Scegli file…",
+      "importSuccess": "Configurazione importata correttamente.",
+      "errorNotJson": "Il file non è un JSON valido. Non è stato importato nulla.",
+      "errorInvalid": "Il file non è un backup valido. Non è stato importato nulla.",
+      "errorUnsupportedVersion": "Questa versione di backup non è supportata. Non è stato importato nulla."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Alimentazione",
     "play": "Riproduci",
     "pause": "Pausa"
+  },
+  "deviceStatus": {
+    "aria": "Stato del dispositivo",
+    "connected": "Connesso",
+    "disconnected": "Disconnesso",
+    "noDevice": "Nessun dispositivo",
+    "openSettings": "Apri le impostazioni per impostare l'IP o cercare il dispositivo",
+    "version": "WLED {{version}}",
+    "storageAria": "Archiviazione del dispositivo al {{percent}} percento. Apri il gestore di archiviazione."
   },
   "playlist": {
     "name": "Nome",
@@ -114,6 +152,28 @@
       "p2": "Puoi disattivare questa politica cliccando sull’icona delle impostazioni del sito (a sinistra della barra URL) > Impostazioni sito > Contenuti non sicuri > Consenti, quindi aggiorna la pagina.",
       "whyTitle": "Perché viene bloccato? È sicuro consentire il contenuto?",
       "p3": "Poiché carichi questa applicazione da un contesto HTTPS sicuro (GitHub Pages) e lei tenta di raggiungere il dispositivo WLED in HTTP non sicuro (senza certificato SSL), il browser blocca le richieste. Disattivando questa funzione permetti all’app di comunicare con il dispositivo. In questo contesto è sicuro, ma non dovresti farlo ovunque se non sai cosa potrebbe comportare."
-    }
+    },
+    "gifDeleteFailed": "Impossibile eliminare il GIF dal dispositivo."
+  },
+  "storageManager": {
+    "title": "Archiviazione GIF",
+    "evictionHelp": "Se lo spazio è scarso, l’app può eliminare automaticamente GIF inutilizzati di questa app (preferendo quelli fuori da preferiti/playlist). GIF esterni e bloccati non vengono mai eliminati automaticamente. Il blocco li tiene sul dispositivo per una riproduzione più rapida.",
+    "lockLegendOpen": "Sbloccato: può essere eliminato automaticamente",
+    "lockLegendClosed": "Bloccato: mai eliminato automaticamente",
+    "loading": "Caricamento file del dispositivo…",
+    "loadError": "Impossibile caricare i file dal dispositivo.",
+    "empty": "Nessun file GIF sul dispositivo.",
+    "usageLabel": "Archiviazione",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Occupato {{used}} KB / {{total}} KB totali",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Proteggi dalla cancellazione automatica",
+    "unlock": "Consenti cancellazione automatica",
+    "delete": "Elimina dal dispositivo",
+    "wipe": "Pulisci GIF sbloccati",
+    "wipeHint": "Di solito non serve: i GIF vengono puliti automaticamente quando non c'è spazio per riprodurne uno nuovo.",
+    "wipeWarning": "Verranno eliminati tutti i GIF sbloccati che questa app ha messo sul dispositivo. Quelli di altre fonti restano. Può richiedere tempo. Restano i bloccati e quello in riproduzione.",
+    "wipeConfirm": "Elimina tutti",
+    "deviceGifs": "GIF sul dispositivo"
   }
 }

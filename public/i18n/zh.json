@@ -6,7 +6,8 @@
     "help": "帮助",
     "share": "分享",
     "copied": "已复制！",
-    "copyFailed": "复制失败"
+    "copyFailed": "复制失败",
+    "cancel": "取消"
   },
   "nav": {
     "aria": "主导航",
@@ -39,6 +40,34 @@
     "language": {
       "label": "语言",
       "auto": "自动（设备语言）"
+    },
+    "storageSection": "设备存储",
+    "manageStorage": "管理设备上的 GIF",
+    "manageStorageDisabled": "请先设置设备 IP，并等待连接处于活动状态。",
+    "nav": {
+      "general": "常规",
+      "storage": "存储管理",
+      "backup": "备份"
+    },
+    "help": {
+      "generalIp": "输入要控制的 WLED v16.0.0+ 二维矩阵设备的 IP。",
+      "generalScan": "使用「扫描」在本机局域网查找兼容设备。先填入已知 WLED 的 IP（不必是矩阵）可加快扫描。"
+    },
+    "backup": {
+      "help": "导出或导入此浏览器中的所有应用数据：收藏、播放列表、设备 IP、语言和已锁定的 GIF。",
+      "replaceWarning": "导入会替换此浏览器中的所有现有数据，不会合并。",
+      "exportTitle": "导出",
+      "exportHelp": "下载一个之后可在其他浏览器打开的 JSON 文件。",
+      "export": "导出配置",
+      "importTitle": "导入",
+      "importHelp": "选择之前导出的备份文件。当前数据会先被删除。",
+      "import": "导入配置",
+      "importConfirm": "这将永久替换此浏览器中的收藏、播放列表、设备 IP、语言和已锁定的 GIF。继续？",
+      "chooseFile": "选择文件…",
+      "importSuccess": "配置已成功导入。",
+      "errorNotJson": "文件不是有效的 JSON。未导入任何内容。",
+      "errorInvalid": "文件不是有效的备份。未导入任何内容。",
+      "errorUnsupportedVersion": "不支持此备份版本。未导入任何内容。"
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "电源",
     "play": "播放",
     "pause": "暂停"
+  },
+  "deviceStatus": {
+    "aria": "设备状态",
+    "connected": "已连接",
+    "disconnected": "未连接",
+    "noDevice": "无设备",
+    "openSettings": "打开设置以填写 IP 或扫描设备",
+    "version": "WLED {{version}}",
+    "storageAria": "设备存储 {{percent}} 百分比。打开存储管理器。"
   },
   "playlist": {
     "name": "名称",
@@ -114,6 +152,28 @@
       "p2": "你可以尝试关闭该策略：点击网址栏左侧的网站设置图标 > 网站设置 > 不安全内容 > 允许，然后刷新页面。",
       "whyTitle": "为什么会被拦截？允许内容安全吗？",
       "p3": "由于你是从安全的 HTTPS 环境（GitHub Pages）加载本应用，而它需要通过不安全的 HTTP（设备没有 SSL 证书）访问你的 WLED 设备，浏览器会阻止这些请求。关闭该功能后，应用即可与设备通信。在此场景下是安全的，但如果你不清楚影响范围，请不要在其他网站随意这样做。"
-    }
+    },
+    "gifDeleteFailed": "无法从设备删除该 GIF。"
+  },
+  "storageManager": {
+    "title": "GIF 存储",
+    "evictionHelp": "空间不足时，应用可能自动删除来自此应用的未使用 GIF（优先删不在收藏/播放列表中的）。外部和已锁定的 GIF 不会自动删除。锁定可保留在设备上以加快播放。",
+    "lockLegendOpen": "未锁定：可能被自动删除以释放空间",
+    "lockLegendClosed": "已锁定：绝不会自动删除",
+    "loading": "正在加载设备文件…",
+    "loadError": "无法从设备加载文件。",
+    "empty": "设备上没有 GIF 文件。",
+    "usageLabel": "存储",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "已用 {{used}} KB / 共 {{total}} KB",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "防止自动删除",
+    "unlock": "允许自动删除",
+    "delete": "从设备删除",
+    "wipe": "清理未锁定的 GIF",
+    "wipeHint": "通常不必操作：没有空间播放新 GIF 时会自动清理。",
+    "wipeWarning": "将删除本应用放到设备上的所有未锁定 GIF。其他来源的 GIF 会保留。可能需要一些时间。已锁定和正在播放的会保留。",
+    "wipeConfirm": "全部删除",
+    "deviceGifs": "设备上的 GIF"
   }
 }

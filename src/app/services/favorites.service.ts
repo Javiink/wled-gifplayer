@@ -44,4 +44,18 @@ export class FavoritesService {
       this.addFavorite(gif);
     }
   }
+
+  /** Replace the entire favorites list (import/backup). Dedupes by file. */
+  replaceAll(gifs: GifFile[]): void {
+    const seen = new Set<string>();
+    const unique: GifFile[] = [];
+    for (const gif of gifs) {
+      if (!gif?.file || seen.has(gif.file)) {
+        continue;
+      }
+      seen.add(gif.file);
+      unique.push(gif);
+    }
+    this.saveFavorites(unique);
+  }
 }

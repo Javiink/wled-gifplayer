@@ -16,14 +16,25 @@ import { Subscription } from 'rxjs';
   selector: 'app-modal',
   standalone: true,
   host: {
-    '[attr.dir]': 'dir'
+    '[attr.dir]': 'dir',
+    class: 'contents'
   },
   template: `
-    <div class="relative max-w-[100vw] max-h-[100vh] p-5 inset-0 flex items-center justify-center z-50">
-      <div class="relative rounded p-6 max-w-full bg-cyan-950 ring ring-cyan-600 shadow-xl shadow-cyan-600/50">
+    <div
+      class="relative max-w-[100vw] max-h-[100dvh] p-3 sm:p-5 inset-0 flex items-center justify-center z-50"
+      [class.h-full]="fullHeightMobile"
+      [class.max-sm:items-stretch]="fullHeightMobile">
+      <div
+        class="relative rounded p-4 sm:p-6 max-w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-2.5rem)]
+               flex flex-col min-h-0
+               bg-cyan-950 ring ring-cyan-600 shadow-xl shadow-cyan-600/50"
+        [class.overflow-y-auto]="!fullHeightMobile"
+        [class.overflow-hidden]="fullHeightMobile"
+        [class.max-sm:h-full]="fullHeightMobile"
+        [class.max-sm:w-full]="fullHeightMobile">
         <button
           type="button"
-          class="absolute top-1.5 end-1.5 p-1 aspect-square border border-gray-400 rounded-full leading-0 cursor-pointer"
+          class="absolute top-1.5 end-1.5 p-1 aspect-square border border-gray-400 rounded-full leading-0 cursor-pointer z-10"
           (click)="closeModal()"
         ><i class="fas fa-times text-gray-400 leading-0!"></i></button>
         <ng-template #modalContent></ng-template>
@@ -36,6 +47,8 @@ export class ModalComponent implements AfterViewInit, OnDestroy {
   @Input() innerComponent!: Type<any>;
   @Input() innerData?: any;
   @Input() closeFn!: (result?: any) => void;
+  /** When true, the shell fills the viewport height on small screens (with margins). */
+  @Input() fullHeightMobile = false;
 
   dir: Direction = 'ltr';
 

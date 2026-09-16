@@ -6,7 +6,8 @@
     "help": "Help",
     "share": "Delen",
     "copied": "Gekopieerd!",
-    "copyFailed": "Kopiëren mislukt"
+    "copyFailed": "Kopiëren mislukt",
+    "cancel": "Annuleren"
   },
   "nav": {
     "aria": "Hoofdnavigatie",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Taal",
       "auto": "Automatisch (apparaattaal)"
+    },
+    "storageSection": "Apparaatopslag",
+    "manageStorage": "Apparaat-GIFs beheren",
+    "manageStorageDisabled": "Stel het IP van het apparaat in en wacht tot de verbinding actief is.",
+    "nav": {
+      "general": "Algemeen",
+      "storage": "Opslagbeheer",
+      "backup": "Back-up"
+    },
+    "help": {
+      "generalIp": "Voer het IP in van de WLED v16.0.0+ 2D-matrix die je wilt bedienen.",
+      "generalScan": "Gebruik «Scannen» om compatibele apparaten op het lokale netwerk te vinden. Vul eerst een bekend WLED-IP in (hoeft geen matrix te zijn) om het zoeken te versnellen."
+    },
+    "backup": {
+      "help": "Exporteer of importeer alle app-gegevens in deze browser: favorieten, playlists, apparaat-IP, taal en vergrendelde GIFs.",
+      "replaceWarning": "Importeren vervangt alle bestaande gegevens in deze browser. Er wordt niets samengevoegd.",
+      "exportTitle": "Exporteren",
+      "exportHelp": "Download een JSON-bestand dat je later in een andere browser kunt openen.",
+      "export": "Configuratie exporteren",
+      "importTitle": "Importeren",
+      "importHelp": "Kies een eerder geëxporteerd back-upbestand. Huidige gegevens worden eerst verwijderd.",
+      "import": "Configuratie importeren",
+      "importConfirm": "Dit vervangt permanent favorieten, playlists, apparaat-IP, taal en vergrendelde GIFs in deze browser. Doorgaan?",
+      "chooseFile": "Bestand kiezen…",
+      "importSuccess": "Configuratie succesvol geïmporteerd.",
+      "errorNotJson": "Het bestand is geen geldige JSON. Er is niets geïmporteerd.",
+      "errorInvalid": "Het bestand is geen geldige back-up. Er is niets geïmporteerd.",
+      "errorUnsupportedVersion": "Deze back-upversie wordt niet ondersteund. Er is niets geïmporteerd."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Voeding",
     "play": "Afspelen",
     "pause": "Pauzeren"
+  },
+  "deviceStatus": {
+    "aria": "Apparaatstatus",
+    "connected": "Verbonden",
+    "disconnected": "Niet verbonden",
+    "noDevice": "Geen apparaat",
+    "openSettings": "Open instellingen om het IP in te stellen of te zoeken",
+    "version": "WLED {{version}}",
+    "storageAria": "Apparaatopslag {{percent}} procent. Opslagbeheer openen."
   },
   "playlist": {
     "name": "Naam",
@@ -114,6 +152,28 @@
       "p2": "Je kunt dit beleid uitschakelen via het site-instellingenpictogram (links van de URL-balk) > Site-instellingen > Onveilige inhoud > Toestaan, en daarna de pagina vernieuwen.",
       "whyTitle": "Waarom wordt dit geblokkeerd? Is het veilig om de inhoud toe te staan?",
       "p3": "Omdat je deze app laadt vanuit een beveiligde HTTPS-context (GitHub Pages) en die probeert je WLED-apparaat te bereiken via onveilige HTTP (zonder SSL-certificaat), blokkeert de browser de verzoeken. Door deze functie uit te schakelen laat je de app met je apparaat communiceren. In deze context is dat veilig, maar doe dit niet overal als je niet weet wat de gevolgen kunnen zijn."
-    }
+    },
+    "gifDeleteFailed": "Kon de GIF niet van het apparaat verwijderen."
+  },
+  "storageManager": {
+    "title": "GIF-opslag",
+    "evictionHelp": "Bij weinig ruimte kan de app ongebruikte GIFs van deze app automatisch verwijderen (bij voorkeur buiten favorieten/afspeellijsten). Externe en vergrendelde GIFs worden nooit automatisch verwijderd. Vergrendelen houdt ze op het apparaat voor snellere weergave.",
+    "lockLegendOpen": "Ontgrendeld: mag automatisch worden verwijderd",
+    "lockLegendClosed": "Vergrendeld: nooit automatisch verwijderd",
+    "loading": "Apparaatbestanden laden…",
+    "loadError": "Kon bestanden van het apparaat niet laden.",
+    "empty": "Geen GIF-bestanden op het apparaat.",
+    "usageLabel": "Opslag",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Bezet {{used}} KB / {{total}} KB totaal",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Beschermen tegen automatisch wissen",
+    "unlock": "Automatisch wissen toestaan",
+    "delete": "Van apparaat verwijderen",
+    "wipe": "Ontgrendelde GIFs opschonen",
+    "wipeHint": "Meestal niet nodig: GIFs worden automatisch opgeruimd wanneer er geen ruimte is om een nieuwe af te spelen.",
+    "wipeWarning": "Alle ontgrendelde GIFs die deze app op het apparaat heeft gezet, worden verwijderd. GIFs van andere bronnen blijven. Dit kan even duren. Vergrendelde en de huidige blijven behouden.",
+    "wipeConfirm": "Alles verwijderen",
+    "deviceGifs": "GIFs op het apparaat"
   }
 }

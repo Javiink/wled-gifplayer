@@ -7,7 +7,7 @@ import { TPipe } from '../i18n/t.pipe';
   imports: [TPipe],
   template: `
     <div
-      class="fixed inset-0 z-30 flex flex-col items-center justify-center gap-4
+      class="fixed inset-0 z-[1100] flex flex-col items-center justify-center gap-4
              bg-slate-950/80 pointer-events-auto"
       role="status"
       aria-live="polite"

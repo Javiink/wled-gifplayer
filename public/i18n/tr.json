@@ -6,7 +6,8 @@
     "help": "Yardım",
     "share": "Paylaş",
     "copied": "Kopyalandı!",
-    "copyFailed": "Kopyalanamadı"
+    "copyFailed": "Kopyalanamadı",
+    "cancel": "İptal"
   },
   "nav": {
     "aria": "Ana gezinme",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Dil",
       "auto": "Otomatik (cihaz dili)"
+    },
+    "storageSection": "Cihaz depolama",
+    "manageStorage": "Cihaz GIF'lerini yönet",
+    "manageStorageDisabled": "Cihaz IP'sini ayarlayın ve bağlantı aktif olana kadar bekleyin.",
+    "nav": {
+      "general": "Genel",
+      "storage": "Depolama yöneticisi",
+      "backup": "Yedek"
+    },
+    "help": {
+      "generalIp": "Kontrol etmek istediğiniz WLED v16.0.0+ 2D matrisin IP adresini girin.",
+      "generalScan": "Yerel ağda uyumlu cihazları bulmak için «Tara»yı kullanın. Önce bilinen bir WLED IP’si girmek (matris olması gerekmez) aramayı hızlandırır."
+    },
+    "backup": {
+      "help": "Bu tarayıcıdaki tüm uygulama verilerini dışa veya içe aktarın: favoriler, oynatma listeleri, cihaz IP’si, dil ve kilitli GIF’ler.",
+      "replaceWarning": "İçe aktarma bu tarayıcıdaki tüm mevcut verilerin yerini alır. Birleştirme yapılmaz.",
+      "exportTitle": "Dışa aktar",
+      "exportHelp": "Daha sonra başka bir tarayıcıda açabileceğiniz bir JSON dosyası indirin.",
+      "export": "Yapılandırmayı dışa aktar",
+      "importTitle": "İçe aktar",
+      "importHelp": "Daha önce dışa aktarılmış bir yedek dosyası seçin. Mevcut veriler önce silinir.",
+      "import": "Yapılandırmayı içe aktar",
+      "importConfirm": "Bu, bu tarayıcıdaki favorileri, oynatma listelerini, cihaz IP’sini, dili ve kilitli GIF’leri kalıcı olarak değiştirir. Devam edilsin mi?",
+      "chooseFile": "Dosya seç…",
+      "importSuccess": "Yapılandırma başarıyla içe aktarıldı.",
+      "errorNotJson": "Dosya geçerli bir JSON değil. Hiçbir şey içe aktarılmadı.",
+      "errorInvalid": "Dosya geçerli bir yedek değil. Hiçbir şey içe aktarılmadı.",
+      "errorUnsupportedVersion": "Bu yedek sürümü desteklenmiyor. Hiçbir şey içe aktarılmadı."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Güç",
     "play": "Oynat",
     "pause": "Duraklat"
+  },
+  "deviceStatus": {
+    "aria": "Cihaz durumu",
+    "connected": "Bağlı",
+    "disconnected": "Bağlı değil",
+    "noDevice": "Cihaz yok",
+    "openSettings": "IP girmek veya taramak için ayarları aç",
+    "version": "WLED {{version}}",
+    "storageAria": "Cihaz depolaması yüzde {{percent}}. Depolama yöneticisini aç."
   },
   "playlist": {
     "name": "Ad",
@@ -114,6 +152,28 @@
       "p2": "URL çubuğunun solundaki site ayarları simgesine tıklayıp > Site ayarları > Güvenli olmayan içerik > İzin ver seçeneğini kullanarak bu politikayı kapatmayı deneyebilir, ardından sayfayı yenileyebilirsiniz.",
       "whyTitle": "Neden engelleniyor? İçeriğe izin vermek güvenli mi?",
       "p3": "Bu uygulamayı güvenli bir HTTPS bağlamından (GitHub Pages) yüklediğiniz ve uygulama SSL sertifikası olmayan güvensiz HTTP üzerinden WLED cihazınıza erişmeye çalıştığı için tarayıcı istekleri engeller. Bu özelliği kapatarak uygulamanın cihazınıza ulaşmasına izin vermiş olursunuz. Bu bağlamda güvenlidir; ancak etkisini bilmiyorsanız her yerde böyle yapmamalısınız."
-    }
+    },
+    "gifDeleteFailed": "GIF cihazdan silinemedi."
+  },
+  "storageManager": {
+    "title": "GIF depolama",
+    "evictionHelp": "Alan azaldığında uygulama, bu uygulamadan gelen kullanılmayan GIF’leri otomatik silebilir (favori/listede olmayanları tercih eder). Harici ve kilitli GIF’ler asla otomatik silinmez. Kilitlemek, daha hızlı oynatma için onları cihazda tutar.",
+    "lockLegendOpen": "Kilitsiz: alan açmak için otomatik silinebilir",
+    "lockLegendClosed": "Kilitli: asla otomatik silinmez",
+    "loading": "Cihaz dosyaları yükleniyor…",
+    "loadError": "Cihaz dosyaları yüklenemedi.",
+    "empty": "Cihazda GIF dosyası yok.",
+    "usageLabel": "Depolama",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Dolu {{used}} KB / toplam {{total}} KB",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Otomatik silmeden koru",
+    "unlock": "Otomatik silmeye izin ver",
+    "delete": "Cihazdan sil",
+    "wipe": "Kilitsiz GIF'leri temizle",
+    "wipeHint": "Genelde gerekmez: yeni bir GIF oynatmak için yer kalmadığında dosyalar otomatik temizlenir.",
+    "wipeWarning": "Bu uygulamanın cihaza koyduğu tüm kilitsiz GIF'ler silinecek. Diğer kaynaklardakiler korunur. Zaman alabilir. Kilitliler ve şu an oynatılan korunur.",
+    "wipeConfirm": "Tümünü sil",
+    "deviceGifs": "Cihazdaki GIF’ler"
   }
 }

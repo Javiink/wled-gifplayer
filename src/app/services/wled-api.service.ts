@@ -5,6 +5,7 @@ import { catchError, map, switchMap } from 'rxjs/operators';
 import { DeviceFileExists, interpretExistsResponse } from './device-file-exists';
 import {
   DeviceFile,
+  DeviceInfo,
   FilesystemInfo,
   WledPresetsFile,
   WledState
@@ -62,14 +63,30 @@ export class WledApiService {
     return this.http.post<void>(`http://${ip}/json/state`, payload);
   }
 
-  getFilesystemInfo(ip: string): Observable<FilesystemInfo> {
-    return this.http.get<{ fs?: { u?: number; t?: number } }>(`http://${ip}/json/info`).pipe(
+  getInfo(ip: string): Observable<DeviceInfo> {
+    return this.http.get<{
+      name?: string;
+      ver?: string;
+      fs?: { u?: number; t?: number };
+    }>(`http://${ip}/json/info`).pipe(
       map(info => {
         const usedKb = info.fs?.u ?? 0;
         const totalKb = info.fs?.t ?? 0;
-        return { usedKb, totalKb, freeBytes: Math.max(0, (totalKb - usedKb) * 1024) };
+        return {
+          name: info.name?.trim() || 'WLED',
+          version: typeof info.ver === 'string' ? info.ver : '',
+          fs: {
+            usedKb,
+            totalKb,
+            freeBytes: Math.max(0, (totalKb - usedKb) * 1024)
+          }
+        };
       })
     );
+  }
+
+  getFilesystemInfo(ip: string): Observable<FilesystemInfo> {
+    return this.getInfo(ip).pipe(map(info => info.fs));
   }
 
   /** Lists user files on the device. Resolves to null when the device cannot be listed. */

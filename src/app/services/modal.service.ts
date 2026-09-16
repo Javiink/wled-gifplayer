@@ -5,17 +5,26 @@ import { ComponentPortal } from '@angular/cdk/portal';
 import { Subject, firstValueFrom, Subscription } from 'rxjs';
 import { ModalComponent } from '../components/modal.component';
 
+export type ModalOpenOptions = {
+  /** Make the shell fill the viewport height on small screens. */
+  fullHeightMobile?: boolean;
+};
+
 @Injectable({ providedIn: 'root' })
 export class ModalService {
   private readonly directionality = inject(Directionality);
 
   constructor(private overlay: Overlay, private injector: Injector) { }
 
-  async open<T, R = any>(component: Type<T>, data?: Partial<T>): Promise<R | undefined> {
+  async open<T, R = any>(
+    component: Type<T>,
+    data?: Partial<T>,
+    options?: ModalOpenOptions
+  ): Promise<R | undefined> {
     const overlayRef = this.overlay.create({
       hasBackdrop: true,
       backdropClass: 'bg-black/60',
-      panelClass: 'modal-panel',
+      panelClass: options?.fullHeightMobile ? ['modal-panel', 'modal-panel--full-mobile'] : 'modal-panel',
       disposeOnNavigation: true,
       direction: this.directionality.value,
       positionStrategy: this.overlay.position().global().centerHorizontally().centerVertically()
@@ -40,6 +49,7 @@ export class ModalService {
 
     containerRef.instance.innerComponent = component;
     containerRef.instance.innerData = data;
+    containerRef.instance.fullHeightMobile = !!options?.fullHeightMobile;
     containerRef.instance.closeFn = (result?: R) => settle(result);
 
     // Keep an already-open modal in sync when language (and thus dir) changes inside it.

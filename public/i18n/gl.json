@@ -6,7 +6,8 @@
     "help": "Axuda",
     "share": "Compartir",
     "copied": "Copiado!",
-    "copyFailed": "Non se puido copiar"
+    "copyFailed": "Non se puido copiar",
+    "cancel": "Cancelar"
   },
   "nav": {
     "aria": "Navegación principal",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Idioma",
       "auto": "Automático (idioma do dispositivo)"
+    },
+    "storageSection": "Almacenamento do dispositivo",
+    "manageStorage": "Xestionar GIFs do dispositivo",
+    "manageStorageDisabled": "Configura o IP do dispositivo e espera a que a conexión estea activa.",
+    "nav": {
+      "general": "Xeral",
+      "storage": "Xestor de almacenamento",
+      "backup": "Copia de seguridade"
+    },
+    "help": {
+      "generalIp": "Introduce a IP do dispositivo WLED v16.0.0+ en matriz 2D que queres controlar.",
+      "generalScan": "Usa \"Buscar\" para atopar dispositivos compatibles na rede local. Se introduces antes a IP dun WLED coñecido (non ten que ser matriz), a busca será máis rápida."
+    },
+    "backup": {
+      "help": "Exporta ou importa todos os datos da app neste navegador: favoritos, playlists, IP do dispositivo, idioma e GIFs protexidos.",
+      "replaceWarning": "Importar substitúe todos os datos existentes neste navegador. Non se fusiona nada.",
+      "exportTitle": "Exportar",
+      "exportHelp": "Descarga un ficheiro JSON que poderás abrir máis tarde noutro navegador.",
+      "export": "Exportar configuración",
+      "importTitle": "Importar",
+      "importHelp": "Escolle un ficheiro de copia exportado antes. Os datos actuais eliminaranse primeiro.",
+      "import": "Importar configuración",
+      "importConfirm": "Isto substituirá de forma permanente favoritos, playlists, IP do dispositivo, idioma e GIFs protexidos neste navegador. Continuar?",
+      "chooseFile": "Escoller ficheiro…",
+      "importSuccess": "Configuración importada correctamente.",
+      "errorNotJson": "O ficheiro non é un JSON válido. Non se importou nada.",
+      "errorInvalid": "O ficheiro non é unha copia de seguridade válida. Non se importou nada.",
+      "errorUnsupportedVersion": "Esta versión de copia non é compatible. Non se importou nada."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Acendido",
     "play": "Reproducir",
     "pause": "Pausar"
+  },
+  "deviceStatus": {
+    "aria": "Estado do dispositivo",
+    "connected": "Conectado",
+    "disconnected": "Desconectado",
+    "noDevice": "Sen dispositivo",
+    "openSettings": "Abrir os axustes para indicar o IP ou buscar o dispositivo",
+    "version": "WLED {{version}}",
+    "storageAria": "Almacenamento do dispositivo ao {{percent}} por cento. Abrir o xestor de almacenamento."
   },
   "playlist": {
     "name": "Nome",
@@ -114,6 +152,28 @@
       "p2": "Podes desactivar esa política facendo clic na icona de axustes do sitio (á esquerda da barra de URL) > Configuración do sitio > Contido non seguro > Permitir, e despois actualizar a páxina.",
       "whyTitle": "Por que se bloquea? É seguro permitir o contido?",
       "p3": "Como estás cargando esta aplicación desde un contexto seguro HTTPS (GitHub Pages) e ela intenta alcanzar o teu dispositivo WLED nun contexto HTTP inseguro (non ten certificado SSL), o navegador bloquea as peticións que a aplicación fai ao dispositivo. Ao desactivar esta función permites que a aplicación se comunique co teu dispositivo. Neste contexto é seguro, pero non deberías facelo en calquera sitio se non sabes o que podería afectar."
-    }
+    },
+    "gifDeleteFailed": "Non se puido eliminar o GIF do dispositivo."
+  },
+  "storageManager": {
+    "title": "Almacenamento de GIFs",
+    "evictionHelp": "Se falta espazo, a app pode borrar GIFs sen usar desta app (priorizando os que non están en favoritos nin listas). Os doutras fontes e os bloqueados non se borran soitos. Bloquealos manténos no dispositivo para unha reprodución máis rápida.",
+    "lockLegendOpen": "Desbloqueado: pode borrarse só para liberar espazo",
+    "lockLegendClosed": "Bloqueado: nunca se borra automaticamente",
+    "loading": "Cargando ficheiros do dispositivo…",
+    "loadError": "Non se puideron cargar os ficheiros do dispositivo.",
+    "empty": "Non hai ficheiros GIF no dispositivo.",
+    "usageLabel": "Almacenamento",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Ocupado {{used}} KB / {{total}} KB totais",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protexer do borrado automático",
+    "unlock": "Permitir borrado automático",
+    "delete": "Eliminar do dispositivo",
+    "wipe": "Limpar GIFs desbloqueados",
+    "wipeHint": "Normalmente non fai falta: os GIFs limpánse solos cando non hai espazo para reproducir un novo.",
+    "wipeWarning": "Eliminaranse todos os GIFs desbloqueados que esta app puxera no dispositivo. Os doutras fontes consérvanse. Pode tardar. Consérvanse os bloqueados e o que se está a reproducir.",
+    "wipeConfirm": "Eliminar todos",
+    "deviceGifs": "GIFs no dispositivo"
   }
 }

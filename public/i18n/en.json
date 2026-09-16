@@ -6,7 +6,8 @@
     "help": "Help",
     "share": "Share",
     "copied": "Copied!",
-    "copyFailed": "Copy failed"
+    "copyFailed": "Copy failed",
+    "cancel": "Cancel"
   },
   "nav": {
     "aria": "Main navigation",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Language",
       "auto": "Auto (device language)"
+    },
+    "storageSection": "Device storage",
+    "manageStorage": "Manage device GIFs",
+    "manageStorageDisabled": "Set the device IP and wait until the connection is active.",
+    "nav": {
+      "general": "General",
+      "storage": "Storage manager",
+      "backup": "Backup"
+    },
+    "help": {
+      "generalIp": "Enter the IP of the WLED v16.0.0+ 2D matrix you want to control.",
+      "generalScan": "Use \"Scan\" to find compatible devices on this computer's local network. Enter a known WLED IP first (it need not be a matrix) to speed up the search."
+    },
+    "backup": {
+      "help": "Export or import all app data for this browser: favorites, playlists, device IP, language, and locked GIFs.",
+      "replaceWarning": "Importing replaces all existing data in this browser. Nothing is merged.",
+      "exportTitle": "Export",
+      "exportHelp": "Download a JSON file you can open later in another browser.",
+      "export": "Export configuration",
+      "importTitle": "Import",
+      "importHelp": "Choose a previously exported backup file. Current data will be deleted first.",
+      "import": "Import configuration",
+      "importConfirm": "This will permanently replace favorites, playlists, device IP, language, and locked GIFs in this browser. Continue?",
+      "chooseFile": "Choose file…",
+      "importSuccess": "Configuration imported successfully.",
+      "errorNotJson": "The file is not valid JSON. Nothing was imported.",
+      "errorInvalid": "The file is not a valid backup. Nothing was imported.",
+      "errorUnsupportedVersion": "This backup version is not supported. Nothing was imported."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Power",
     "play": "Play",
     "pause": "Pause"
+  },
+  "deviceStatus": {
+    "aria": "Device status",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "noDevice": "No device",
+    "openSettings": "Open settings to set the device IP or scan",
+    "version": "WLED {{version}}",
+    "storageAria": "Device storage {{percent}} percent. Open storage manager."
   },
   "playlist": {
     "name": "Name",
@@ -114,6 +152,28 @@
       "p2": "You can try disabling this policy clicking on the site-settings icon (on the left of the URL top bar) > Site settings > Insecure content > Allow, and then refresh the page.",
       "whyTitle": "Why is it blocked? Is it safe to allow the content?",
       "p3": "As you are loading this application from a secure HTTPS context (GitHub Pages) and it is trying to reach your WLED device in an insecure HTTP context (it does not have a SSL certificate), the browser blocks the requests the application make to the device. Disabling this feature you are allowing the application to reach your device. Is is safe in this context, but you should not be doing it everywhere if you don't know what if could affect."
-    }
+    },
+    "gifDeleteFailed": "Could not delete the GIF from the device."
+  },
+  "storageManager": {
+    "title": "Device GIF storage",
+    "evictionHelp": "When space is low, unused GIFs from this app may be auto-deleted (preferring ones not in favorites or playlists). External and locked GIFs are never auto-deleted. Lock keeps them on the device for faster playback.",
+    "lockLegendOpen": "Unlocked: may be auto-deleted to free space",
+    "lockLegendClosed": "Locked: never auto-deleted",
+    "loading": "Loading device files…",
+    "loadError": "Could not load files from the device.",
+    "empty": "No GIF files on the device.",
+    "usageLabel": "Storage",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Occupied {{used}} KB / {{total}} KB total",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protect from auto-delete",
+    "unlock": "Allow auto-delete",
+    "delete": "Delete from device",
+    "wipe": "Clean unlocked GIFs",
+    "wipeHint": "This is usually unnecessary: GIFs are cleaned up automatically when there is no space to play a new one.",
+    "wipeWarning": "This will delete every unlocked GIF that this app put on the device. GIFs from other sources are kept. The operation may take a while. Locked GIFs and the one currently playing are kept.",
+    "wipeConfirm": "Delete all",
+    "deviceGifs": "GIFs on the device"
   }
 }

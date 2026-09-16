@@ -145,4 +145,38 @@ export class PlaylistService {
   delete(id: string): void {
     this.savePlaylists(this.getPlaylists().filter(p => p.id !== id));
   }
+
+  /** Replace the entire playlist list (import/backup). Dedupes playlist ids and GIF files. */
+  replaceAll(playlists: Playlist[]): void {
+    const seenIds = new Set<string>();
+    const next: Playlist[] = [];
+    for (const playlist of playlists) {
+      if (!playlist?.id || seenIds.has(playlist.id)) {
+        continue;
+      }
+      seenIds.add(playlist.id);
+
+      const seenGifs = new Set<string>();
+      const gifs: GifFile[] = [];
+      for (const gif of playlist.gifs ?? []) {
+        if (!gif?.file || seenGifs.has(gif.file)) {
+          continue;
+        }
+        seenGifs.add(gif.file);
+        gifs.push(gif);
+        if (gifs.length >= MAX_PLAYLIST_GIFS) {
+          break;
+        }
+      }
+
+      next.push({
+        id: playlist.id,
+        name: typeof playlist.name === 'string' ? playlist.name.trim() || 'Playlist' : 'Playlist',
+        randomize: !!playlist.randomize,
+        durationSeconds: playlist.durationSeconds,
+        gifs
+      });
+    }
+    this.savePlaylists(next);
+  }
 }

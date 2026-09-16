@@ -18,6 +18,7 @@ import { MAX_PLAYLIST_GIFS, Playlist } from '../models/playlist.model';
 import { GifService } from '../services/gif.service';
 import { WledService } from '../services/wled.service';
 import { FavoritesService } from '../services/favorites.service';
+import { GifProtectionService } from '../services/gif-protection.service';
 import { PlaylistService } from '../services/playlist.service';
 import { ModalService } from '../services/modal.service';
 import { ViewportPresenceService } from '../services/viewport-presence.service';
@@ -56,6 +57,16 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
         <div class="size-full absolute top-0 left-0 bg-black opacity-0 max-sm:group-[.revealed]:opacity-20 sm:group-hover:opacity-20 pointer-events-none"></div>
       </div>
 
+      @if (showLock && isProtected()) {
+        <button
+          type="button"
+          (click)="toggleLock($event)"
+          [appTooltip]="'storageManager.unlock' | t"
+          class="absolute left-1 top-1 z-10 opacity-90 hover:opacity-100 sm:text-base text-xl text-amber-300 text-shadow-sm text-shadow-black cursor-pointer">
+          <i class="fas fa-lock"></i>
+        </button>
+      }
+
       <div
         class="absolute inset-0 p-1 transition-opacity pointer-events-none opacity-0 max-sm:group-[.revealed]:opacity-90 sm:group-hover:opacity-90 max-sm:group-[.revealed]:pointer-events-auto sm:group-hover:pointer-events-auto"
         [class.!opacity-90]="playlistMenuOpen"
@@ -72,6 +83,15 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
               <i [ngClass]="{'fas text-red-600': isFavorite(gif)}" [class.far]="!isFavorite(gif)" class="fa-heart"></i>
             </button>
           }
+          @if (showLock && !isProtected()) {
+            <button
+              type="button"
+              (click)="toggleLock($event)"
+              [appTooltip]="'storageManager.lock' | t"
+              class="absolute left-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-white text-shadow-sm text-shadow-black cursor-pointer">
+              <i class="fas fa-lock-open"></i>
+            </button>
+          }
           @if (showEdit && mode === 'playlist' && playlist) {
             <button
               (click)="openEditPlaylist($event)"
@@ -80,10 +100,10 @@ import { TooltipDirective } from './tooltip/tooltip.directive';
               <i class="fas fa-pencil"></i>
             </button>
           }
-          @if (showRemove) {
+          @if (showRemove && !isProtected()) {
             <button
               (click)="onRemove($event)"
-              [appTooltip]="'playlist.removeFrom' | t"
+              [appTooltip]="removeTooltipKey | t"
               class="absolute right-1 top-0 opacity-50 hover:opacity-100 group-[.revealed]:opacity-100 sm:text-base text-xl text-red-400 text-shadow-sm text-shadow-black cursor-pointer">
               <i class="fas fa-trash"></i>
             </button>
@@ -149,6 +169,10 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
   @Input() showPlaylistPicker = true;
   @Input() showEdit = false;
   @Input() showRemove = false;
+  /** When true, shows lock/unlock for hard-protect against device eviction. */
+  @Input() showLock = false;
+  /** i18n key for the remove (trash) tooltip. */
+  @Input() removeTooltipKey = 'playlist.removeFrom';
   /** When false (e.g. inside expanded modal), free-space / expand icon do not navigate. */
   @Input() expandOnImageClick = true;
   @Output() remove = new EventEmitter<GifFile>();
@@ -174,6 +198,7 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
     private wledService: WledService,
     public favoritesService: FavoritesService,
     public playlistService: PlaylistService,
+    private protection: GifProtectionService,
     private modal: ModalService,
     private router: Router,
     private shareDeepLink: ShareDeepLinkService,
@@ -313,6 +338,18 @@ export class GifItemComponent implements OnInit, AfterViewInit, OnChanges, OnDes
 
   toggleFavorite(gif: GifFile): void {
     this.favoritesService.toggleFavorite(gif);
+  }
+
+  isProtected(): boolean {
+    return this.protection.isProtected(this.gif?.file ?? '');
+  }
+
+  toggleLock(event: Event): void {
+    event.stopPropagation();
+    if (!this.gif?.file) {
+      return;
+    }
+    this.protection.toggle(this.gif.file);
   }
 
   isGifInPlaylist(playlistId: string): boolean {

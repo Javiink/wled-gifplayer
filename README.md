@@ -50,15 +50,25 @@ Don't forget to give the project a star! 🌟💖
 
 - [x] Delete old GIF from WLED to save space
 - [x] Add favorites management
-- [ ] Playback controls (pause/play/stop, turn on/off, brightness...)
+- [x] Playback controls (pause/play/stop, turn on/off, brightness...)
 - [x] Ability to create playlists
 - [ ] Ability to filter by predefined tags
+- [x] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
+- [ ] Random playlist generated from all available GIFs
+- [ ] Random playlist generated from favorites
+- [x] Storage space and connection status indicator
+- [x] Import/export of app data (favorites, playlists, settings)
+- [ ] Installable PWA
 
 ## 💡 Inspiration
 
 This project is heavily inpired in <a href="https://github.com/Manut38/WLED-GifPlayer-html">WLED-GifPlayer-html</a> from Manut38. If you only want to upload and play your own GIFs, please use that tool.
 
 Of course, thanks to Aircookie and the WLED contributors for creating such an awesome tool. ❣️
+
+## 🤖 AI usage disclaimer
+
+From version **1.1.0** onward, this project uses AI agents for assisted development. All code is reviewed by a human before it is committed.
 
 ## ⚖️ License
 

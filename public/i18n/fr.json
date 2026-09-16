@@ -6,7 +6,8 @@
     "help": "Aide",
     "share": "Partager",
     "copied": "Copié !",
-    "copyFailed": "Échec de la copie"
+    "copyFailed": "Échec de la copie",
+    "cancel": "Annuler"
   },
   "nav": {
     "aria": "Navigation principale",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Langue",
       "auto": "Auto (langue de l’appareil)"
+    },
+    "storageSection": "Stockage de l'appareil",
+    "manageStorage": "Gérer les GIF de l'appareil",
+    "manageStorageDisabled": "Définissez l'IP de l'appareil et attendez que la connexion soit active.",
+    "nav": {
+      "general": "Général",
+      "storage": "Gestionnaire de stockage",
+      "backup": "Sauvegarde"
+    },
+    "help": {
+      "generalIp": "Saisissez l’IP de la matrice 2D WLED v16.0.0+ à contrôler.",
+      "generalScan": "Utilisez « Rechercher » pour trouver des appareils compatibles sur le réseau local. Indiquer d’abord l’IP d’un WLED connu (pas forcément une matrice) accélère la recherche."
+    },
+    "backup": {
+      "help": "Exportez ou importez toutes les données de l'app dans ce navigateur : favoris, playlists, IP de l'appareil, langue et GIFs verrouillés.",
+      "replaceWarning": "L'import remplace toutes les données existantes dans ce navigateur. Rien n'est fusionné.",
+      "exportTitle": "Exporter",
+      "exportHelp": "Téléchargez un fichier JSON que vous pourrez ouvrir plus tard dans un autre navigateur.",
+      "export": "Exporter la configuration",
+      "importTitle": "Importer",
+      "importHelp": "Choisissez un fichier de sauvegarde exporté précédemment. Les données actuelles seront d'abord supprimées.",
+      "import": "Importer la configuration",
+      "importConfirm": "Cela remplacera définitivement les favoris, playlists, IP de l'appareil, la langue et les GIFs verrouillés dans ce navigateur. Continuer ?",
+      "chooseFile": "Choisir un fichier…",
+      "importSuccess": "Configuration importée avec succès.",
+      "errorNotJson": "Le fichier n'est pas un JSON valide. Rien n'a été importé.",
+      "errorInvalid": "Le fichier n'est pas une sauvegarde valide. Rien n'a été importé.",
+      "errorUnsupportedVersion": "Cette version de sauvegarde n'est pas prise en charge. Rien n'a été importé."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Alimentation",
     "play": "Lecture",
     "pause": "Pause"
+  },
+  "deviceStatus": {
+    "aria": "État de l'appareil",
+    "connected": "Connecté",
+    "disconnected": "Déconnecté",
+    "noDevice": "Aucun appareil",
+    "openSettings": "Ouvrir les paramètres pour saisir l'IP ou rechercher l'appareil",
+    "version": "WLED {{version}}",
+    "storageAria": "Stockage de l'appareil à {{percent}} pour cent. Ouvrir le gestionnaire de stockage."
   },
   "playlist": {
     "name": "Nom",
@@ -114,6 +152,28 @@
       "p2": "Vous pouvez désactiver cette politique en cliquant sur l’icône des paramètres du site (à gauche de la barre d’URL) > Paramètres du site > Contenu non sécurisé > Autoriser, puis en actualisant la page.",
       "whyTitle": "Pourquoi est-ce bloqué ? Est-il sûr d’autoriser le contenu ?",
       "p3": "Comme vous chargez cette application depuis un contexte HTTPS sécurisé (GitHub Pages) et qu’elle tente d’atteindre votre appareil WLED en HTTP non sécurisé (sans certificat SSL), le navigateur bloque les requêtes. En désactivant cette fonctionnalité, vous autorisez l’application à joindre votre appareil. C’est sûr dans ce contexte, mais vous ne devriez pas le faire partout si vous ignorez les conséquences possibles."
-    }
+    },
+    "gifDeleteFailed": "Impossible de supprimer le GIF de l'appareil."
+  },
+  "storageManager": {
+    "title": "Stockage des GIF",
+    "evictionHelp": "S’il manque d’espace, l’app peut supprimer automatiquement des GIF inutilisés venant de cette app (en priorité hors favoris/listes). Les GIF externes et verrouillés ne sont jamais supprimés automatiquement. Le verrouillage les garde sur l’appareil pour une lecture plus rapide.",
+    "lockLegendOpen": "Déverrouillé : peut être auto-supprimé pour libérer de l'espace",
+    "lockLegendClosed": "Verrouillé : jamais auto-supprimé",
+    "loading": "Chargement des fichiers de l'appareil…",
+    "loadError": "Impossible de charger les fichiers de l'appareil.",
+    "empty": "Aucun fichier GIF sur l'appareil.",
+    "usageLabel": "Stockage",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Occupé {{used}} Ko / {{total}} Ko au total",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protéger de la suppression auto",
+    "unlock": "Autoriser la suppression auto",
+    "delete": "Supprimer de l'appareil",
+    "wipe": "Nettoyer les GIF déverrouillés",
+    "wipeHint": "Ce n'est en général pas nécessaire : les GIF sont nettoyés automatiquement quand il n'y a plus d'espace pour en lancer un nouveau.",
+    "wipeWarning": "Tous les GIF déverrouillés que cette appli a placés sur l'appareil seront supprimés. Ceux d'autres sources sont conservés. Cela peut prendre du temps. Les verrouillés et celui en lecture sont conservés.",
+    "wipeConfirm": "Tout supprimer",
+    "deviceGifs": "GIF sur l’appareil"
   }
 }

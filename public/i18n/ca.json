@@ -6,7 +6,8 @@
     "help": "Ajuda",
     "share": "Comparteix",
     "copied": "Copiat!",
-    "copyFailed": "No s'ha pogut copiar"
+    "copyFailed": "No s'ha pogut copiar",
+    "cancel": "Cancel·lar"
   },
   "nav": {
     "aria": "Navegació principal",
@@ -39,6 +40,34 @@
     "language": {
       "label": "Idioma",
       "auto": "Automàtic (idioma del dispositiu)"
+    },
+    "storageSection": "Emmagatzematge del dispositiu",
+    "manageStorage": "Gestionar GIFs del dispositiu",
+    "manageStorageDisabled": "Configura la IP del dispositiu i espera que la connexió estigui activa.",
+    "nav": {
+      "general": "General",
+      "storage": "Gestor d'emmagatzematge",
+      "backup": "Còpia de seguretat"
+    },
+    "help": {
+      "generalIp": "Introdueix la IP del dispositiu WLED v16.0.0+ en matriu 2D que vols controlar.",
+      "generalScan": "Fes servir \"Cercar\" per trobar dispositius compatibles a la xarxa local. Si indiques abans la IP d'un WLED conegut (no cal que sigui matriu), la cerca serà més ràpida."
+    },
+    "backup": {
+      "help": "Exporta o importa totes les dades de l'app en aquest navegador: preferits, playlists, IP del dispositiu, idioma i GIFs protegits.",
+      "replaceWarning": "Importar substitueix totes les dades existents en aquest navegador. No es fusiona res.",
+      "exportTitle": "Exportar",
+      "exportHelp": "Descarrega un fitxer JSON que podràs obrir més tard en un altre navegador.",
+      "export": "Exportar configuració",
+      "importTitle": "Importar",
+      "importHelp": "Tria un fitxer de còpia exportat abans. Les dades actuals s'eliminaran primer.",
+      "import": "Importar configuració",
+      "importConfirm": "Això substituirà de forma permanent preferits, playlists, IP del dispositiu, idioma i GIFs protegits en aquest navegador. Continuar?",
+      "chooseFile": "Tria fitxer…",
+      "importSuccess": "Configuració importada correctament.",
+      "errorNotJson": "El fitxer no és un JSON vàlid. No s'ha importat res.",
+      "errorInvalid": "El fitxer no és una còpia de seguretat vàlida. No s'ha importat res.",
+      "errorUnsupportedVersion": "Aquesta versió de còpia no és compatible. No s'ha importat res."
     }
   },
   "playback": {
@@ -51,6 +80,15 @@
     "power": "Encesa",
     "play": "Reprodueix",
     "pause": "Posa en pausa"
+  },
+  "deviceStatus": {
+    "aria": "Estat del dispositiu",
+    "connected": "Connectat",
+    "disconnected": "Desconnectat",
+    "noDevice": "Sense dispositiu",
+    "openSettings": "Obre la configuració per indicar l'IP o cercar el dispositiu",
+    "version": "WLED {{version}}",
+    "storageAria": "Emmagatzematge del dispositiu al {{percent}} per cent. Obre el gestor d'emmagatzematge."
   },
   "playlist": {
     "name": "Nom",
@@ -114,6 +152,28 @@
       "p2": "Pots desactivar aquesta política fent clic a la icona de configuració del lloc (a l'esquerra de la barra d'URL) > Configuració del lloc > Contingut no segur > Permet, i després actualitzar la pàgina.",
       "whyTitle": "Per què es bloqueja? És segur permetre el contingut?",
       "p3": "Com que estàs carregant aquesta aplicació des d'un context segur HTTPS (GitHub Pages) i ella intenta arribar al teu dispositiu WLED en un context HTTP insegur (no té certificat SSL), el navegador bloqueja les peticions que l'aplicació fa al dispositiu. En desactivar aquesta funció permets que l'aplicació es comuniqui amb el teu dispositiu. En aquest context és segur, però no ho hauries de fer a tot arreu si no saps què podria afectar."
-    }
+    },
+    "gifDeleteFailed": "No s'ha pogut eliminar el GIF del dispositiu."
+  },
+  "storageManager": {
+    "title": "Emmagatzematge de GIFs",
+    "evictionHelp": "Si falta espai, l'app pot esborrar GIFs sense usar d'aquesta app (prioritzant els que no són a favorits ni llistes). Els d'altres fonts i els bloquejats no s'esborren sols. Bloquejar-los els manté al dispositiu per una reproducció més ràpida.",
+    "lockLegendOpen": "Desbloquejat: es pot esborrar sol per alliberar espai",
+    "lockLegendClosed": "Bloquejat: mai s'esborra automàticament",
+    "loading": "Carregant fitxers del dispositiu…",
+    "loadError": "No s'han pogut carregar els fitxers del dispositiu.",
+    "empty": "No hi ha fitxers GIF al dispositiu.",
+    "usageLabel": "Emmagatzematge",
+    "usagePercent": "{{percent}}%",
+    "usageTooltip": "Ocupat {{used}} KB / {{total}} KB totals",
+    "fileCaption": "{{size}} - {{percent}}%",
+    "lock": "Protegir de l'esborrat automàtic",
+    "unlock": "Permetre l'esborrat automàtic",
+    "delete": "Eliminar del dispositiu",
+    "wipe": "Netejar GIFs desbloquejats",
+    "wipeHint": "Normalment no cal: els GIFs es netegen sols quan no hi ha espai per reproduir-ne un de nou.",
+    "wipeWarning": "S'eliminaran tots els GIFs desbloquejats que aquesta app hagi posat al dispositiu. Els d'altres fonts es conserven. Pot trigar. Es conserven els bloquejats i el que s'està reproduint.",
+    "wipeConfirm": "Eliminar-los tots",
+    "deviceGifs": "GIFs al dispositiu"
   }
 }
