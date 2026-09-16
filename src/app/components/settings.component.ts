@@ -1,5 +1,5 @@
 import { AsyncPipe } from '@angular/common';
-import { Component, OnDestroy } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { WledService } from '../services/wled.service';
 import {
   MANUAL_OPTION_VALUE,
@@ -14,9 +14,11 @@ import { LanguagePreferenceService } from '../i18n/language-preference.service';
 import { LanguagePreference, langSelectLabel } from '../i18n/available-langs';
 import { DevicePlaybackState } from '../models/wled.model';
 import { GifStoragePanelComponent } from './gif-storage-panel.component';
+import { AppBackupService } from '../services/app-backup.service';
 
 type SettingsMode = 'manual' | 'dropdown';
-export type SettingsSection = 'general' | 'storage';
+export type SettingsSection = 'general' | 'storage' | 'backup';
+type BackupFeedback = 'success' | 'not_json' | 'invalid_shape' | 'unsupported_version' | null;
 
 @Component({
   selector: 'app-settings',
@@ -179,12 +181,95 @@ export type SettingsSection = 'general' | 'storage';
               }
             </div>
           }
+
+          @if (activeSection === 'backup') {
+            <div
+              role="tabpanel"
+              id="settings-panel-backup"
+              aria-labelledby="settings-tab-backup"
+              class="flex flex-col min-h-0 flex-1 overflow-hidden">
+              <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain pe-1 [scrollbar-gutter:stable] space-y-4">
+                <div class="space-y-2 text-sm text-cyan-300/90">
+                  <p>{{ 'settings.backup.help' | t }}</p>
+                  <p class="text-amber-200/90">{{ 'settings.backup.replaceWarning' | t }}</p>
+                </div>
+
+                <div>
+                  <p class="mb-2 font-medium">{{ 'settings.backup.exportTitle' | t }}</p>
+                  <p class="mb-3 text-sm text-cyan-300/80">{{ 'settings.backup.exportHelp' | t }}</p>
+                  <button
+                    type="button"
+                    (click)="exportBackup()"
+                    class="bg-cyan-700 shadow-lg shadow-cyan-700/50 px-4 py-2 rounded cursor-pointer">
+                    <i class="fas fa-download me-2" aria-hidden="true"></i>{{ 'settings.backup.export' | t }}
+                  </button>
+                </div>
+
+                <div class="border-t border-cyan-800/60 pt-4">
+                  <p class="mb-2 font-medium">{{ 'settings.backup.importTitle' | t }}</p>
+                  <p class="mb-3 text-sm text-cyan-300/80">{{ 'settings.backup.importHelp' | t }}</p>
+
+                  @if (!confirmImport) {
+                    <button
+                      type="button"
+                      (click)="confirmImport = true; backupFeedback = null"
+                      class="border border-amber-500/60 text-amber-200 hover:bg-amber-950/40 px-4 py-2 rounded cursor-pointer">
+                      <i class="fas fa-upload me-2" aria-hidden="true"></i>{{ 'settings.backup.import' | t }}
+                    </button>
+                  } @else {
+                    <p class="text-sm text-amber-200/90 mb-3">{{ 'settings.backup.importConfirm' | t }}</p>
+                    <div class="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        (click)="cancelImportConfirm()"
+                        [disabled]="importing"
+                        class="bg-cyan-800 px-3 py-2 rounded cursor-pointer disabled:opacity-50">
+                        {{ 'common.cancel' | t }}
+                      </button>
+                      <button
+                        type="button"
+                        (click)="pickImportFile()"
+                        [disabled]="importing"
+                        class="border border-amber-500/60 text-amber-200 hover:bg-amber-950/40 px-3 py-2 rounded cursor-pointer disabled:opacity-50">
+                        @if (importing) {
+                          <i class="fas fa-spinner fa-spin me-1" aria-hidden="true"></i>
+                        } @else {
+                          <i class="fas fa-file-import me-1" aria-hidden="true"></i>
+                        }
+                        {{ 'settings.backup.chooseFile' | t }}
+                      </button>
+                    </div>
+                  }
+
+                  <input
+                    #backupFileInput
+                    type="file"
+                    accept="application/json,.json"
+                    class="hidden"
+                    (change)="onBackupFileSelected($event)"
+                  />
+
+                  @if (backupFeedback === 'success') {
+                    <p class="mt-3 text-sm text-emerald-300/90">
+                      <i class="fas fa-check me-1" aria-hidden="true"></i>{{ 'settings.backup.importSuccess' | t }}
+                    </p>
+                  } @else if (backupFeedback) {
+                    <p class="mt-3 text-sm text-red-300/90">
+                      <i class="fas fa-triangle-exclamation me-1" aria-hidden="true"></i>{{ backupErrorKey | t }}
+                    </p>
+                  }
+                </div>
+              </div>
+            </div>
+          }
         </div>
       </div>
     </div>
   `
 })
 export class SettingsComponent implements OnDestroy {
+  @ViewChild('backupFileInput') backupFileInput?: ElementRef<HTMLInputElement>;
+
   wledIp = '';
   selectedIp = '';
   devices: WledMatrixDevice[] = [];
@@ -194,12 +279,16 @@ export class SettingsComponent implements OnDestroy {
   close!: (result?: unknown) => void;
   languagePreference: LanguagePreference = 'auto';
   activeSection: SettingsSection = 'general';
+  confirmImport = false;
+  importing = false;
+  backupFeedback: BackupFeedback = null;
   readonly availableLangs;
   readonly langLabel = langSelectLabel;
   readonly deviceState$: Observable<DevicePlaybackState>;
   readonly sections: ReadonlyArray<{ id: SettingsSection; labelKey: string; icon: string }> = [
     { id: 'general', labelKey: 'settings.nav.general', icon: 'fa-sliders' },
-    { id: 'storage', labelKey: 'settings.nav.storage', icon: 'fa-hard-drive' }
+    { id: 'storage', labelKey: 'settings.nav.storage', icon: 'fa-hard-drive' },
+    { id: 'backup', labelKey: 'settings.nav.backup', icon: 'fa-file-arrow-down' }
   ];
 
   readonly manualOptionValue = MANUAL_OPTION_VALUE;
@@ -211,12 +300,26 @@ export class SettingsComponent implements OnDestroy {
     protected wledService: WledService,
     private discovery: WledDiscoveryService,
     private languagePrefs: LanguagePreferenceService,
+    private backup: AppBackupService,
     private t: TranslocoService
   ) {
     this.wledIp = wledService.getWledIp() || '';
     this.availableLangs = languagePrefs.availableLangs;
     this.languagePreference = languagePrefs.getPreference();
     this.deviceState$ = wledService.deviceState$;
+  }
+
+  get backupErrorKey(): string {
+    switch (this.backupFeedback) {
+      case 'not_json':
+        return 'settings.backup.errorNotJson';
+      case 'unsupported_version':
+        return 'settings.backup.errorUnsupportedVersion';
+      case 'invalid_shape':
+        return 'settings.backup.errorInvalid';
+      default:
+        return 'settings.backup.errorInvalid';
+    }
   }
 
   ngOnDestroy(): void {
@@ -320,6 +423,58 @@ export class SettingsComponent implements OnDestroy {
     this.wledService.refreshDeviceState();
     this.stopScan();
     if (this.close) this.close();
+  }
+
+  exportBackup(): void {
+    this.backup.exportToFile();
+  }
+
+  cancelImportConfirm(): void {
+    this.confirmImport = false;
+    this.importing = false;
+  }
+
+  pickImportFile(): void {
+    this.backupFeedback = null;
+    const input = this.backupFileInput?.nativeElement;
+    if (!input) {
+      return;
+    }
+    input.value = '';
+    input.click();
+  }
+
+  async onBackupFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) {
+      return;
+    }
+
+    this.importing = true;
+    this.backupFeedback = null;
+    try {
+      const result = await this.backup.importFromFile(file);
+      if (result.ok) {
+        this.backupFeedback = 'success';
+        this.confirmImport = false;
+        this.syncFormFromServices();
+      } else {
+        this.backupFeedback = result.error;
+      }
+    } catch {
+      this.backupFeedback = 'invalid_shape';
+    } finally {
+      this.importing = false;
+      input.value = '';
+    }
+  }
+
+  private syncFormFromServices(): void {
+    this.wledIp = this.wledService.getWledIp() || '';
+    this.selectedIp = '';
+    this.mode = 'manual';
+    this.languagePreference = this.languagePrefs.getPreference();
   }
 
   private stopScan(): void {
