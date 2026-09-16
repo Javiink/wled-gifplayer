@@ -57,7 +57,7 @@ Don't forget to give the project a star! 🌟💖
 - [ ] Random playlist generated from all available GIFs
 - [ ] Random playlist generated from favorites
 - [x] Storage space and connection status indicator
-- [ ] Import/export of app data (favorites, playlists, settings)
+- [x] Import/export of app data (favorites, playlists, settings)
 - [ ] Installable PWA
 
 ## 💡 Inspiration
