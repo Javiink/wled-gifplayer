@@ -110,7 +110,17 @@
     "removeFrom": "Rimuovi dalla playlist",
     "full": "La playlist è piena",
     "fullWarning": "Questa playlist ha già raggiunto il massimo di <strong>{{max}}</strong> GIF.",
-    "importedName": "Playlist importata"
+    "importedName": "Playlist importata",
+    "randomButton": "Playlist casuale",
+    "randomCount": "Numero di GIF",
+    "randomRegenerate": "Rigenera",
+    "randomSaveAs": "Salva come playlist",
+    "randomFavoritesTitle": "Playlist casuale dei preferiti",
+    "randomAllTitle": "Playlist casuale",
+    "randomFavoritesName": "Preferiti casuali",
+    "randomAllName": "Playlist casuale",
+    "randomCountDecrease": "Diminuisci",
+    "randomCountIncrease": "Aumenta"
   },
   "gif": {
     "favorite": "Preferito",

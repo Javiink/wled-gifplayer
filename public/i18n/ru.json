@@ -110,7 +110,17 @@
     "removeFrom": "Удалить из плейлиста",
     "full": "Плейлист заполнен",
     "fullWarning": "В этом плейлисте уже максимум — <strong>{{max}}</strong> GIF.",
-    "importedName": "Импортированный плейлист"
+    "importedName": "Импортированный плейлист",
+    "randomButton": "Случайный плейлист",
+    "randomCount": "Количество GIF",
+    "randomRegenerate": "Пересоздать",
+    "randomSaveAs": "Сохранить как плейлист",
+    "randomFavoritesTitle": "Случайный плейлист избранного",
+    "randomAllTitle": "Случайный плейлист",
+    "randomFavoritesName": "Случайное избранное",
+    "randomAllName": "Случайный плейлист",
+    "randomCountDecrease": "Уменьшить",
+    "randomCountIncrease": "Увеличить"
   },
   "gif": {
     "favorite": "Избранное",

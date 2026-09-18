@@ -110,7 +110,17 @@
     "removeFrom": "Remover da lista",
     "full": "A lista está cheia",
     "fullWarning": "Esta lista já atingiu o máximo de <strong>{{max}}</strong> GIFs.",
-    "importedName": "Lista importada"
+    "importedName": "Lista importada",
+    "randomButton": "Lista aleatória",
+    "randomCount": "Número de GIFs",
+    "randomRegenerate": "Regenerar",
+    "randomSaveAs": "Salvar como lista",
+    "randomFavoritesTitle": "Lista aleatória de favoritos",
+    "randomAllTitle": "Lista aleatória",
+    "randomFavoritesName": "Favoritos aleatórios",
+    "randomAllName": "Lista aleatória",
+    "randomCountDecrease": "Diminuir",
+    "randomCountIncrease": "Aumentar"
   },
   "gif": {
     "favorite": "Favorito",

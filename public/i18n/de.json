@@ -110,7 +110,17 @@
     "removeFrom": "Aus Wiedergabeliste entfernen",
     "full": "Wiedergabeliste ist voll",
     "fullWarning": "Diese Wiedergabeliste hat bereits das Maximum von <strong>{{max}}</strong> GIFs erreicht.",
-    "importedName": "Importierte Wiedergabeliste"
+    "importedName": "Importierte Wiedergabeliste",
+    "randomButton": "Zufällige Wiedergabeliste",
+    "randomCount": "Anzahl der GIFs",
+    "randomRegenerate": "Neu generieren",
+    "randomSaveAs": "Als Wiedergabeliste speichern",
+    "randomFavoritesTitle": "Zufällige Favoriten-Wiedergabeliste",
+    "randomAllTitle": "Zufällige Wiedergabeliste",
+    "randomFavoritesName": "Zufällige Favoriten",
+    "randomAllName": "Zufällige Wiedergabeliste",
+    "randomCountDecrease": "Verringern",
+    "randomCountIncrease": "Erhöhen"
   },
   "gif": {
     "favorite": "Favorit",

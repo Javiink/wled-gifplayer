@@ -110,7 +110,17 @@
     "removeFrom": "प्लेलिस्ट से हटाएँ",
     "full": "प्लेलिस्ट भरी हुई है",
     "fullWarning": "इस प्लेलिस्ट में पहले से अधिकतम <strong>{{max}}</strong> GIF हैं।",
-    "importedName": "आयातित प्लेलिस्ट"
+    "importedName": "आयातित प्लेलिस्ट",
+    "randomButton": "यादृच्छिक प्लेलिस्ट",
+    "randomCount": "GIF की संख्या",
+    "randomRegenerate": "फिर से बनाएँ",
+    "randomSaveAs": "प्लेलिस्ट के रूप में सहेजें",
+    "randomFavoritesTitle": "पसंदीदा की यादृच्छिक प्लेलिस्ट",
+    "randomAllTitle": "यादृच्छिक प्लेलिस्ट",
+    "randomFavoritesName": "यादृच्छिक पसंदीदा",
+    "randomAllName": "यादृच्छिक प्लेलिस्ट",
+    "randomCountDecrease": "कम करें",
+    "randomCountIncrease": "बढ़ाएँ"
   },
   "gif": {
     "favorite": "पसंदीदा",

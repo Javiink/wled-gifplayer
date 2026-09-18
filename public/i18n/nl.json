@@ -110,7 +110,17 @@
     "removeFrom": "Verwijderen uit afspeellijst",
     "full": "Afspeellijst is vol",
     "fullWarning": "Deze afspeellijst heeft al het maximum van <strong>{{max}}</strong> GIF’s.",
-    "importedName": "Geïmporteerde afspeellijst"
+    "importedName": "Geïmporteerde afspeellijst",
+    "randomButton": "Willekeurige afspeellijst",
+    "randomCount": "Aantal GIFs",
+    "randomRegenerate": "Opnieuw genereren",
+    "randomSaveAs": "Opslaan als afspeellijst",
+    "randomFavoritesTitle": "Willekeurige favorietenlijst",
+    "randomAllTitle": "Willekeurige afspeellijst",
+    "randomFavoritesName": "Willekeurige favorieten",
+    "randomAllName": "Willekeurige afspeellijst",
+    "randomCountDecrease": "Verlagen",
+    "randomCountIncrease": "Verhogen"
   },
   "gif": {
     "favorite": "Favoriet",

@@ -110,7 +110,17 @@
     "removeFrom": "Kendu zerrendatik",
     "full": "Zerrenda beteta dago",
     "fullWarning": "Zerrenda honek jada gehienezko <strong>{{max}}</strong> GIF ditu.",
-    "importedName": "Inportatutako zerrenda"
+    "importedName": "Inportatutako zerrenda",
+    "randomButton": "Ausazko zerrenda",
+    "randomCount": "GIF kopurua",
+    "randomRegenerate": "Birsortu",
+    "randomSaveAs": "Gorde zerrenda gisa",
+    "randomFavoritesTitle": "Gogokoen ausazko zerrenda",
+    "randomAllTitle": "Ausazko zerrenda",
+    "randomFavoritesName": "Ausazko gogokoak",
+    "randomAllName": "Ausazko zerrenda",
+    "randomCountDecrease": "Gutxitu",
+    "randomCountIncrease": "Gehitu"
   },
   "gif": {
     "favorite": "Gogokoa",

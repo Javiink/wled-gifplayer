@@ -110,7 +110,17 @@
     "removeFrom": "প্লেলিস্ট থেকে সরান",
     "full": "প্লেলিস্ট পূর্ণ",
     "fullWarning": "এই প্লেলিস্টে ইতিমধ্যে সর্বোচ্চ <strong>{{max}}</strong>টি GIF আছে।",
-    "importedName": "আমদানি করা প্লেলিস্ট"
+    "importedName": "আমদানি করা প্লেলিস্ট",
+    "randomButton": "এলোমেলো প্লেলিস্ট",
+    "randomCount": "GIF-এর সংখ্যা",
+    "randomRegenerate": "পুনরায় তৈরি",
+    "randomSaveAs": "প্লেলিস্ট হিসেবে সংরক্ষণ",
+    "randomFavoritesTitle": "প্রিয়গুলির এলোমেলো প্লেলিস্ট",
+    "randomAllTitle": "এলোমেলো প্লেলিস্ট",
+    "randomFavoritesName": "এলোমেলো প্রিয়",
+    "randomAllName": "এলোমেলো প্লেলিস্ট",
+    "randomCountDecrease": "কমান",
+    "randomCountIncrease": "বাড়ান"
   },
   "gif": {
     "favorite": "প্রিয়",

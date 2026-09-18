@@ -110,7 +110,17 @@
     "removeFrom": "إزالة من قائمة التشغيل",
     "full": "قائمة التشغيل ممتلئة",
     "fullWarning": "تحتوي هذه القائمة بالفعل على الحد الأقصى وهو <strong>{{max}}</strong> من ملفات GIF.",
-    "importedName": "قائمة تشغيل مستوردة"
+    "importedName": "قائمة تشغيل مستوردة",
+    "randomButton": "قائمة تشغيل عشوائية",
+    "randomCount": "عدد ملفات GIF",
+    "randomRegenerate": "إعادة التوليد",
+    "randomSaveAs": "حفظ كقائمة تشغيل",
+    "randomFavoritesTitle": "قائمة تشغيل عشوائية للمفضلة",
+    "randomAllTitle": "قائمة تشغيل عشوائية",
+    "randomFavoritesName": "مفضلة عشوائية",
+    "randomAllName": "قائمة تشغيل عشوائية",
+    "randomCountDecrease": "إنقاص",
+    "randomCountIncrease": "زيادة"
   },
   "gif": {
     "favorite": "مفضلة",

@@ -110,7 +110,17 @@
     "removeFrom": "从播放列表移除",
     "full": "播放列表已满",
     "fullWarning": "此播放列表已达到最多 <strong>{{max}}</strong> 个 GIF 的上限。",
-    "importedName": "已导入的播放列表"
+    "importedName": "已导入的播放列表",
+    "randomButton": "随机播放列表",
+    "randomCount": "GIF 数量",
+    "randomRegenerate": "重新生成",
+    "randomSaveAs": "保存为播放列表",
+    "randomFavoritesTitle": "随机收藏播放列表",
+    "randomAllTitle": "随机播放列表",
+    "randomFavoritesName": "随机收藏",
+    "randomAllName": "随机播放列表",
+    "randomCountDecrease": "减少",
+    "randomCountIncrease": "增加"
   },
   "gif": {
     "favorite": "收藏",
