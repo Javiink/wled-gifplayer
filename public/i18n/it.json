@@ -116,6 +116,7 @@
     "fullWarning": "Questa playlist ha già raggiunto il massimo di <strong>{{max}}</strong> GIF.",
     "importedName": "Playlist importata",
     "randomButton": "Playlist casuale",
+    "playRandom": "GIF casuale",
     "randomCount": "Numero di GIF",
     "randomRegenerate": "Rigenera",
     "randomSaveAs": "Salva come playlist",

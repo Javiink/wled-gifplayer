@@ -116,6 +116,7 @@
     "fullWarning": "В этом плейлисте уже максимум — <strong>{{max}}</strong> GIF.",
     "importedName": "Импортированный плейлист",
     "randomButton": "Случайный плейлист",
+    "playRandom": "Случайный GIF",
     "randomCount": "Количество GIF",
     "randomRegenerate": "Пересоздать",
     "randomSaveAs": "Сохранить как плейлист",

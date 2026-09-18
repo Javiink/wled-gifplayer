@@ -116,6 +116,7 @@
     "fullWarning": "이 재생목록은 이미 최대 <strong>{{max}}</strong>개의 GIF를 담고 있습니다.",
     "importedName": "가져온 재생목록",
     "randomButton": "무작위 재생목록",
+    "playRandom": "무작위 GIF",
     "randomCount": "GIF 개수",
     "randomRegenerate": "다시 생성",
     "randomSaveAs": "재생목록으로 저장",

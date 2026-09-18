@@ -116,6 +116,7 @@
     "fullWarning": "इस प्लेलिस्ट में पहले से अधिकतम <strong>{{max}}</strong> GIF हैं।",
     "importedName": "आयातित प्लेलिस्ट",
     "randomButton": "यादृच्छिक प्लेलिस्ट",
+    "playRandom": "यादृच्छिक GIF",
     "randomCount": "GIF की संख्या",
     "randomRegenerate": "फिर से बनाएँ",
     "randomSaveAs": "प्लेलिस्ट के रूप में सहेजें",

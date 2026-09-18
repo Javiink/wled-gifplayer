@@ -116,6 +116,7 @@
     "fullWarning": "此播放列表已达到最多 <strong>{{max}}</strong> 个 GIF 的上限。",
     "importedName": "已导入的播放列表",
     "randomButton": "随机播放列表",
+    "playRandom": "随机 GIF",
     "randomCount": "GIF 数量",
     "randomRegenerate": "重新生成",
     "randomSaveAs": "保存为播放列表",

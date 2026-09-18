@@ -116,6 +116,7 @@
     "fullWarning": "Bu çalma listesi zaten en fazla <strong>{{max}}</strong> GIF’e ulaştı.",
     "importedName": "İçe aktarılan çalma listesi",
     "randomButton": "Rastgele çalma listesi",
+    "playRandom": "Rastgele GIF",
     "randomCount": "GIF sayısı",
     "randomRegenerate": "Yeniden oluştur",
     "randomSaveAs": "Çalma listesi olarak kaydet",

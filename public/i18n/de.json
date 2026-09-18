@@ -116,6 +116,7 @@
     "fullWarning": "Diese Wiedergabeliste hat bereits das Maximum von <strong>{{max}}</strong> GIFs erreicht.",
     "importedName": "Importierte Wiedergabeliste",
     "randomButton": "Zufällige Wiedergabeliste",
+    "playRandom": "Zufälliges GIF",
     "randomCount": "Anzahl der GIFs",
     "randomRegenerate": "Neu generieren",
     "randomSaveAs": "Als Wiedergabeliste speichern",

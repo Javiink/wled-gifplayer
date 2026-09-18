@@ -116,6 +116,7 @@
     "fullWarning": "Esta lista xa ten o máximo de <strong>{{max}}</strong> GIFs.",
     "importedName": "Lista importada",
     "randomButton": "Lista aleatoria",
+    "playRandom": "GIF aleatorio",
     "randomCount": "Número de GIFs",
     "randomRegenerate": "Rexenerar",
     "randomSaveAs": "Gardar como lista",

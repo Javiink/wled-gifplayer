@@ -116,6 +116,7 @@
     "fullWarning": "تحتوي هذه القائمة بالفعل على الحد الأقصى وهو <strong>{{max}}</strong> من ملفات GIF.",
     "importedName": "قائمة تشغيل مستوردة",
     "randomButton": "قائمة تشغيل عشوائية",
+    "playRandom": "GIF عشوائي",
     "randomCount": "عدد ملفات GIF",
     "randomRegenerate": "إعادة التوليد",
     "randomSaveAs": "حفظ كقائمة تشغيل",

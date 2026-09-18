@@ -116,6 +116,7 @@
     "fullWarning": "This playlist already has the maximum of <strong>{{max}}</strong> GIFs.",
     "importedName": "Imported playlist",
     "randomButton": "Random playlist",
+    "playRandom": "Random GIF",
     "randomCount": "Number of GIFs",
     "randomRegenerate": "Regenerate",
     "randomSaveAs": "Save as playlist",

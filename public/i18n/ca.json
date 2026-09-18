@@ -116,6 +116,7 @@
     "fullWarning": "Aquesta llista ja té el màxim de <strong>{{max}}</strong> GIFs.",
     "importedName": "Llista importada",
     "randomButton": "Llista aleatòria",
+    "playRandom": "GIF aleatori",
     "randomCount": "Nombre de GIFs",
     "randomRegenerate": "Regenerar",
     "randomSaveAs": "Desar com a llista",

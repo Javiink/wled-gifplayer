@@ -116,6 +116,7 @@
     "fullWarning": "このプレイリストはすでに最大の <strong>{{max}}</strong> 個の GIF に達しています。",
     "importedName": "インポートしたプレイリスト",
     "randomButton": "ランダムプレイリスト",
+    "playRandom": "ランダムなGIF",
     "randomCount": "GIFの数",
     "randomRegenerate": "再生成",
     "randomSaveAs": "プレイリストとして保存",

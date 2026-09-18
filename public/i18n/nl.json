@@ -116,6 +116,7 @@
     "fullWarning": "Deze afspeellijst heeft al het maximum van <strong>{{max}}</strong> GIF’s.",
     "importedName": "Geïmporteerde afspeellijst",
     "randomButton": "Willekeurige afspeellijst",
+    "playRandom": "Willekeurige GIF",
     "randomCount": "Aantal GIFs",
     "randomRegenerate": "Opnieuw genereren",
     "randomSaveAs": "Opslaan als afspeellijst",
