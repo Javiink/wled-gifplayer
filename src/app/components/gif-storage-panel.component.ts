@@ -230,10 +230,10 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
       ensureCatalog$
         .pipe(
           switchMap(() =>
-            this.storage.refreshListing(this.ip).pipe(
-              switchMap(files =>
-                this.storage.getFilesystemInfo(this.ip).pipe(
-                  map(fs => ({ files, fs }))
+            this.storage.getFilesystemInfo(this.ip).pipe(
+              switchMap(fs =>
+                this.storage.refreshListing(this.ip).pipe(
+                  map(files => ({ files, fs }))
                 )
               )
             )
@@ -384,10 +384,10 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
 
   private resyncFromDevice(): void {
     this.subs.add(
-      this.storage.refreshListing(this.ip).pipe(
-        switchMap(files =>
-          this.storage.getFilesystemInfo(this.ip).pipe(
-            map(fs => ({ files, fs }))
+      this.storage.getFilesystemInfo(this.ip).pipe(
+        switchMap(fs =>
+          this.storage.refreshListing(this.ip).pipe(
+            map(files => ({ files, fs }))
           )
         ),
         catchError(() => of(null))

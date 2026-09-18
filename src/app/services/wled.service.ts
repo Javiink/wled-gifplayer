@@ -83,7 +83,7 @@ export class WledService {
   }
 
   refreshDeviceState(): void {
-    this.state.refresh();
+    this.state.refresh().subscribe();
   }
 
   setPower(on: boolean): Observable<boolean> {
@@ -127,12 +127,7 @@ export class WledService {
           }
           return this.startGif(ip, filename);
         }),
-        tap(success => {
-          if (success) {
-            this.state.refresh();
-            this.refreshDeviceInfo(ip);
-          }
-        })
+        switchMap(success => this.afterPlayback(ip, success))
       )
     );
   }
@@ -169,9 +164,15 @@ export class WledService {
     return ip;
   }
 
-  /** Pulls `/json/info` already used by playback/storage and publishes it to the legend. */
-  private refreshDeviceInfo(ip: string): void {
-    this.storage.getFilesystemInfo(ip).subscribe();
+  /** Refresh the legend, then the playback state, so the device never sees two requests at once. */
+  private afterPlayback(ip: string, success: boolean): Observable<boolean> {
+    if (!success) {
+      return of(false);
+    }
+    return this.storage.getFilesystemInfo(ip).pipe(
+      switchMap(() => this.state.refresh()),
+      map(() => true)
+    );
   }
 
   private startGif(ip: string, filename: string): Observable<boolean> {
@@ -299,10 +300,9 @@ export class WledService {
           tap(ok => {
             if (ok) {
               this.state.setCurrentGif(gifs[0].file);
-              this.state.refresh();
-              this.refreshDeviceInfo(ip);
             }
-          })
+          }),
+          switchMap(ok => this.afterPlayback(ip, ok))
         );
       })
     );

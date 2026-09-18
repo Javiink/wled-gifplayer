@@ -147,7 +147,7 @@ export class WledGifTransferService {
           switchMap(result => {
             if (result.ok) {
               this.storage.add(ip, filename, blob.size);
-              return this.storage.getFilesystemInfo(ip).pipe(map(() => true));
+              return of(true);
             }
             if (attempt < UPLOAD_MAX_RETRIES) {
               return this.retryUpload(ip, filename, attempt);
