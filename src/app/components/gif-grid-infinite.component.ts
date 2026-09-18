@@ -10,7 +10,9 @@ import {
 import { TPipe } from '../i18n/t.pipe';
 import { GifFile } from '../models/gif.model';
 import { GifService } from '../services/gif.service';
+import { ModalService } from '../services/modal.service';
 import { GifItemComponent } from './gif-item.component';
+import { TooltipDirective } from './tooltip/tooltip.directive';
 
 /** Must match `.gif-grid` in styles.css: minmax(96px, 1fr) + gap-4 (16px). */
 const MIN_ITEM_PX = 96;
@@ -20,10 +22,27 @@ const ROW_BUFFER = 3;
 @Component({
   selector: 'app-gif-grid-infinite',
   standalone: true,
-  imports: [GifItemComponent, TPipe],
+  imports: [GifItemComponent, TPipe, TooltipDirective],
   template: `
     <div>
-      <h2 class="text-xl font-semibold mb-2"><i class="fas fa-images text-cyan-500"></i> {{ 'nav.allAnimations' | t }}</h2>
+      <div class="mb-2 flex items-center gap-2">
+        <h2 class="text-xl font-semibold min-w-0">
+          <i class="fas fa-images text-cyan-500"></i> {{ 'nav.allAnimations' | t }}
+        </h2>
+        <button
+          type="button"
+          (click)="openRandomPlaylist()"
+          [disabled]="allGifs.length === 0"
+          [appTooltip]="'playlist.randomButton' | t"
+          [attr.aria-label]="'playlist.randomButton' | t"
+          class="shrink-0 inline-flex items-center justify-center rounded p-1.5
+                 cursor-pointer transition-colors
+                 bg-cyan-800 hover:bg-cyan-700 ring-1 ring-cyan-600/70 text-cyan-100
+                 disabled:opacity-50 disabled:cursor-not-allowed
+                 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
+          <i class="fas fa-wand-magic-sparkles text-sm" aria-hidden="true"></i>
+        </button>
+      </div>
       <div
         #grid
         class="grid gap-4 gif-grid"
@@ -55,8 +74,15 @@ export class GifGridInfiniteComponent implements OnInit, AfterViewInit, OnDestro
 
   constructor(
     protected gifService: GifService,
-    private zone: NgZone
+    private zone: NgZone,
+    private modal: ModalService
   ) {}
+
+  async openRandomPlaylist(): Promise<void> {
+    if (this.allGifs.length === 0) return;
+    const { RandomPlaylistModalComponent } = await import('./random-playlist-modal.component');
+    await this.modal.open(RandomPlaylistModalComponent, { source: 'all' });
+  }
 
   ngOnInit(): void {
     this.gifService.loadAllGifs().subscribe(gifs => {
