@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "기기와 통신 중",
-    "label": "작업 중…"
+    "label": "작업 중…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF 올리는 중",
+    "deleting": "GIF 지우는 중",
+    "preparing": "준비 중"
   },
   "settings": {
     "title": "설정",

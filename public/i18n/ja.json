@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "デバイスと通信中",
-    "label": "処理中…"
+    "label": "処理中…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF送信中",
+    "deleting": "GIF削除中",
+    "preparing": "準備中"
   },
   "settings": {
     "title": "設定",

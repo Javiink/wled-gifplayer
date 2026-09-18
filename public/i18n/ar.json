@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "جارٍ العمل مع الجهاز",
-    "label": "جارٍ العمل…"
+    "label": "جارٍ العمل…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "رفع الصور",
+    "deleting": "حذف الصور",
+    "preparing": "جارٍ التحضير"
   },
   "settings": {
     "title": "الإعدادات",

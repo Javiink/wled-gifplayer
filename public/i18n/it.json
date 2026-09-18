@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Comunicazione con il dispositivo",
-    "label": "Elaborazione…"
+    "label": "Elaborazione…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Invio GIFs",
+    "deleting": "Eliminazione",
+    "preparing": "Preparazione"
   },
   "settings": {
     "title": "Impostazioni",

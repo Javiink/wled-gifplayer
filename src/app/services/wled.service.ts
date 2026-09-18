@@ -152,7 +152,8 @@ export class WledService {
           }
           return of(false);
         })
-      )
+      ),
+      'busy.preparing'
     );
   }
 
@@ -245,6 +246,7 @@ export class WledService {
 
     return this.transfer.uploadAll(ip, plan.toUpload).pipe(
       switchMap(uploaded => {
+        this.busy.setStatus('busy.preparing');
         const failed = plan.toUpload
           .filter(gif => !uploaded.some(u => u.file === gif.file))
           .map(gif => gif.file);

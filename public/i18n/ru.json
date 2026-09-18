@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Работа с устройством",
-    "label": "Обработка…"
+    "label": "Обработка…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Загрузка GIF",
+    "deleting": "Удаление GIF",
+    "preparing": "Подготовка"
   },
   "settings": {
     "title": "Настройки",

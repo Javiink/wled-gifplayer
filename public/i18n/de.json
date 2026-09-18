@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Kommunikation mit dem Gerät",
-    "label": "Wird bearbeitet…"
+    "label": "Wird bearbeitet…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIFs senden",
+    "deleting": "GIFs löschen",
+    "preparing": "Vorbereitung"
   },
   "settings": {
     "title": "Einstellungen",

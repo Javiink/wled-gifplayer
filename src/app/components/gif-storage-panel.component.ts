@@ -326,9 +326,12 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
     this.wiping = true;
     let hadFailure = false;
 
+    const total = candidates.length;
     const deletes$ = concat(
-      ...candidates.map(file =>
-        this.storage.deleteGif(this.ip, file.name).pipe(
+      ...candidates.map((file, index) =>
+        of(null).pipe(
+          tap(() => this.busy.setStatus('busy.deleting', index + 1, total)),
+          switchMap(() => this.storage.deleteGif(this.ip, file.name)),
           tap(ok => {
             if (ok) {
               this.removeFromLocal(file);
@@ -341,7 +344,7 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
     ).pipe(toArray());
 
     this.subs.add(
-      this.busy.run(deletes$).pipe(
+      this.busy.run(deletes$, 'busy.deleting').pipe(
         finalize(() => {
           this.wiping = false;
           this.confirmWipe = false;

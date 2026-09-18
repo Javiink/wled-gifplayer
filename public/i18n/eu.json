@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Gailuarekin lanean",
-    "label": "Lanean…"
+    "label": "Lanean…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIFak igotzen",
+    "deleting": "GIFak ezabatzen",
+    "preparing": "Prestatzen"
   },
   "settings": {
     "title": "Ezarpenak",

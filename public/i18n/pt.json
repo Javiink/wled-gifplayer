@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Trabalhando com o dispositivo",
-    "label": "Processando…"
+    "label": "Processando…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Enviando GIFs",
+    "deleting": "Apagando GIFs",
+    "preparing": "Preparando"
   },
   "settings": {
     "title": "Configurações",

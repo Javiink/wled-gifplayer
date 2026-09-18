@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { from, Observable, of, timer } from 'rxjs';
 import { catchError, concatMap, delay, map, switchMap, toArray } from 'rxjs/operators';
+import { BusyService } from './busy.service';
 import { GifService } from './gif.service';
 import { WledApiService } from './wled-api.service';
 import { FS_HEADROOM_BYTES, WledStorageService } from './wled-storage.service';
@@ -28,7 +29,8 @@ export class WledGifTransferService {
   constructor(
     private api: WledApiService,
     private storage: WledStorageService,
-    private gifService: GifService
+    private gifService: GifService,
+    private busy: BusyService
   ) { }
 
   /**
@@ -64,11 +66,12 @@ export class WledGifTransferService {
     }
 
     return from(gifs).pipe(
-      concatMap(gif =>
-        this.upload(ip, gif.file).pipe(
+      concatMap((gif, index) => {
+        this.busy.setStatus('busy.uploading', index + 1, gifs.length);
+        return this.upload(ip, gif.file).pipe(
           switchMap(uploaded => (uploaded ? of(gif).pipe(delay(UPLOAD_SETTLE_MS)) : of(null)))
-        )
-      ),
+        );
+      }),
       toArray(),
       map(results => results.filter((gif): gif is GifFile => gif !== null))
     );
@@ -77,7 +80,10 @@ export class WledGifTransferService {
   /** Downloads each GIF from the GIF server to learn its size (0 when unavailable). */
   measure(gifs: GifFile[]): Observable<SizedGif[]> {
     return from(gifs).pipe(
-      concatMap(gif => this.measureOne(gif.file).pipe(map(size => ({ gif, size })))),
+      concatMap((gif, index) => {
+        this.busy.setStatus('busy.preparing', index + 1, gifs.length);
+        return this.measureOne(gif.file).pipe(map(size => ({ gif, size })));
+      }),
       toArray()
     );
   }
@@ -121,6 +127,7 @@ export class WledGifTransferService {
             if (!space.ok) {
               return of<GifDeliveryResult>({ ok: false, reason: 'space' });
             }
+            this.busy.setStatus('busy.uploading', 1, 1);
             return this.upload(ip, filename).pipe(
               map((uploaded): GifDeliveryResult =>
                 uploaded ? DELIVERED : { ok: false, reason: 'upload' }

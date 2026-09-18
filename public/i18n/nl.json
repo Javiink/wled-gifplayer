@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Bezig met het apparaat",
-    "label": "Bezig…"
+    "label": "Bezig…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIFs sturen",
+    "deleting": "GIFs wissen",
+    "preparing": "Voorbereiden"
   },
   "settings": {
     "title": "Instellingen",

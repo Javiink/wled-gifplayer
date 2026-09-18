@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Treballant amb el dispositiu",
-    "label": "Treballant…"
+    "label": "Treballant…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Pujant GIFs",
+    "deleting": "Eliminant GIFs",
+    "preparing": "Preparant"
   },
   "settings": {
     "title": "Configuració",

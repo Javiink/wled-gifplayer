@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Traballando co dispositivo",
-    "label": "Traballando…"
+    "label": "Traballando…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Subindo GIFs",
+    "deleting": "Eliminando GIFs",
+    "preparing": "Preparando"
   },
   "settings": {
     "title": "Axustes",

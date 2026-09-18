@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "正在与设备通信",
-    "label": "处理中…"
+    "label": "处理中…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "正在上传",
+    "deleting": "正在删除",
+    "preparing": "正在准备"
   },
   "settings": {
     "title": "设置",

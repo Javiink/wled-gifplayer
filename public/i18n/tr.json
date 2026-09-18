@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Cihazla çalışılıyor",
-    "label": "İşleniyor…"
+    "label": "İşleniyor…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF yükleniyor",
+    "deleting": "GIF siliniyor",
+    "preparing": "Hazırlanıyor"
   },
   "settings": {
     "title": "Ayarlar",

@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "ডিভাইসের সাথে কাজ চলছে",
-    "label": "কাজ চলছে…"
+    "label": "কাজ চলছে…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF আপলোড",
+    "deleting": "GIF মুছে ফেলা",
+    "preparing": "প্রস্তুতি"
   },
   "settings": {
     "title": "সেটিংস",

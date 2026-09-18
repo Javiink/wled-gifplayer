@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Communication avec l’appareil",
-    "label": "Traitement…"
+    "label": "Traitement…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Envoi GIFs",
+    "deleting": "Suppression",
+    "preparing": "Préparation"
   },
   "settings": {
     "title": "Paramètres",
