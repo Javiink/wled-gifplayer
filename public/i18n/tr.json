@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Cihazla çalışılıyor",
-    "label": "İşleniyor…"
+    "label": "İşleniyor…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF yükleniyor",
+    "deleting": "GIF siliniyor",
+    "preparing": "Hazırlanıyor"
   },
   "settings": {
     "title": "Ayarlar",
@@ -110,7 +114,18 @@
     "removeFrom": "Çalma listesinden kaldır",
     "full": "Çalma listesi dolu",
     "fullWarning": "Bu çalma listesi zaten en fazla <strong>{{max}}</strong> GIF’e ulaştı.",
-    "importedName": "İçe aktarılan çalma listesi"
+    "importedName": "İçe aktarılan çalma listesi",
+    "randomButton": "Rastgele çalma listesi",
+    "playRandom": "Rastgele GIF",
+    "randomCount": "GIF sayısı",
+    "randomRegenerate": "Yeniden oluştur",
+    "randomSaveAs": "Çalma listesi olarak kaydet",
+    "randomFavoritesTitle": "Rastgele favoriler çalma listesi",
+    "randomAllTitle": "Rastgele çalma listesi",
+    "randomFavoritesName": "Rastgele favoriler",
+    "randomAllName": "Rastgele çalma listesi",
+    "randomCountDecrease": "Azalt",
+    "randomCountIncrease": "Artır"
   },
   "gif": {
     "favorite": "Favori",

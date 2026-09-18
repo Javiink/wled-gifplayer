@@ -230,10 +230,10 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
       ensureCatalog$
         .pipe(
           switchMap(() =>
-            this.storage.refreshListing(this.ip).pipe(
-              switchMap(files =>
-                this.storage.getFilesystemInfo(this.ip).pipe(
-                  map(fs => ({ files, fs }))
+            this.storage.getFilesystemInfo(this.ip).pipe(
+              switchMap(fs =>
+                this.storage.refreshListing(this.ip).pipe(
+                  map(files => ({ files, fs }))
                 )
               )
             )
@@ -326,9 +326,12 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
     this.wiping = true;
     let hadFailure = false;
 
+    const total = candidates.length;
     const deletes$ = concat(
-      ...candidates.map(file =>
-        this.storage.deleteGif(this.ip, file.name).pipe(
+      ...candidates.map((file, index) =>
+        of(null).pipe(
+          tap(() => this.busy.setStatus('busy.deleting', index + 1, total)),
+          switchMap(() => this.storage.deleteGif(this.ip, file.name)),
           tap(ok => {
             if (ok) {
               this.removeFromLocal(file);
@@ -341,7 +344,7 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
     ).pipe(toArray());
 
     this.subs.add(
-      this.busy.run(deletes$).pipe(
+      this.busy.run(deletes$, 'busy.deleting').pipe(
         finalize(() => {
           this.wiping = false;
           this.confirmWipe = false;
@@ -384,10 +387,10 @@ export class GifStoragePanelComponent implements OnInit, OnDestroy {
 
   private resyncFromDevice(): void {
     this.subs.add(
-      this.storage.refreshListing(this.ip).pipe(
-        switchMap(files =>
-          this.storage.getFilesystemInfo(this.ip).pipe(
-            map(fs => ({ files, fs }))
+      this.storage.getFilesystemInfo(this.ip).pipe(
+        switchMap(fs =>
+          this.storage.refreshListing(this.ip).pipe(
+            map(files => ({ files, fs }))
           )
         ),
         catchError(() => of(null))

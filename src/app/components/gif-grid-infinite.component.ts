@@ -10,7 +10,10 @@ import {
 import { TPipe } from '../i18n/t.pipe';
 import { GifFile } from '../models/gif.model';
 import { GifService } from '../services/gif.service';
+import { ModalService } from '../services/modal.service';
+import { WledService } from '../services/wled.service';
 import { GifItemComponent } from './gif-item.component';
+import { SectionActionsMenuComponent } from './section-actions-menu.component';
 
 /** Must match `.gif-grid` in styles.css: minmax(96px, 1fr) + gap-4 (16px). */
 const MIN_ITEM_PX = 96;
@@ -20,10 +23,19 @@ const ROW_BUFFER = 3;
 @Component({
   selector: 'app-gif-grid-infinite',
   standalone: true,
-  imports: [GifItemComponent, TPipe],
+  imports: [GifItemComponent, TPipe, SectionActionsMenuComponent],
   template: `
     <div>
-      <h2 class="text-xl font-semibold mb-2"><i class="fas fa-images text-cyan-500"></i> {{ 'nav.allAnimations' | t }}</h2>
+      <div class="mb-2 flex items-center gap-2">
+        <h2 class="text-xl font-semibold min-w-0">
+          <i class="fas fa-images text-cyan-500"></i> {{ 'nav.allAnimations' | t }}
+        </h2>
+        <app-section-actions-menu
+          [disabled]="allGifs.length === 0"
+          (playRandom)="playRandom()"
+          (randomPlaylist)="openRandomPlaylist()"
+        />
+      </div>
       <div
         #grid
         class="grid gap-4 gif-grid"
@@ -55,8 +67,24 @@ export class GifGridInfiniteComponent implements OnInit, AfterViewInit, OnDestro
 
   constructor(
     protected gifService: GifService,
-    private zone: NgZone
+    private zone: NgZone,
+    private wledService: WledService,
+    private modal: ModalService
   ) {}
+
+  playRandom(): void {
+    if (this.allGifs.length === 0) {
+      return;
+    }
+    const gif = this.allGifs[Math.floor(Math.random() * this.allGifs.length)];
+    this.wledService.playGif(gif.file).subscribe();
+  }
+
+  async openRandomPlaylist(): Promise<void> {
+    if (this.allGifs.length === 0) return;
+    const { RandomPlaylistModalComponent } = await import('./random-playlist-modal.component');
+    await this.modal.open(RandomPlaylistModalComponent, { source: 'all' });
+  }
 
   ngOnInit(): void {
     this.gifService.loadAllGifs().subscribe(gifs => {

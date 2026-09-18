@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, forkJoin, Observable, of } from 'rxjs';
-import { catchError, finalize, map, shareReplay, switchMap, tap } from 'rxjs/operators';
+import { BehaviorSubject, from, Observable, of } from 'rxjs';
+import { catchError, concatMap, finalize, map, shareReplay, switchMap, tap, toArray } from 'rxjs/operators';
+import { BusyService } from './busy.service';
 import { DeviceFileInventory } from './device-file-inventory';
 import { FavoritesService } from './favorites.service';
 import { GifProtectionService } from './gif-protection.service';
@@ -83,7 +84,8 @@ export class WledStorageService {
     private favoritesService: FavoritesService,
     private playlistService: PlaylistService,
     private protection: GifProtectionService,
-    private gifService: GifService
+    private gifService: GifService,
+    private busy: BusyService
   ) { }
 
   has(ip: string, filename: string): boolean {
@@ -126,14 +128,16 @@ export class WledStorageService {
     );
   }
 
-  /** Refresh the cached listing once per successful connection, in the background. */
-  syncOnConnect(ip: string): void {
+  /** Device identity and FS usage first, then the file listing, once per connection. */
+  syncOnConnect(ip: string): Observable<void> {
     if (this.syncedIp === ip) {
-      return;
+      return of(undefined);
     }
     this.syncedIp = ip;
-    this.listFiles(ip).subscribe();
-    this.getFilesystemInfo(ip).subscribe();
+    return this.getFilesystemInfo(ip).pipe(
+      switchMap(() => this.listFiles(ip)),
+      map(() => undefined)
+    );
   }
 
   /** Called when the device drops off, so the next connection refreshes the listing again. */
@@ -234,10 +238,15 @@ export class WledStorageService {
       return of(undefined);
     }
 
-    return forkJoin(
-      files.map(file => this.api.deleteFile(ip, file).pipe(catchError(() => of(null))))
-    ).pipe(
-      tap(() => this.inventory.remove(ip, files)),
+    return from(files).pipe(
+      concatMap((file, index) => {
+        this.busy.setStatus('busy.deleting', index + 1, files.length);
+        return this.api.deleteFile(ip, file).pipe(
+          tap(() => this.inventory.remove(ip, [file])),
+          catchError(() => of(null))
+        );
+      }),
+      toArray(),
       map(() => undefined)
     );
   }

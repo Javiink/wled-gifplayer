@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Gailuarekin lanean",
-    "label": "Lanean…"
+    "label": "Lanean…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIFak igotzen",
+    "deleting": "GIFak ezabatzen",
+    "preparing": "Prestatzen"
   },
   "settings": {
     "title": "Ezarpenak",
@@ -110,7 +114,18 @@
     "removeFrom": "Kendu zerrendatik",
     "full": "Zerrenda beteta dago",
     "fullWarning": "Zerrenda honek jada gehienezko <strong>{{max}}</strong> GIF ditu.",
-    "importedName": "Inportatutako zerrenda"
+    "importedName": "Inportatutako zerrenda",
+    "randomButton": "Ausazko zerrenda",
+    "playRandom": "Ausazko GIF",
+    "randomCount": "GIF kopurua",
+    "randomRegenerate": "Birsortu",
+    "randomSaveAs": "Gorde zerrenda gisa",
+    "randomFavoritesTitle": "Gogokoen ausazko zerrenda",
+    "randomAllTitle": "Ausazko zerrenda",
+    "randomFavoritesName": "Ausazko gogokoak",
+    "randomAllName": "Ausazko zerrenda",
+    "randomCountDecrease": "Gutxitu",
+    "randomCountIncrease": "Gehitu"
   },
   "gif": {
     "favorite": "Gogokoa",

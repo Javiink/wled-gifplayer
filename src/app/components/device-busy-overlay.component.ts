@@ -1,21 +1,31 @@
+import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { TPipe } from '../i18n/t.pipe';
+import { BusyService } from '../services/busy.service';
 
 @Component({
   selector: 'app-device-busy-overlay',
   standalone: true,
-  imports: [TPipe],
+  imports: [AsyncPipe, TPipe],
   template: `
-    <div
-      class="fixed inset-0 z-[1100] flex flex-col items-center justify-center gap-4
-             bg-slate-950/80 pointer-events-auto"
-      role="status"
-      aria-live="polite"
-      [attr.aria-label]="'busy.aria' | t"
-    >
-      <div class="loader" aria-hidden="true"></div>
-      <p class="text-sm sm:text-md text-blue-50/90">{{ 'busy.label' | t }}</p>
-    </div>
+    @if (busy.status$ | async; as status) {
+      <div
+        class="fixed inset-0 z-[1100] flex flex-col items-center justify-center gap-4
+               bg-slate-950/80 pointer-events-auto"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <div class="loader" aria-hidden="true"></div>
+        <p class="text-sm sm:text-md text-blue-50/90 tabular-nums">
+          @if (status.current != null && status.total != null) {
+            {{ 'busy.counted' | t: { action: (status.messageKey | t), current: status.current, total: status.total } }}
+          } @else {
+            {{ status.messageKey | t }}
+          }
+        </p>
+      </div>
+    }
   `,
   styles: `
     .loader {
@@ -49,4 +59,6 @@ import { TPipe } from '../i18n/t.pipe';
     }
   `
 })
-export class DeviceBusyOverlayComponent { }
+export class DeviceBusyOverlayComponent {
+  constructor(readonly busy: BusyService) {}
+}

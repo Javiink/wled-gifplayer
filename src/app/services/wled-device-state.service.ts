@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { catchError, tap } from 'rxjs/operators';
+import { catchError, map, switchMap } from 'rxjs/operators';
 import { isMixedContentError, requestSucceeded, WledApiService } from './wled-api.service';
 import { WledConnectionService } from './wled-connection.service';
 import { WledNotificationsService } from './wled-notifications.service';
@@ -37,14 +37,14 @@ export class WledDeviceStateService {
   }
 
   /** Reads the device state and publishes it. Marks the device unreachable when it fails. */
-  refresh(): void {
+  refresh(): Observable<boolean> {
     const ip = this.connection.ip;
     if (!ip) {
       this.markUnreachable();
-      return;
+      return of(false);
     }
 
-    this.api.getState(ip).pipe(
+    return this.api.getState(ip).pipe(
       catchError(error => {
         if (isMixedContentError(error)) {
           console.error(error);
@@ -52,14 +52,15 @@ export class WledDeviceStateService {
         }
         this.markUnreachable();
         return of(null);
+      }),
+      switchMap(state => {
+        if (!state) {
+          return of(false);
+        }
+        this.apply(state);
+        return this.storage.syncOnConnect(ip).pipe(map(() => true));
       })
-    ).subscribe(state => {
-      if (!state) {
-        return;
-      }
-      this.apply(state);
-      this.storage.syncOnConnect(ip);
-    });
+    );
   }
 
   setPower(on: boolean): Observable<boolean> {
@@ -88,11 +89,7 @@ export class WledDeviceStateService {
 
     return this.api.setState(ip, payload).pipe(
       requestSucceeded,
-      tap(ok => {
-        if (ok) {
-          this.refresh();
-        }
-      })
+      switchMap(ok => (ok ? this.refresh().pipe(map(() => true)) : of(false)))
     );
   }
 

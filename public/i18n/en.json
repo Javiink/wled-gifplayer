@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Working with the device",
-    "label": "Working…"
+    "label": "Working…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Uploading GIFs",
+    "deleting": "Deleting GIFs",
+    "preparing": "Preparing"
   },
   "settings": {
     "title": "Settings",
@@ -110,7 +114,18 @@
     "removeFrom": "Remove from playlist",
     "full": "Playlist is full",
     "fullWarning": "This playlist already has the maximum of <strong>{{max}}</strong> GIFs.",
-    "importedName": "Imported playlist"
+    "importedName": "Imported playlist",
+    "randomButton": "Random playlist",
+    "playRandom": "Random GIF",
+    "randomCount": "Number of GIFs",
+    "randomRegenerate": "Regenerate",
+    "randomSaveAs": "Save as playlist",
+    "randomFavoritesTitle": "Random favorites playlist",
+    "randomAllTitle": "Random playlist",
+    "randomFavoritesName": "Random favorites",
+    "randomAllName": "Random playlist",
+    "randomCountDecrease": "Decrease",
+    "randomCountIncrease": "Increase"
   },
   "gif": {
     "favorite": "Favorite",

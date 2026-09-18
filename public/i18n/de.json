@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Kommunikation mit dem Gerät",
-    "label": "Wird bearbeitet…"
+    "label": "Wird bearbeitet…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIFs senden",
+    "deleting": "GIFs löschen",
+    "preparing": "Vorbereitung"
   },
   "settings": {
     "title": "Einstellungen",
@@ -110,7 +114,18 @@
     "removeFrom": "Aus Wiedergabeliste entfernen",
     "full": "Wiedergabeliste ist voll",
     "fullWarning": "Diese Wiedergabeliste hat bereits das Maximum von <strong>{{max}}</strong> GIFs erreicht.",
-    "importedName": "Importierte Wiedergabeliste"
+    "importedName": "Importierte Wiedergabeliste",
+    "randomButton": "Zufällige Wiedergabeliste",
+    "playRandom": "Zufälliges GIF",
+    "randomCount": "Anzahl der GIFs",
+    "randomRegenerate": "Neu generieren",
+    "randomSaveAs": "Als Wiedergabeliste speichern",
+    "randomFavoritesTitle": "Zufällige Favoriten-Wiedergabeliste",
+    "randomAllTitle": "Zufällige Wiedergabeliste",
+    "randomFavoritesName": "Zufällige Favoriten",
+    "randomAllName": "Zufällige Wiedergabeliste",
+    "randomCountDecrease": "Verringern",
+    "randomCountIncrease": "Erhöhen"
   },
   "gif": {
     "favorite": "Favorit",

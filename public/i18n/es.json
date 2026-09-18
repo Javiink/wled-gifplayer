@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Trabajando con el dispositivo",
-    "label": "Cargando…"
+    "label": "Cargando…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Subiendo GIFs",
+    "deleting": "Eliminando GIFs",
+    "preparing": "Preparando"
   },
   "settings": {
     "title": "Ajustes",
@@ -110,7 +114,18 @@
     "removeFrom": "Quitar de la lista",
     "full": "La lista está llena",
     "fullWarning": "Esta lista ya tiene el máximo de <strong>{{max}}</strong> GIFs.",
-    "importedName": "Lista importada"
+    "importedName": "Lista importada",
+    "randomButton": "Lista aleatoria",
+    "playRandom": "GIF aleatorio",
+    "randomCount": "Número de GIFs",
+    "randomRegenerate": "Regenerar",
+    "randomSaveAs": "Guardar como lista",
+    "randomFavoritesTitle": "Lista aleatoria de favoritos",
+    "randomAllTitle": "Lista aleatoria",
+    "randomFavoritesName": "Favoritos aleatorios",
+    "randomAllName": "Lista aleatoria",
+    "randomCountDecrease": "Disminuir",
+    "randomCountIncrease": "Aumentar"
   },
   "gif": {
     "favorite": "Favorito",

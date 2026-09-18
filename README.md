@@ -54,8 +54,8 @@ Don't forget to give the project a star! 🌟💖
 - [x] Ability to create playlists
 - [ ] Ability to filter by predefined tags
 - [x] Device storage manager (view, keep, and delete GIFs on the WLED filesystem)
-- [ ] Random playlist generated from all available GIFs
-- [ ] Random playlist generated from favorites
+- [x] Random playlist generated from all available GIFs
+- [x] Random playlist generated from favorites
 - [x] Storage space and connection status indicator
 - [x] Import/export of app data (favorites, playlists, settings)
 - [ ] Installable PWA

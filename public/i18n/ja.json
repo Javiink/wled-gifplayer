@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "デバイスと通信中",
-    "label": "処理中…"
+    "label": "処理中…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "GIF送信中",
+    "deleting": "GIF削除中",
+    "preparing": "準備中"
   },
   "settings": {
     "title": "設定",
@@ -110,7 +114,18 @@
     "removeFrom": "プレイリストから削除",
     "full": "プレイリストがいっぱいです",
     "fullWarning": "このプレイリストはすでに最大の <strong>{{max}}</strong> 個の GIF に達しています。",
-    "importedName": "インポートしたプレイリスト"
+    "importedName": "インポートしたプレイリスト",
+    "randomButton": "ランダムプレイリスト",
+    "playRandom": "ランダムなGIF",
+    "randomCount": "GIFの数",
+    "randomRegenerate": "再生成",
+    "randomSaveAs": "プレイリストとして保存",
+    "randomFavoritesTitle": "お気に入りのランダムプレイリスト",
+    "randomAllTitle": "ランダムプレイリスト",
+    "randomFavoritesName": "ランダムお気に入り",
+    "randomAllName": "ランダムプレイリスト",
+    "randomCountDecrease": "減らす",
+    "randomCountIncrease": "増やす"
   },
   "gif": {
     "favorite": "お気に入り",

@@ -24,7 +24,11 @@
   },
   "busy": {
     "aria": "Treballant amb el dispositiu",
-    "label": "Treballant…"
+    "label": "Treballant…",
+    "counted": "{{action}} ({{current}}/{{total}})",
+    "uploading": "Pujant GIFs",
+    "deleting": "Eliminant GIFs",
+    "preparing": "Preparant"
   },
   "settings": {
     "title": "Configuració",
@@ -110,7 +114,18 @@
     "removeFrom": "Treu de la llista",
     "full": "La llista està plena",
     "fullWarning": "Aquesta llista ja té el màxim de <strong>{{max}}</strong> GIFs.",
-    "importedName": "Llista importada"
+    "importedName": "Llista importada",
+    "randomButton": "Llista aleatòria",
+    "playRandom": "GIF aleatori",
+    "randomCount": "Nombre de GIFs",
+    "randomRegenerate": "Regenerar",
+    "randomSaveAs": "Desar com a llista",
+    "randomFavoritesTitle": "Llista aleatòria de preferits",
+    "randomAllTitle": "Llista aleatòria",
+    "randomFavoritesName": "Preferits aleatoris",
+    "randomAllName": "Llista aleatòria",
+    "randomCountDecrease": "Disminuir",
+    "randomCountIncrease": "Augmentar"
   },
   "gif": {
     "favorite": "Preferit",

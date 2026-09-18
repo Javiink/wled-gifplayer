@@ -56,6 +56,17 @@ export class ShareDeepLinkService {
     return `${window.location.origin}/playlist/share#${encoded}`;
   }
 
+  /** Open the import modal with a draft playlist (share link or "save as playlist"). */
+  async openPlaylistImport(draft: Playlist): Promise<void> {
+    const { EditPlaylistModalComponent } = await import(
+      '../components/edit-playlist-modal.component'
+    );
+    await this.modal.open(EditPlaylistModalComponent, {
+      mode: 'import',
+      draft
+    });
+  }
+
   private resolveGif(routeSegment: string): GifFile | undefined {
     const decoded = decodeURIComponent(routeSegment);
     const byExact = this.gifService.findGifById(decoded);
@@ -147,13 +158,7 @@ export class ShareDeepLinkService {
         return;
       }
 
-      const { EditPlaylistModalComponent } = await import(
-        '../components/edit-playlist-modal.component'
-      );
-      await this.modal.open(EditPlaylistModalComponent, {
-        mode: 'import',
-        draft
-      });
+      await this.openPlaylistImport(draft);
       await this.clearShareUrlIfNeeded();
     } finally {
       this.opening = false;
