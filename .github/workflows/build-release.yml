@@ -20,6 +20,21 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Create environment file
+        env:
+          GIF_SERVER: ${{ vars.GIF_SERVER }}
+          GIF_COLLECTION_ENDPOINT: ${{ vars.GIF_COLLECTION_ENDPOINT }}
+        run: |
+          GIF_SERVER="${GIF_SERVER:-https://tools.javi.ink/matriink}"
+          GIF_COLLECTION_ENDPOINT="${GIF_COLLECTION_ENDPOINT:-/gif-collection.php}"
+          printf '%s\n' \
+            'export const environment = {' \
+            '  production: true,' \
+            "  gifServer: '${GIF_SERVER}'," \
+            "  gifCollectionEndpoint: '${GIF_COLLECTION_ENDPOINT}'," \
+            '};' \
+            > src/environments/environment.ts
+
       - name: Build
         run: |
           echo "::group::Build"
